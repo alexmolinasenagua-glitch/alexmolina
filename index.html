@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alex Molina · Artista</title>
+<meta name="description" content="Alex Molina, cantautor ecuatoriano. 25 años de trayectoria: Balada, Salsa y Cumbia. Música, eventos, galería y contrataciones.">
+<meta property="og:title" content="Alex Molina · Artista Ecuatoriano">
+<meta property="og:description" content="Música que nace del alma y llega al corazón. Balada · Salsa · Cumbia.">
+<meta property="og:image" content="https://alexmolinasenagua-glitch.github.io/alexmolina/media/0c97795d286f7acc.jpg"><meta property="og:url" content="https://alexmolinasenagua-glitch.github.io/alexmolina/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0a0d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&amp;family=Oswald:wght@500;600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, proud, stage-night — a working artist's home and backstage in one.
+   IDEA: a concert poster under spotlights, the poster Alex already uses: night ground, gold lettering, Ecuador tricolour.
+   PICTURE: Alex with his guitar, full-bleed, spotlight cone and gold signature on top.
+   COLOUR and TYPE: stage black #0b0a0d, gold #d9a93f, Ecuador yellow/blue/red as a thin ribbon; Yellowtail signature, Oswald caps, DM Sans text.
+   LAYOUT: poster hero, then bands: música (player), eventos (big dates), galería, biografía, promoción, contrataciones; app tab bar on phones. */
+:root{color-scheme:dark;--bg:#0b0a0d;--bg2:#141217;--card:#1b1820;--line:#2c2833;--ink:#f3ede2;--mute:#b3aa9c;--gold:#d9a93f;--gold2:#f2cf74;--ec1:#ffd100;--ec2:#034ea2;--ec3:#ef3340}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--gold2)}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:20px}
+.sig{font-family:Yellowtail,cursive;font-weight:400;color:var(--gold2)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:.6em 0 1.6em}
+.ribbon{height:6px;background:linear-gradient(90deg,var(--ec1) 0 50%,var(--ec2) 50% 75%,var(--ec3) 75%)}
+button,.btn{font:600 15px "DM Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.btn.solid,button.solid{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1306;border:0}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+input,textarea,select{font:16px "DM Sans",sans-serif;width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#0f0e12;color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:rgba(11,10,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font-size:30px;text-decoration:none;line-height:1}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px}
+.top nav a:hover{background:var(--card)}
+.adminbtn{min-height:40px;padding:0 14px;font-size:14px}
+body.admin .adminbtn{background:var(--gold);color:#1a1306}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(88vh,760px);overflow:hidden;background:radial-gradient(ellipse 60% 80% at 70% 10%,#3a2a10 0,transparent 60%),var(--bg)}
+.hero .copy{padding:clamp(32px,6vw,90px) max(5vw,16px);align-self:center;position:relative;z-index:2}
+.hero .name{font-size:clamp(64px,10vw,128px);line-height:.9}
+.hero .name .sig{display:block;font-size:.72em;margin-bottom:-.08em}
+.hero .name b{font-family:Oswald,sans-serif;font-weight:600;background:linear-gradient(180deg,#fff2c4,var(--gold) 70%,#8a6418);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tag{font-size:clamp(17px,2vw,21px);color:var(--ink);margin:18px 0 6px}
+.genres{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 26px}
+.genres span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--gold2)}
+.years{display:flex;align-items:baseline;gap:12px;margin-top:8px}
+.years strong{font:600 clamp(48px,6vw,72px)/1 Oswald,sans-serif;color:var(--gold2)}
+.years span{color:var(--mute);max-width:16ch;line-height:1.3}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .pic{position:relative}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.hero .pic::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0,transparent 30%),linear-gradient(0deg,var(--bg) 0,transparent 25%)}
+.hero .pic::after{content:"";position:absolute;inset:-20% 10% auto;height:120%;z-index:1;background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(255,220,140,.14) 175deg,rgba(255,220,140,.14) 185deg,transparent 200deg);pointer-events:none;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.hero .pic::after{animation:none}html{scroll-behavior:auto}}
+
+/* music */
+#musica{background:var(--bg2)}
+.player{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.now{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;position:sticky;top:84px}
+.now img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.now h3{margin:14px 0 2px}
+.now .meta{color:var(--mute);font-size:14px}
+.bar{height:6px;border-radius:9px;background:var(--line);margin:14px 0 6px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:9px;width:0}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctrls{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.ctrls button{width:48px;padding:0}
+.ctrls .pp{width:60px;height:60px;background:var(--gold);color:#1a1306;border:0}
+.tracks{list-style:none;margin:0;padding:0}
+.tracks li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border-radius:14px;cursor:pointer}
+.tracks li:hover,.tracks li.on{background:var(--card)}
+.tracks li.on h3{color:var(--gold2)}
+.tracks img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.tracks h3{font:600 17px "DM Sans",sans-serif}
+.tracks .meta{color:var(--mute);font-size:14px}
+.tracks .acts{display:flex;gap:6px}
+.tracks .acts button,.tracks .acts a{min-height:40px;width:40px;padding:0;border-color:var(--line)}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:6px;color:var(--mute);white-space:nowrap}
+
+/* events */
+.events{display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.ev .d{text-align:center;font-family:Oswald,sans-serif;line-height:1}
+.ev .d b{display:block;font-size:46px;color:var(--gold2)}
+.ev .d span{font-size:15px;text-transform:uppercase;color:var(--mute)}
+.ev h3{font-size:22px}
+.ev .meta{color:var(--mute)}
+.ev.past{opacity:.55}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mute)}
+
+/* gallery */
+#galeria{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,46%),1fr));gap:10px}
+.grid figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--card);cursor:zoom-in}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.grid figure:hover img{transform:scale(1.04)}
+.grid figcaption{position:absolute;inset:auto 0 0;padding:28px 12px 10px;font-size:14px;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent)}
+.x{position:absolute;top:8px;right:8px;z-index:2;min-height:36px;width:36px;padding:0;background:rgba(0,0,0,.7);border-color:var(--ec3);color:#fff}
+
+/* bio */
+.bio{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.bio{align-items:start}.bio img{border-radius:20px;width:100%;aspect-ratio:4/5;max-height:640px;object-fit:cover;object-position:top}
+.bio blockquote{margin:0 0 18px;font-size:clamp(26px,3.4vw,38px);line-height:1.15}
+.bio .txt p{margin:0 0 1em;color:#ddd5c8}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:22px;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.facts b{display:block;font-family:Oswald,sans-serif;color:var(--gold2);font-size:19px;font-weight:500}
+
+/* promo */
+#promo{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.socials{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.socials a{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.socials a.off{opacity:.45}
+.socials a small{display:block;font-weight:400;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.studio{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.studio .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.post{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;margin-top:14px}
+.post img{width:110px;height:110px;object-fit:cover;border-radius:12px}
+.post pre{margin:0;white-space:pre-wrap;font:14px/1.5 "DM Sans",sans-serif;color:#ddd5c8;background:#0f0e12;padding:12px;border-radius:12px;border:1px solid var(--line)}
+
+body:not(.admin) .promo{grid-template-columns:1fr}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.formats{display:grid;gap:10px}
+.formats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.formats p{margin:4px 0 0;color:var(--mute)}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+footer{padding:36px max(5vw,16px) 110px;text-align:center;color:var(--mute);border-top:1px solid var(--line)}
+footer .sig{font-size:40px}
+
+/* admin bits */
+.adm{display:none!important}
+body.admin .adm{display:flex!important}
+body.admin .adm.blk{display:block!important}
+.addbar{gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:12px;border:1px dashed var(--gold);border-radius:16px;align-items:center}
+.addbar span{color:var(--mute);font-size:14px;margin-right:auto}
+
+.picbtn{position:absolute;z-index:3;top:16px;right:16px;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.picbtn .btn:not(.solid),.picbtn button{background:rgba(11,10,13,.82);backdrop-filter:blur(6px)}.picbtn .solid{box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.bioimg{position:relative}
+.mini{min-height:40px;width:40px;padding:0;border-color:var(--line)}
+.grid .tools{position:absolute;top:8px;left:8px;z-index:2;gap:6px}
+.grid .tools button{min-height:36px;width:36px;padding:0;background:rgba(0,0,0,.7)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--ink)}.chk input{width:22px;height:22px}
+/* estrenos */
+#estrenos{background:radial-gradient(ellipse 70% 60% at 20% 0,#2c2110 0,transparent 70%),var(--bg)}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);margin-bottom:18px}
+.feat .cv{position:relative}
+.feat .cv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.feat h3{font-size:clamp(34px,5vw,52px);margin:12px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1306;font-weight:600;font-size:14px;border-radius:999px;padding:4px 12px}
+.badge.out{background:var(--ec2);color:#fff}
+.when{color:var(--gold2);font-size:17px}
+.desc{color:#ddd5c8;margin:10px 0 0}
+.cd{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.cd div{background:#0f0e12;border:1px solid var(--line);border-radius:14px;padding:10px 6px;min-width:76px;text-align:center}
+.cd b{display:block;font:600 clamp(32px,5vw,44px)/1 Oswald,sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--mute)}
+.pacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}
+.pc img{width:88px;height:88px;object-fit:cover;border-radius:12px}
+.pc h3{font-size:20px;margin:6px 0 2px}
+.pc .pacts{grid-column:1/-1;margin-top:4px}
+.pc .pacts .btn,.pc .pacts button{min-height:40px;padding:0 14px;font-size:14px}
+.hl{animation:hl 2.4s ease}
+@keyframes hl{0%,60%{box-shadow:0 0 0 3px var(--gold2)}100%{box-shadow:0 0 0 0 transparent}}
+.chip{display:inline-flex;gap:8px;align-items:center;margin-bottom:18px;padding:8px 14px;border-radius:999px;background:rgba(217,169,63,.14);border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-weight:600;font-size:15px}
+.chip[hidden]{display:none}
+/* share studio */
+dialog.wide{width:min(1000px,96vw)}
+.sp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;margin-top:10px}
+.fmt{display:flex;gap:6px;margin-bottom:10px}
+.fmt button{min-height:38px;font-size:14px;padding:0 14px;border-color:var(--line)}
+.fmt button.on{background:var(--gold);color:#1a1306;border-color:var(--gold)}
+#spImg{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#000}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.linkrow{display:flex;gap:8px}.linkrow input{flex:1}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+.note b{color:var(--gold2)}
+.qrrow{display:flex;gap:14px;align-items:center;margin-top:12px}
+.qr{background:#fff;padding:8px;border-radius:12px;width:132px;height:132px;flex:none}.qr svg{width:100%;height:100%;display:block}
+.qr:empty{display:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.steps{padding-left:20px;margin:10px 0}.steps li{margin-bottom:8px;color:#ddd5c8}
+@media(max-width:520px){.cd{flex-wrap:nowrap}.cd div{flex:1 1 0;min-width:0;padding:8px 2px}}
+@media(max-width:760px){.sp,.feat{grid-template-columns:1fr}.feat .cv img{max-width:420px}}
+/* publish + qr */
+body.pub #adminBtn,body.pub .adm{display:none!important}
+.pubgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:10px}
+#qrImg{width:100%;border-radius:16px;background:#000;display:block}
+.urlbig{font:600 18px "DM Sans",sans-serif;color:var(--gold2);overflow-wrap:anywhere;margin:10px 0}
+#ghLog{white-space:pre-wrap;font:14px/1.5 "DM Sans",sans-serif;background:#0f0e12;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0 0;max-height:180px;overflow:auto;color:#ddd5c8}
+#ghLog:empty{display:none}
+details{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;color:var(--gold2);min-height:28px}
+.sharepage{margin-top:16px;display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.sharepage .qr{width:120px;height:120px}
+.sharepage h3{font-size:22px}
+@media(max-width:760px){.pubgrid{grid-template-columns:1fr}}
+@media(max-width:420px){.sharepage{flex-direction:column;align-items:flex-start}}
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink);padding:22px;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h3{font-size:26px;margin-bottom:6px}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#lb{width:auto;max-width:96vw;padding:10px;background:#000}
+#lb img{max-height:80vh;border-radius:10px}
+#lb p{margin:8px 4px 0;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#1a1306;font-weight:600;padding:12px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* phone tab bar */
+.tabs{display:none}
+@media(max-width:860px){
+  .top nav{display:none}
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;inset:auto 0 0;z-index:40;background:rgba(20,18,23,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;min-height:48px;justify-content:center}
+  .tabs a svg{width:22px;height:22px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .pic{order:-1;height:min(70vh,520px)}
+  .hero .pic::before{background:linear-gradient(0deg,var(--bg) 0,transparent 40%)}
+  .hero .copy{margin-top:-120px;padding-top:0}
+  .player,.bio,.promo,.contact{grid-template-columns:1fr}
+  .now{position:static;display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px;align-items:center}
+  .now img{width:96px;grid-row:span 2}.now h3{margin:0}
+  .now .bar,.now .times,.now .ctrls{grid-column:1/-1}
+}
+@media(max-width:520px){
+  .ev{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .ev .d b{font-size:34px}
+  .ev .acts{grid-column:1/-1}
+  .two{grid-template-columns:1fr}
+  .tracks li{grid-template-columns:48px minmax(0,1fr);gap:10px}
+  .tracks img{width:48px;height:48px}
+  .tracks .acts{grid-column:2}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"></path></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM6 5v14"></path></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM18 5v14"></path></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"></path></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+ <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"></path></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0014 0M12 17v5"></path></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"></path></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"></path></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand sig" href="#inicio">Alex Molina</a>
+  <nav aria-label="Secciones">
+    <a href="#estrenos">Estrenos</a><a href="#musica">Música</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#biografia">Biografía</a><a href="#promo">Redes</a><a href="#contratar">Contratar</a>
+  </nav>
+  <button class="adminbtn adm" type="button" data-open="dPub" style="background:var(--gold);color:#1a1306">Publicar</button>
+  <button class="adminbtn" id="adminBtn" type="button" aria-pressed="false">Modo artista</button>
+</header>
+<div class="ribbon" aria-hidden="true"></div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="copy">
+    <a class="chip" id="heroPrem" href="#estrenos" hidden=""></a>
+    <h1 class="name"><span class="sig">Alex</span><b>MOLINA</b></h1>
+    <p class="tag" id="heroTag">Cantautor · Guitarrista · Intérprete — artista ecuatoriano</p>
+    <div class="years"><strong id="heroNum">25</strong><span id="heroNumTxt">años de trayectoria musical</span></div>
+    <div class="genres" id="heroGenres"><span>Balada</span><span>Salsa</span><span>Cumbia</span><span>Tributo a Emanuel</span></div>
+    <div class="cta">
+      <a class="btn solid" href="#musica"><svg class="i"><use href="#i-play"></use></svg>Escuchar</a>
+      <a class="btn" href="#contratar">Contratar show</a>
+      <button type="button" id="shareSite"><svg class="i"><use href="#i-share"></use></svg>Compartir</button>
+    </div>
+  </div>
+  <div class="pic"><img id="heroImg" src="img/hero-retrato.jpg" alt="Alex Molina con su guitarra">
+   <div class="adm picbtn"><label class="btn solid" style="margin:0"><svg class="i"><use href="#i-img"></use></svg>Cambiar foto de portada<input type="file" id="heroIn" accept="image/*" hidden=""></label><button type="button" data-open="dHero"><svg class="i"><use href="#i-edit"></use></svg>Editar textos</button></div></div>
+</section>
+
+<section class="band" id="estrenos">
+ <div class="wrap">
+  <h2>Estrenos</h2>
+  <p class="lead">Lo nuevo de Alex Molina: cuenta regresiva, adelantos y enlaces para escucharlo primero.</p>
+  <div class="adm addbar"><span>Anuncia una canción, video o álbum con cuenta regresiva y compártelo.</span><button type="button" data-open="dPub"><svg class="i"><use href="#i-link"></use></svg>Publicar y QR</button><button class="solid" type="button" data-open="dPrem">+ Crear estreno</button></div>
+  <div id="prem"></div>
+ </div>
+</section>
+
+<section class="band" id="musica">
+ <div class="wrap">
+  <h2>Música</h2>
+  <p class="lead">Composiciones propias y colaboraciones. Dale play aquí o escúchalas en tus plataformas favoritas.</p>
+  <div class="adm addbar"><span>Sube canciones en MP3 con su portada.</span><button class="solid" type="button" data-open="dTrack">+ Subir canción</button></div>
+  <div class="player">
+    <div class="now" aria-live="polite">
+      <img id="nowCover" src="img/hero.jpg" alt="">
+      <h3 id="nowTitle">Elige una canción</h3>
+      <div class="meta" id="nowMeta">Alex Molina</div>
+      <div class="bar" id="bar" role="slider" aria-label="Progreso" tabindex="0"><i id="barFill"></i></div>
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      <div class="ctrls">
+        <button type="button" id="bPrev" aria-label="Anterior"><svg class="i"><use href="#i-prev"></use></svg></button>
+        <button type="button" id="bPlay" class="pp" aria-label="Reproducir"><svg class="i" style="width:24px;height:24px"><use href="#i-play"></use></svg></button>
+        <button type="button" id="bNext" aria-label="Siguiente"><svg class="i"><use href="#i-next"></use></svg></button>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </div>
+    <ul class="tracks" id="tracks"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="eventos">
+ <div class="wrap">
+  <h2>Próximos eventos</h2>
+  <p class="lead">Conciertos, fiestas patronales y presentaciones en todo el Ecuador.</p>
+  <div class="adm addbar"><span>Publica fechas de tus shows.</span><button class="solid" type="button" data-open="dEvent">+ Agregar evento</button></div>
+  <div class="events" id="events"></div>
+ </div>
+</section>
+
+<section class="band" id="galeria">
+ <div class="wrap">
+  <h2>Galería</h2>
+  <p class="lead">Producciones, portadas y momentos sobre el escenario.</p>
+  <div class="adm addbar"><span>Puedes elegir varias fotos a la vez.</span><label class="btn solid" style="margin:0">+ Subir fotos<input type="file" id="photoIn" accept="image/*" multiple="" hidden=""></label></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="biografia">
+ <div class="wrap bio">
+  <div class="bioimg"><img id="bioImg" src="img/retrato.jpg" alt="Retrato de Alex Molina"><div class="adm picbtn"><label class="btn solid" style="margin:0"><svg class="i"><use href="#i-img"></use></svg>Cambiar foto<input type="file" id="bioIn" accept="image/*" hidden=""></label></div></div>
+  <div>
+   <h2 class="sig" style="font-size:clamp(44px,6vw,64px)">Biografía</h2>
+   <blockquote>“Música con alma, historias que se quedan.”</blockquote>
+   <div class="txt" id="bioTxt"></div>
+   <div class="adm" style="margin-top:8px"><button type="button" data-open="dBio"><svg class="i"><use href="#i-edit"></use></svg>Editar biografía</button></div>
+   <ul class="facts" id="facts"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="promo">
+ <div class="wrap">
+  <h2>Sígueme y comparte</h2>
+  <p class="lead">Encuéntrame en redes sociales. Si te gusta mi música, compártela con tu gente.</p>
+  <div class="promo">
+   <div>
+    <div class="socials" id="socials"></div>
+    <div class="sharepage" id="sharePage" hidden=""><div class="qr" id="pageQR"></div><div><h3>Comparte esta página</h3><p class="note" style="margin:4px 0 10px">Escanea el código o envía el enlace a tus amigos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="solid" id="pageShare"><svg class="i"><use href="#i-share"></use></svg>Compartir</button><button type="button" id="pageCopy">Copiar enlace</button></div></div></div>
+    <div class="adm" style="margin-top:12px"><button type="button" data-open="dSet"><svg class="i"><use href="#i-edit"></use></svg>Editar redes y contacto</button></div>
+   </div>
+   <div class="studio adm blk">
+    <h3>Estudio de promoción</h3>
+    <p class="lead" style="margin:6px 0 0">Elige qué promocionar y te preparo el texto con hashtags, listo para pegar en Facebook, Instagram o TikTok.</p>
+    <label for="pWhat">¿Qué promocionas?</label>
+    <select id="pWhat"></select>
+    <label for="pExtra">Mensaje extra (opcional)</label>
+    <input id="pExtra" placeholder="Ej.: ¡Nos vemos este sábado!">
+    <div class="post"><img id="pImg" src="img/hero.jpg" alt=""><pre id="pTxt"></pre></div>
+    <div class="row">
+     <button class="solid" type="button" id="pCopy">Copiar texto</button>
+     <a class="btn" id="pWa" target="_blank" rel="noopener">WhatsApp</a>
+     <a class="btn" id="pFb" target="_blank" rel="noopener">Facebook</a>
+     <a class="btn" id="pX" target="_blank" rel="noopener">X</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contratar">
+ <div class="wrap">
+  <h2>Contrataciones</h2>
+  <p class="lead">Matrimonios, cenas, fiestas patronales, conciertos y eventos institucionales. Cotización personalizada según duración, ciudad, fecha y formato.</p>
+  <div class="contact">
+   <div class="formats">
+    <div><h3>Solista</h3><p>Voz y guitarra en vivo. Formato íntimo para eventos sociales, cenas y matrimonios.</p></div>
+    <div><h3>Con agrupación musical</h3><p>Piano, bajo, batería, guitarras y coros. Show completo para eventos grandes.</p></div>
+    <div><h3>Tributo artístico a Emanuel</h3><p>Set especial dedicado al legado de la balada romántica latinoamericana.</p></div>
+    <div><h3>Alcance nacional</h3><p>Disponible para giras, festivales y colaboraciones con orquestas.</p></div>
+   </div>
+   <form class="card" id="quote">
+    <h3>Pide tu cotización</h3>
+    <div class="two">
+     <div><label for="qN">Tu nombre</label><input id="qN" required="" autocomplete="name"></div>
+     <div><label for="qC">Ciudad</label><input id="qC" required=""></div>
+     <div><label for="qD">Fecha del evento</label><input id="qD" type="date"></div>
+     <div><label for="qF">Formato</label><select id="qF"><option>Solista</option><option>Con agrupación musical</option><option>Tributo a Emanuel</option><option>Aún no sé</option></select></div>
+    </div>
+    <label for="qT">Tipo de evento y detalles</label>
+    <textarea id="qT" rows="3" placeholder="Matrimonio, fiesta patronal, aniversario…"></textarea>
+    <div class="row" style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+     <button class="solid" type="submit">Enviar por WhatsApp</button>
+     <a class="btn" id="qMail" href="#">Enviar por correo</a>
+    </div>
+    <p id="qNote" style="color:var(--mute);font-size:14px;margin:10px 0 0"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="sig">Alex Molina</div>
+ <p>Música que nace del alma y llega al corazón · Ecuador</p>
+ <p id="footContact"></p>
+</footer>
+
+<nav class="tabs" aria-label="Navegación">
+ <a href="#inicio"><svg class="i"><use href="#i-home"></use></svg>Inicio</a>
+ <a href="#estrenos"><svg class="i"><use href="#i-star"></use></svg>Estrenos</a>
+ <a href="#musica"><svg class="i"><use href="#i-music"></use></svg>Música</a>
+ <a href="#eventos"><svg class="i"><use href="#i-cal"></use></svg>Eventos</a>
+ <a href="#galeria"><svg class="i"><use href="#i-img"></use></svg>Fotos</a>
+ <a href="#contratar"><svg class="i"><use href="#i-mic"></use></svg>Contratar</a>
+</nav>
+
+<!-- dialogs -->
+<dialog id="dPin"><form method="dialog" id="fPin">
+ <h3>Modo artista</h3><p class="lead" style="margin:0">Ingresa tu PIN para subir y editar contenido. PIN inicial: <b>2525</b> (cámbialo en Ajustes).</p>
+ <label for="pin">PIN</label><input id="pin" inputmode="numeric" autocomplete="off">
+ <p id="pinErr" style="color:var(--ec3);min-height:1.4em;margin:6px 0 0"></p>
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Entrar</button></div>
+</form></dialog>
+
+<dialog id="dTrack"><form method="dialog" id="fTrack">
+ <h3 id="trHead">Subir canción</h3>
+ <label for="tTitle">Título</label><input id="tTitle" required="">
+ <label for="tMeta">Detalle (género, colaboración, año)</label><input id="tMeta" placeholder="Balada · 2026">
+ <label for="tFile">Archivo de audio (MP3)</label><input id="tFile" type="file" accept="audio/*">
+ <label for="tCover">Portada (opcional)</label><input id="tCover" type="file" accept="image/*">
+ <label for="tLink">Enlace a Spotify / YouTube (opcional)</label><input id="tLink" type="text" inputmode="url" autocapitalize="off" placeholder="https://">
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dEvent"><form method="dialog" id="fEvent">
+ <h3 id="evHead">Nuevo evento</h3>
+ <label for="eTitle">Nombre del evento</label><input id="eTitle" required="" placeholder="Fiestas de…">
+ <div class="two">
+  <div><label for="eDate">Fecha</label><input id="eDate" type="date" required=""></div>
+  <div><label for="eTime">Hora</label><input id="eTime" type="time"></div>
+ </div>
+ <label for="ePlace">Lugar y ciudad</label><input id="ePlace" required="">
+ <label for="eLink">Enlace de entradas o información (opcional)</label><input id="eLink" type="text" inputmode="url" autocapitalize="off" placeholder="https://">
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dBio"><form method="dialog" id="fBio">
+ <h3>Editar biografía</h3>
+ <label for="bTxt">Texto (deja una línea en blanco entre párrafos)</label><textarea id="bTxt" rows="12"></textarea>
+ <label for="bImg">Cambiar foto de biografía (opcional)</label><input id="bImg" type="file" accept="image/*">
+ <label for="bFacts">Datos destacados (uno por línea: Título | texto)</label><textarea id="bFacts" rows="5"></textarea>
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dSet"><form method="dialog" id="fSet">
+ <h3>Redes, contacto y ajustes</h3>
+ <div id="setFields"></div>
+ <label for="sPin">PIN del modo artista</label><input id="sPin" inputmode="numeric">
+ <h3 style="margin-top:22px;font-size:20px">Respaldo y publicación</h3>
+ <p class="lead" style="margin:4px 0 8px">Tu contenido se guarda en este dispositivo. Descarga el sitio completo (un solo archivo con tu música y fotos) para subirlo a tu hosting y que tus fans lo vean.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button type="button" id="bExport" class="solid" data-export="">Descargar sitio publicable</button>
+  <button type="button" data-open="dPub">Publicar en internet y QR</button>
+  <button type="button" id="bBackup">Guardar respaldo</button>
+  <label class="btn" style="margin:0">Restaurar respaldo<input type="file" id="bRestore" accept=".json,application/json" hidden=""></label>
+ </div>
+ <div class="row"><button type="button" data-close="">Cerrar</button><button class="solid" type="submit">Guardar ajustes</button></div>
+</form></dialog>
+
+<dialog id="dPrem"><form method="dialog" id="fPrem">
+ <h3 id="prHead">Nuevo estreno</h3>
+ <label for="rTitle">Título</label><input id="rTitle" required="" placeholder="Nombre de la canción o video">
+ <label for="rKind">Tipo</label><select id="rKind"><option>Sencillo</option><option>Video oficial</option><option>Álbum</option><option>EP</option><option>Colaboración</option><option>Presentación en vivo</option></select>
+ <div class="two">
+  <div><label for="rDate">Fecha del estreno</label><input id="rDate" type="date" required=""></div>
+  <div><label for="rTime">Hora (Ecuador)</label><input id="rTime" type="time" value="20:00"></div>
+ </div>
+ <label for="rCover">Portada</label><input id="rCover" type="file" accept="image/*">
+ <label for="rDesc">Descripción o mensaje para tus fans</label><textarea id="rDesc" rows="3" placeholder="Una canción que nace del corazón…"></textarea>
+ <label for="rYt">Enlace de YouTube (estreno o video)</label><input id="rYt" type="text" inputmode="url" autocapitalize="off" placeholder="https://youtu.be/…">
+ <label for="rSp">Enlace de Spotify</label><input id="rSp" type="text" inputmode="url" autocapitalize="off" placeholder="https://open.spotify.com/…">
+ <label for="rPre">Enlace de pre-guardado (pre-save), si lo tienes</label><input id="rPre" type="text" inputmode="url" autocapitalize="off" placeholder="https://">
+ <label for="rAudio">Adelanto en MP3 (opcional)</label><input id="rAudio" type="file" accept="audio/*">
+ <label class="chk"><input type="checkbox" id="rFeat" checked="">Destacar en la portada</label>
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar estreno</button></div>
+</form></dialog>
+
+<dialog id="dShareP" class="wide">
+ <h3>Compartir estreno</h3>
+ <div class="sp">
+  <div>
+   <div class="fmt"><button type="button" data-fmt="story" class="on">Historia 9:16</button><button type="button" data-fmt="post">Publicación 1:1</button></div>
+   <img id="spImg" alt="Imagen promocional del estreno">
+   <p class="hint" id="spHint">Imagen lista para Instagram, Facebook, TikTok y estados de WhatsApp.</p>
+  </div>
+  <div>
+   <label for="spLink">Enlace para tus fans</label>
+   <div class="linkrow"><input id="spLink" readonly=""><button type="button" id="spCopyL">Copiar</button></div>
+   <p class="note" id="spNote"></p>
+   <div class="qrrow"><div class="qr" id="spQR"></div><p class="note">Código QR del enlace: ponlo en afiches o muéstralo en tus shows.</p></div>
+   <label for="spMsg">Mensaje (puedes editarlo)</label><textarea id="spMsg" rows="6"></textarea>
+   <div class="btns">
+    <button class="solid" type="button" id="spShare"><svg class="i"><use href="#i-share"></use></svg>Compartir imagen y texto</button>
+    <button type="button" id="spSave"><svg class="i"><use href="#i-dl"></use></svg>Guardar imagen</button>
+    <button type="button" id="spCopyM">Copiar mensaje</button>
+   </div>
+   <div class="btns">
+    <button type="button" data-net="wa">WhatsApp</button><button type="button" data-net="fb">Facebook</button><button type="button" data-net="x">X</button><button type="button" data-net="tg">Telegram</button>
+   </div>
+  </div>
+ </div>
+ <div class="row"><button type="button" data-close="">Cerrar</button></div>
+</dialog>
+
+<dialog id="dPub" class="wide">
+ <h3>Publicar en internet</h3>
+ <div class="pubgrid">
+  <div>
+   <div id="pubOn" hidden="">
+    <img id="qrImg" alt="Código QR de tu página">
+    <div class="urlbig" id="pubShow"></div>
+    <div class="btns" style="margin-top:0">
+     <button type="button" class="solid" id="qrShare"><svg class="i"><use href="#i-share"></use></svg>Compartir QR</button>
+     <button type="button" id="qrSave"><svg class="i"><use href="#i-dl"></use></svg>Guardar QR</button>
+     <button type="button" id="pubCopy">Copiar enlace</button>
+     <button type="button" id="pubOpen">Abrir mi página</button>
+    </div>
+   </div>
+   <div id="pubOff" class="empty">Aún no publicas tu página. Cuando la publiques, aquí aparecerá tu <b>código QR</b> para que cualquier persona la abra desde su celular.</div>
+  </div>
+  <div>
+   <p style="margin:0">Servidor gratuito: <b>GitHub Pages</b>. Es gratis, sin anuncios, no caduca y aguanta muchas visitas. Tu página queda en una dirección como <b>https://tuusuario.github.io/alexmolina/</b>.</p>
+   <details id="ghHelp" open=""><summary>Primera vez: crea tu acceso (unos 5 minutos)</summary>
+    <ol class="steps">
+     <li>Crea una cuenta gratis en GitHub. <a href="#" id="ghJoin">Crear cuenta</a></li>
+     <li>Toca <a href="#" id="ghTok">Crear código de acceso</a>. GitHub abre la página con el permiso <b>repo</b> ya marcado. En <b>Expiration</b> elige <b>No expiration</b> y toca <b>Generate token</b>.</li>
+     <li>Copia el código (empieza con <b>ghp_</b>) y pégalo aquí abajo.</li>
+    </ol>
+   </details>
+   <label for="ghToken">Código de acceso de GitHub</label><input id="ghToken" type="password" autocomplete="off" autocapitalize="off" placeholder="ghp_…">
+   <label for="ghRepo">Nombre de la página</label><input id="ghRepo" autocapitalize="off" value="alexmolina">
+   <p class="note">El código se guarda solo en este teléfono y nunca se publica.</p>
+   <div class="btns"><button type="button" class="solid" id="ghGo"><svg class="i"><use href="#i-link"></use></svg>Publicar ahora</button></div>
+   <div id="ghLog" role="status"></div>
+   <details><summary>Otra opción: subirla tú mismo a otro servidor</summary>
+    <form method="dialog" id="fPub">
+     <p class="note">Descarga el sitio (un archivo index.html) y súbelo a Netlify Drop u otro hosting gratuito. Luego pega aquí la dirección que te den.</p>
+     <div class="btns"><button type="button" data-export=""><svg class="i"><use href="#i-dl"></use></svg>Descargar sitio</button><button type="button" id="openDrop">Abrir Netlify Drop</button></div>
+     <label for="pubUrl">Dirección de tu página</label><input id="pubUrl" type="text" inputmode="url" autocapitalize="off" placeholder="https://alexmolina.netlify.app">
+     <div class="btns"><button type="submit">Guardar dirección</button></div>
+    </form>
+   </details>
+  </div>
+ </div>
+ <div class="row"><button type="button" data-close="">Cerrar</button></div>
+</dialog>
+
+<dialog id="dHero"><form method="dialog" id="fHero">
+ <h3>Editar portada</h3>
+ <label for="hTag">Frase bajo tu nombre</label><input id="hTag">
+ <div class="two">
+  <div><label for="hNum">Número destacado</label><input id="hNum"></div>
+  <div><label for="hNumTxt">Texto del número</label><input id="hNumTxt"></div>
+ </div>
+ <label for="hGen">Géneros (separados por coma)</label><input id="hGen">
+ <label for="hImg">Foto de portada (opcional)</label><input id="hImg" type="file" accept="image/*">
+ <label for="hPos">Encuadre de la foto</label><select id="hPos"><option value="50% 15%">Centrado arriba</option><option value="50% 50%">Centro</option><option value="20% 20%">Izquierda</option><option value="80% 20%">Derecha</option><option value="50% 90%">Abajo</option></select>
+ <div class="row"><button type="button" id="hReset">Restaurar original</button><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dPhoto"><form method="dialog" id="fPhoto">
+ <h3>Editar foto</h3>
+ <img id="phPrev" alt="" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#000">
+ <label for="phCap">Descripción</label><input id="phCap">
+ <label for="phFile">Reemplazar imagen (opcional)</label><input id="phFile" type="file" accept="image/*">
+ <label class="chk"><input type="checkbox" id="phHero">Usar como foto de portada</label>
+ <label class="chk"><input type="checkbox" id="phBio">Usar como foto de biografía</label>
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
+<dialog id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><div class="row" style="margin-top:8px"><button type="button" id="lbShare"><svg class="i"><use href="#i-share"></use></svg>Compartir</button><button type="button" data-close="">Cerrar</button></div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/qrcode.js" id="qrlib"></script>
+<script type="application/json" id="seed">{"v":1796753808351,"tracks":[{"id":"mx83vsnkkbkc8","title":"PERDERME EN TI","meta":"BALADA","audio":"media/39818428ff576d73.mp3","cover":"media/14fd674d9cec5fdd.jpg","link":"https://open.spotify.com/intl-es/track/6ym2ZaC9cZefRZToyQKIOm?si=6b1e89a26ecc4105"},{"id":"mx83ul42ieb4r","title":"MENTIRA","meta":"BALADA","audio":"media/fa17f6a0006f9377.mp3","cover":"media/1ce7ceac540267cb.jpg","link":"https://open.spotify.com/intl-es/track/1xQVDSwWAoagUn2KpErQsZ?si=ed73234683b94fb7"},{"id":"t5","title":"Boquita Venenosa","meta":"Cumbia · ft. Tauro Jr. · Video oficial","cover":"media/fe8b0d4f5e089a88.jpg","link":"https://open.spotify.com/intl-es/track/6520Uo9RHJw6gHaUDJcsPp?si=869b5e4595324f50"},{"id":"t2","title":"El Amante","meta":"Balada · Sencillo","cover":"media/6aa6302e19306952.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20El%20Amante","audio":"media/43515939d41840ab.mp3"},{"id":"t6","title":"Quisiera Verte Un Poco Más","meta":"Sencillo","cover":"media/24dfc9c0a6f1622c.jpg","link":"https://open.spotify.com/intl-es/track/2otEckUza7Akjw92ndLqfK?si=66ca1e58864440b9","audio":null},{"id":"t4","title":"ES QUE LLEGASTE TU","meta":"BALADA -COVER -LUIS ANGEL MARQUES","cover":"media/fd8fe7b176af9e0f.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Algo%20de%20M%C3%AD","audio":"media/ca36a385cfa57060.mp3"},{"id":"t7","title":"Para que lo baile el Ecuador entero","meta":"Salsa · con Manantial Orquesta","cover":"media/98603b77abee13a4.jpg","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina"}],"photos":[{"id":"mx83qhvmiv960","src":"media/9b9e305fa39008a7.jpg","cap":"998238 584184578293853 1418642678 n"},{"id":"mx83qdzofckmn","src":"media/24dfc9c0a6f1622c.jpg","cap":"AL"},{"id":"mx83qbe7ev6t7","src":"media/91a6e59c609f75e4.jpg","cap":"655"},{"id":"mx83q8mc4qrva","src":"media/7834a2942a23abc2.jpg","cap":"5656565"},{"id":"mx83q1ytgbsdu","src":"media/fe8b0d4f5e089a88.jpg","cap":"5"},{"id":"mx83pvoph9n1u","src":"media/0c97795d286f7acc.jpg","cap":"5656564545"},{"id":"mx83pq0eo06x2","src":"media/98603b77abee13a4.jpg","cap":"1"},{"id":"mx83pliqd5x28","src":"media/3c7b56eafef7b0f2.jpg","cap":"6"},{"id":"mx83pfo7hrr6f","src":"media/cf9284b5f847b208.jpg","cap":"64699 572819996096978 2008934738 n"},{"id":"p1","src":"img/hero.jpg","cap":"25 años de trayectoria musical"},{"id":"p2","src":"img/manantial.jpg","cap":"Manantial Orquesta x Alex Molina"},{"id":"p3","src":"img/boquita.jpg","cap":"Boquita Venenosa ft. Tauro Jr."},{"id":"p4","src":"img/quisiera.jpg","cap":"Quisiera Verte Un Poco Más"},{"id":"p5","src":"img/retrato.jpg","cap":"Retrato de estudio"},{"id":"p6","src":"img/mar.jpg","cap":"Frente al mar"}],"events":[],"bio":"Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.\n\nSu carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.\n\nHa grabado y producido varios sencillos y producciones —entre ellas “Perderme en Ti”, “El Amante”, “Perdóname” y el EP “Algo de Mí”— disponibles en Spotify y Apple Music.  Su repertorio incluye también un tributo artístico a Emanuel, homenajeando a uno de los referentes de la balada latinoamericana.\n\nSe presenta como solista con voz y guitarra o con agrupación musical completa, y ha colaborado con orquestas reconocidas a nivel nacional como Manantial Orquesta, Falconi Jr. Orquesta y Tauro Jr.","heroImg":"media/0c97795d286f7acc.jpg","bioImg":"media/3c7b56eafef7b0f2.jpg","set":{"whatsapp":"","email":"","tiktok":"https://www.tiktok.com/@alexmolinaartista","facebook":"","instagram":"","youtube":"","spotify":"","applemusic":"","site":"https://alexmolinasenagua-glitch.github.io/alexmolina/"},"hero":{"tag":"Cantautor · Guitarrista · Intérprete — artista ecuatoriano","num":"25","numTxt":"años de trayectoria musical","genres":"Balada, Salsa, Cumbia."},"facts":[["25 años","de trayectoria a nivel nacional"],["Compositor","de la mayor parte de su repertorio"],["Colaboraciones","Manantial Orquesta, Falconi Jr., Tauro Jr."],["Sello","VILLAMUSIC RECORD"]],"heroPos":"50% 15%","premieres":[{"id":"mxezli9s74175","cover":"media/98603b77abee13a4.jpg","audio":null,"title":"MIX MARIA CRISTINA-DANIELA","kind":"Colaboración","date":"2026-12-21","time":"20:00","desc":"","yt":"","sp":"","pre":"","feat":true,"at":1797901200000}],"pub":true}</script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+const SP=q=>'https://open.spotify.com/search/'+encodeURIComponent('Alex Molina '+q);
+const DEF={
+ v:0,
+ tracks:[
+  {id:'t1',title:'Perderme en Ti',meta:'Balada · Sencillo',cover:'img/quisiera.jpg',link:SP('Perderme en Ti')},
+  {id:'t2',title:'El Amante',meta:'Balada · Sencillo',cover:'img/retrato.jpg',link:SP('El Amante')},
+  {id:'t3',title:'Perdóname',meta:'Balada · Sencillo',cover:'img/mar.jpg',link:SP('Perdóname')},
+  {id:'t4',title:'Algo de Mí',meta:'EP',cover:'img/hero.jpg',link:SP('Algo de Mí')},
+  {id:'t5',title:'Boquita Venenosa',meta:'Cumbia · ft. Tauro Jr. · Video oficial',cover:'img/boquita.jpg',link:'https://www.youtube.com/results?search_query='+encodeURIComponent('Alex Molina Boquita Venenosa')},
+  {id:'t6',title:'Quisiera Verte Un Poco Más',meta:'Sencillo',cover:'img/quisiera.jpg',link:SP('Quisiera Verte Un Poco Más')},
+  {id:'t7',title:'Para que lo baile el Ecuador entero',meta:'Salsa · con Manantial Orquesta',cover:'img/manantial.jpg',link:'https://www.youtube.com/results?search_query='+encodeURIComponent('Manantial Orquesta Alex Molina')}
+ ],
+ photos:[
+  {id:'p1',src:'img/hero.jpg',cap:'25 años de trayectoria musical'},
+  {id:'p2',src:'img/manantial.jpg',cap:'Manantial Orquesta x Alex Molina'},
+  {id:'p3',src:'img/boquita.jpg',cap:'Boquita Venenosa ft. Tauro Jr.'},
+  {id:'p4',src:'img/quisiera.jpg',cap:'Quisiera Verte Un Poco Más'},
+  {id:'p5',src:'img/retrato.jpg',cap:'Retrato de estudio'},
+  {id:'p6',src:'img/mar.jpg',cap:'Frente al mar'}
+ ],
+ events:[],
+ premieres:[],
+ bio:`Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.
+
+Su carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.
+
+Ha grabado y producido varios sencillos y producciones —entre ellas “Perderme en Ti”, “El Amante”, “Perdóname” y el EP “Algo de Mí”— disponibles en Spotify y Apple Music bajo el sello Fusion Music Records / GM Records. Su repertorio incluye también un tributo artístico a Emanuel, homenajeando a uno de los referentes de la balada latinoamericana.
+
+Se presenta como solista con voz y guitarra o con agrupación musical completa, y ha colaborado con orquestas reconocidas a nivel nacional como Manantial Orquesta, Falconi Jr. Orquesta y Tauro Jr.`,
+ heroImg:'img/hero-retrato.jpg', bioImg:'img/retrato.jpg', heroPos:'50% 15%',
+ hero:{tag:'Cantautor · Guitarrista · Intérprete — artista ecuatoriano',num:'25',numTxt:'años de trayectoria musical',genres:'Balada, Salsa, Cumbia, Tributo a Emanuel'},
+ facts:[['25 años','de trayectoria a nivel nacional'],['Compositor','de la mayor parte de su repertorio'],['Colaboraciones','Manantial Orquesta, Falconi Jr., Tauro Jr.'],['Sello','Fusion Music Records / GM Records']],
+ set:{pin:'2525',whatsapp:'',email:'',tiktok:'https://www.tiktok.com/@alexmolinaartista',facebook:'',instagram:'',youtube:'',spotify:'',applemusic:'',site:''}
+};
+const SOC=[['tiktok','TikTok'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['spotify','Spotify'],['applemusic','Apple Music']];
+
+/* ---------- storage (IndexedDB, blobs as files) ---------- */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((ok,ko)=>{try{const r=indexedDB.open('alexmolina',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}));
+const idb=(mode,fn)=>db().then(d=>new Promise((ok,ko)=>{const tx=d.transaction('kv',mode);const r=fn(tx.objectStore('kv'));tx.oncomplete=()=>ok(r&&r.result);tx.onerror=()=>ko(tx.error)}));
+const load=()=>Promise.race([idb('readonly',s=>s.get('state')).catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),2500))]);
+let S, urls=new Map();
+const save=()=>{S.v=Date.now();return idb('readwrite',s=>s.put(S,'state')).catch(()=>toast('No se pudo guardar en este navegador'))};
+const src=x=>{if(!x)return '';if(typeof x==='string')return x;if(!urls.has(x))urls.set(x,URL.createObjectURL(x));return urls.get(x)};
+
+/* ---------- render ---------- */
+let cur=-1;
+function render(){
+ $('#heroImg').src=src(S.heroImg);$('#heroImg').style.objectPosition=S.heroPos||'50% 15%';$('#bioImg').src=src(S.bioImg);
+ $('#heroTag').textContent=S.hero.tag;$('#heroNum').textContent=S.hero.num;$('#heroNumTxt').textContent=S.hero.numTxt;$('.years').style.display=S.hero.num?'':'none';
+ $('#heroGenres').innerHTML=S.hero.genres.split(',').map(g=>g.trim()).filter(Boolean).map(g=>`<span>${esc(g)}</span>`).join('');
+ $('#facts').innerHTML=S.facts.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+ $('#tracks').innerHTML=S.tracks.map((t,i)=>`<li data-i="${i}" class="${i===cur?'on':''}">
+  <img src="${esc(src(t.cover)||'img/hero.jpg')}" alt="" loading="lazy">
+  <div><h3>${esc(t.title)}${t.audio?'':'<span class="pill">en plataformas</span>'}</h3><div class="meta">${esc(t.meta)}</div></div>
+  <div class="acts">${t.link?`<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="Abrir en plataforma" data-stop><svg class="i"><use href="#i-link"/></svg></a>`:''}
+  <button type="button" data-share="t${i}" aria-label="Compartir"><svg class="i"><use href="#i-share"/></svg></button>
+  <button type="button" class="adm" data-tedit="${i}" aria-label="Editar canción"><svg class="i"><use href="#i-edit"/></svg></button>
+  ${i?`<button type="button" class="adm" data-up="tracks:${i}" aria-label="Subir en la lista">↑</button>`:''}
+  <button type="button" class="adm" data-del="tracks:${esc(t.id)}" aria-label="Eliminar" style="border-color:var(--ec3)"><svg class="i"><use href="#i-x"/></svg></button></div></li>`).join('');
+ const today=new Date();today.setHours(0,0,0,0);
+ const evs=[...S.events].sort((a,b)=>a.date.localeCompare(b.date));
+ const up=evs.filter(e=>new Date(e.date+'T00:00')>=today), past=evs.filter(e=>new Date(e.date+'T00:00')<today).reverse().slice(0,3);
+ const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ const ev=(e,p)=>{const d=new Date(e.date+'T00:00');return `<article class="ev ${p?'past':''}"><div class="d"><b>${d.getDate()}</b><span>${M[d.getMonth()]} ${d.getFullYear()}</span></div>
+  <div><h3>${esc(e.title)}</h3><div class="meta">${esc(e.place)}${e.time?' · '+esc(e.time):''}${p?' · realizado':''}</div></div>
+  <div class="acts" style="display:flex;gap:6px;flex-wrap:wrap">${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">Info</a>`:''}
+  <button type="button" data-share="e${esc(e.id)}" aria-label="Compartir"><svg class="i"><use href="#i-share"/></svg></button>
+  <button type="button" class="adm" data-edit="${esc(e.id)}" aria-label="Editar"><svg class="i"><use href="#i-edit"/></svg></button>
+  <button type="button" class="adm" data-del="events:${esc(e.id)}" aria-label="Eliminar" style="border-color:var(--ec3)"><svg class="i"><use href="#i-x"/></svg></button></div></article>`};
+ $('#events').innerHTML=(up.length?up.map(e=>ev(e)).join(''):`<div class="empty">Pronto anunciaremos nuevas fechas. ¿Quieres a Alex en tu evento? <a href="#contratar">Pide tu cotización</a>.</div>`)+past.map(e=>ev(e,1)).join('');
+ $('#grid').innerHTML=S.photos.map(p=>`<figure data-ph="${esc(p.id)}"><img src="${esc(src(p.src))}" alt="${esc(p.cap||'Foto de Alex Molina')}" loading="lazy">${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}<div class="tools adm"><button type="button" data-pedit="${esc(p.id)}" aria-label="Editar foto"><svg class="i"><use href="#i-edit"/></svg></button>${S.photos.indexOf(p)?`<button type="button" data-up="photos:${S.photos.indexOf(p)}" aria-label="Mover antes">←</button>`:''}</div><button type="button" class="x adm" data-del="photos:${esc(p.id)}" aria-label="Eliminar foto"><svg class="i"><use href="#i-x"/></svg></button></figure>`).join('')||'<div class="empty">Aún no hay fotos.</div>';
+ $('#bioTxt').innerHTML=S.bio.split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('');
+ const st=S.set;
+ $('#socials').innerHTML=SOC.map(([k,n])=>`<a href="${esc(st[k]||'#promo')}" ${st[k]?'target="_blank" rel="noopener"':'class="off"'}><svg class="i"><use href="#i-share"/></svg><span>${n}<small>${esc(st[k]?st[k].replace(/^https?:\/\/(www\.)?/,''):'Próximamente')}</small></span></a>`).join('');
+ $('#footContact').innerHTML=[st.whatsapp&&'WhatsApp: '+esc(st.whatsapp),st.email&&esc(st.email)].filter(Boolean).join(' · ')||'Contrataciones: usa el formulario de cotización';
+ $('#qMail').style.display=st.email?'':'none';
+ renderPrem();
+ promoOpts();
+ const sp=$('#sharePage');if(S.set.site&&window.qrcode){sp.hidden=false;$('#pageQR').innerHTML=qrSvg(S.set.site)}else sp.hidden=true;
+}
+
+/* ---------- estrenos ---------- */
+const TZ='America/Guayaquil';
+const pWhen=p=>{try{return new Date(p.at).toLocaleString('es-EC',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric',...(p.time?{hour:'2-digit',minute:'2-digit'}:{})})+(p.time?' (hora de Ecuador)':'')}catch(e){return p.date+' '+(p.time||'')}};
+const isOut=p=>Date.now()>=p.at;
+const pubBase=()=>(S.set.site||'').trim().replace(/#.*$/,'');
+const premLink=p=>pubBase()?pubBase()+'#estreno-'+p.id:(p.yt||p.sp||p.pre||'');
+const gcal=p=>{const f=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Estreno: '+p.title+' — Alex Molina')+'&dates='+f(p.at)+'/'+f(p.at+3600000)+'&details='+encodeURIComponent((p.desc||'')+'\n'+premLink(p))};
+const cdHTML=p=>`<div class="cd" data-at="${p.at}" aria-label="Cuenta regresiva"><div><b data-u="d">0</b><span>días</span></div><div><b data-u="h">0</b><span>horas</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>seg</span></div></div>`;
+function premActs(p,big){const out=isOut(p),L=(h,t,ic,cl='')=>h?`<a class="btn ${cl}" href="${esc(h)}" target="_blank" rel="noopener">${ic?`<svg class="i"><use href="#i-${ic}"/></svg>`:''}${t}</a>`:'';
+ return `<div class="pacts"><button type="button" class="solid" data-pshare="${esc(p.id)}"><svg class="i"><use href="#i-share"/></svg>Compartir estreno</button>
+ ${p.audio?`<button type="button" data-pplay="${esc(p.id)}"><svg class="i"><use href="#i-play"/></svg>${out?'Escuchar':'Escuchar adelanto'}</button>`:''}
+ ${out?L(p.yt,'Ver en YouTube')+L(p.sp,'Escuchar en Spotify'):L(p.pre,'Pre-guardar')+L(p.yt,'Ir al estreno en YouTube')+(big?L(gcal(p),'Recordarme','bell'):'')}
+ <button type="button" class="adm" data-pedit2="${esc(p.id)}"><svg class="i"><use href="#i-edit"/></svg>Editar</button>
+ <button type="button" class="adm" data-del="premieres:${esc(p.id)}" style="border-color:var(--ec3)"><svg class="i"><use href="#i-x"/></svg>Borrar</button></div>`}
+function renderPrem(){
+ const L=S.premieres||[],now=Date.now();
+ const up=L.filter(p=>p.at>now).sort((a,b)=>a.at-b.at), out=L.filter(p=>p.at<=now).sort((a,b)=>b.at-a.at);
+ const f=up.find(p=>p.feat)||up[0]||out[0];
+ const rest=[...up,...out].filter(p=>p!==f);
+ const badge=p=>isOut(p)?`<span class="badge out">Ya disponible · ${esc(p.kind)}</span>`:`<span class="badge"><svg class="i" style="width:16px;height:16px"><use href="#i-star"/></svg>Estreno · ${esc(p.kind)}</span>`;
+ $('#prem').innerHTML=!f?`<div class="empty">Muy pronto, nueva música de Alex Molina. Síguelo en redes para enterarte primero.</div>`:
+ `<article class="feat" id="estreno-${esc(f.id)}"><div class="cv"><img src="${esc(src(f.cover)||'img/hero.jpg')}" alt="Portada de ${esc(f.title)}"></div><div>${badge(f)}<h3>${esc(f.title)}</h3><div class="when">${esc(pWhen(f))}</div>${isOut(f)?'':cdHTML(f)}${f.desc?`<p class="desc">${esc(f.desc)}</p>`:''}${premActs(f,1)}</div></article>`+
+ (rest.length?`<div class="plist">${rest.map(p=>`<article class="pc" id="estreno-${esc(p.id)}"><img src="${esc(src(p.cover)||'img/hero.jpg')}" alt=""><div>${badge(p)}<h3>${esc(p.title)}</h3><div class="meta" style="color:var(--mute);font-size:14px">${esc(pWhen(p))}</div></div>${premActs(p)}</article>`).join('')}</div>`:'');
+ const hp=$('#heroPrem'),n=up[0];
+ if(n){const d=Math.floor((n.at-now)/864e5);hp.hidden=false;hp.innerHTML=`<svg class="i"><use href="#i-star"/></svg>Estreno: ${esc(n.title)} — ${d<1?'¡muy pronto!':d===1?'en 1 día':'en '+d+' días'}`;hp.href='#estreno-'+n.id}
+ else if(out[0]&&now-out[0].at<14*864e5){hp.hidden=false;hp.innerHTML=`<svg class="i"><use href="#i-star"/></svg>Nuevo: ${esc(out[0].title)} — ya disponible`;hp.href='#estreno-'+out[0].id}
+ else hp.hidden=true;
+ tick();
+}
+function tick(){let flip=false;$$('[data-at]').forEach(el=>{let r=+el.dataset.at-Date.now();if(r<=0){flip=true;r=0}const v={d:Math.floor(r/864e5),h:Math.floor(r/36e5)%24,m:Math.floor(r/6e4)%60,s:Math.floor(r/1e3)%60};el.querySelectorAll('[data-u]').forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(b.dataset.u==='d'?1:2,'0'))});if(flip&&S)render()}
+setInterval(tick,1000);
+function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith('estreno-'))return;const el=document.getElementById(h);if(el){el.scrollIntoView({block:'center'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}}
+addEventListener('hashchange',goHash);
+
+/* share studio */
+let spP=null,spFmt='story',spData='';
+const wrapTxt=(c,t,max)=>{const w=t.split(' '),L=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(c.measureText(tt).width>max&&l){L.push(l);l=x}else l=tt}L.push(l);return L};
+const loadImg=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u});
+async function drawPromo(p,fmt){
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=fmt==='story'?1920:1080,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const im=await loadImg(src(p.cover)||src(S.heroImg));const out=isOut(p);
+ const days=Math.floor((p.at-Date.now())/864e5);
+ const when=new Date(p.at).toLocaleString('es-EC',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',...(p.time?{hour:'2-digit',minute:'2-digit'}:{})});
+ const line=out?'¡YA DISPONIBLE!':days<1?'¡MUY PRONTO!':days===1?'FALTA 1 DÍA':'FALTAN '+days+' DÍAS';
+ const pill=(x,y,txt,center)=>{g.font='600 52px Oswald, Impact, sans-serif';const w=g.measureText(txt).width+64;const X=center?x-w/2:x;g.fillStyle='#d9a93f';g.beginPath();g.roundRect(X,y,w,84,42);g.fill();g.fillStyle='#1a1306';g.textAlign='left';g.fillText(txt,X+32,y+62)};
+ const cover=(x,y,w,h,r)=>{if(!im)return;const s=Math.max(w/im.width,h/im.height),iw=im.width*s,ih=im.height*s;g.save();g.beginPath();g.roundRect(x,y,w,h,r);g.clip();g.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);g.restore()};
+ g.fillStyle='#0b0a0d';g.fillRect(0,0,W,H);
+ if(fmt==='story'){
+  const rg=g.createRadialGradient(W/2,300,50,W/2,300,900);rg.addColorStop(0,'#4a3712');rg.addColorStop(1,'#0b0a0d');g.fillStyle=rg;g.fillRect(0,0,W,H);
+  g.fillStyle='#ffd100';g.fillRect(0,0,W/2,14);g.fillStyle='#034ea2';g.fillRect(W/2,0,W/4,14);g.fillStyle='#ef3340';g.fillRect(W*.75,0,W/4,14);
+  pill(W/2,120,out?'NUEVO '+p.kind.toUpperCase():'ESTRENO · '+p.kind.toUpperCase(),1);
+  g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=60;g.shadowOffsetY=24;g.fillStyle='#000';g.beginPath();g.roundRect(110,260,860,860,36);g.fill();g.shadowColor='transparent';
+  cover(110,260,860,860,36);
+  g.textAlign='center';g.fillStyle='#f3ede2';g.font='600 92px Oswald, Impact, sans-serif';
+  let y=1240;for(const l of wrapTxt(g,p.title.toUpperCase(),940).slice(0,2)){g.fillText(l,W/2,y);y+=100}
+  g.fillStyle='#f2cf74';g.font='42px "DM Sans", sans-serif';g.fillText(when,W/2,y+10);
+  g.font='600 76px Oswald, Impact, sans-serif';g.fillStyle='#d9a93f';g.fillText(line,W/2,y+120);
+  g.font='120px Yellowtail, cursive';g.fillStyle='#f2cf74';g.fillText('Alex Molina',W/2,1770);
+  g.font='34px "DM Sans", sans-serif';g.fillStyle='#b3aa9c';g.fillText(pubBase().replace(/^https?:\/\//,'')||'@alexmolinaartista',W/2,1850);
+ }else{
+  cover(0,0,W,H,0);
+  const lg=g.createLinearGradient(0,H*.3,0,H);lg.addColorStop(0,'rgba(11,10,13,0)');lg.addColorStop(.55,'rgba(11,10,13,.85)');lg.addColorStop(1,'rgba(11,10,13,.97)');g.fillStyle=lg;g.fillRect(0,0,W,H);
+  pill(60,60,out?'NUEVO':'ESTRENO');
+  g.textAlign='left';g.fillStyle='#f3ede2';g.font='600 84px Oswald, Impact, sans-serif';
+  const T=wrapTxt(g,p.title.toUpperCase(),960).slice(0,2);let y=H-300-(T.length-1)*90;for(const l of T){g.fillText(l,60,y);y+=90}
+  g.fillStyle='#f2cf74';g.font='38px "DM Sans", sans-serif';g.fillText(when,60,y+4);
+  g.fillStyle='#d9a93f';g.font='600 60px Oswald, Impact, sans-serif';g.fillText(line,60,y+84);
+  g.textAlign='right';g.font='80px Yellowtail, cursive';g.fillStyle='#f2cf74';g.fillText('Alex Molina',W-50,H-50);
+ }
+ return c.toDataURL('image/jpeg',.9);
+}
+function premMsg(p){const L=premLink(p),out=isOut(p),days=Math.floor((p.at-Date.now())/864e5);
+ return out?`🎶 ¡Ya disponible! “${p.title}”, ${p.kind.toLowerCase()} nuevo de Alex Molina.${p.desc?'\n'+p.desc:''}${L?'\n👉 '+L:''}\n\n${tags}`
+ :`🔥 ¡ESTRENO! “${p.title}” — ${p.kind.toLowerCase()} nuevo de Alex Molina.\n📅 ${pWhen(p)}${days>1?'\n⏳ Faltan '+days+' días':days===1?'\n⏳ Falta 1 día':''}${p.desc?'\n'+p.desc:''}${L?'\n👉 '+L:''}\n\n${tags}`}
+async function openPremShare(id){
+ spP=S.premieres.find(x=>x.id===id);if(!spP)return;
+ const L=premLink(spP);$('#spLink').value=L||'Sin enlace todavía';$('#spMsg').value=premMsg(spP);
+ $('#spNote').innerHTML=pubBase()?'Este enlace abre tu página directo en este estreno. Funciona para cualquier persona, en cualquier país.'
+  :L?'Este enlace lleva a la plataforma del estreno. Para que lleve a <b>tu página completa</b>, configura tu enlace público. <a href="#" data-open="dPub">Obtener mi enlace público</a>'
+  :'Aún no hay enlace: agrega un enlace de YouTube o Spotify al estreno, o <a href="#" data-open="dPub">obtén tu enlace público</a>.';
+ $('#spQR').innerHTML='';if(L&&window.qrcode){try{const q=qrcode(0,'M');q.addData(L);q.make();$('#spQR').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){}}
+ $('#dShareP').showModal();await drawSp();
+}
+async function drawSp(){$$('.fmt button').forEach(b=>b.classList.toggle('on',b.dataset.fmt===spFmt));$('#spImg').style.opacity=.4;spData=await drawPromo(spP,spFmt);$('#spImg').src=spData;$('#spImg').style.opacity=1}
+$$('.fmt button').forEach(b=>b.onclick=()=>{spFmt=b.dataset.fmt;drawSp()});
+const spName=()=>'estreno-'+spP.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,30)+'-'+spFmt+'.jpg';
+$('#spCopyL').onclick=()=>{const L=premLink(spP);L?copy(L):toast('Todavía no hay enlace')};
+$('#spCopyM').onclick=()=>copy($('#spMsg').value);
+$('#spSave').onclick=()=>{const b64=spData.split(',')[1];if(AA&&AA.saveImage){AA.saveImage(spName(),b64);return}
+ try{const a=document.createElement('a');a.href=spData;a.download=spName();document.body.append(a);a.click();a.remove();$('#spHint').textContent='Si no se descargó, mantén presionada la imagen y elige "Guardar imagen".'}catch(e){}};
+$('#spShare').onclick=async()=>{const msg=$('#spMsg').value,b64=spData.split(',')[1];
+ if(AA&&AA.shareImage){AA.shareImage(b64,msg);return}
+ try{const blob=await (await fetch(spData)).blob();const file=new File([blob],spName(),{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg});return}}catch(e){if(e.name==='AbortError')return}
+ copy(msg);$('#spHint').textContent='Mensaje copiado. Guarda la imagen (o mantenla presionada) y publícala con el texto.'};
+document.addEventListener('click',e=>{const n=e.target.closest('[data-net]');if(!n||!spP)return;const m=encodeURIComponent($('#spMsg').value),L=premLink(spP),U=encodeURIComponent(L);
+ const u={wa:'https://wa.me/?text='+m,fb:L?'https://www.facebook.com/sharer/sharer.php?u='+U+'&quote='+m:'',x:'https://twitter.com/intent/tweet?text='+m,tg:'https://t.me/share/url?url='+U+'&text='+m}[n.dataset.net];
+ if(!u){copy($('#spMsg').value);toast('Facebook necesita un enlace; el mensaje se copió');return}openX(u)});
+function playPrem(id){const p=S.premieres.find(x=>x.id===id);if(!p||!p.audio)return;cur=-1;$$('#tracks li').forEach(li=>li.classList.remove('on'));
+ $('#nowCover').src=src(p.cover)||src(S.heroImg);$('#nowTitle').textContent=p.title;$('#nowMeta').textContent=(isOut(p)?'':'Adelanto · ')+p.kind;au.src=src(p.audio);au.play().catch(()=>{});toast('Reproduciendo: '+p.title)}
+
+/* ---------- player ---------- */
+const au=$('#audio');
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+function pick(i,play=true){
+ const t=S.tracks[i];if(!t)return;cur=i;
+ $('#nowCover').src=src(t.cover)||'img/hero.jpg';$('#nowTitle').textContent=t.title;$('#nowMeta').textContent=t.meta||'Alex Molina';
+ $$('#tracks li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));
+ if(t.audio){au.src=src(t.audio);if(play)au.play().catch(()=>{})}
+ else{au.removeAttribute('src');au.load();setPP(false);if(play&&t.link){toast('Esta canción está en plataformas digitales');openX(t.link)}}
+}
+const setPP=on=>{$('#bPlay').innerHTML=`<svg class="i" style="width:24px;height:24px"><use href="#i-${on?'pause':'play'}"/></svg>`;$('#bPlay').setAttribute('aria-label',on?'Pausar':'Reproducir')};
+au.onplay=()=>setPP(true);au.onpause=()=>setPP(false);
+au.ontimeupdate=()=>{$('#barFill').style.width=(au.currentTime/au.duration*100||0)+'%';$('#tCur').textContent=fmt(au.currentTime);$('#tDur').textContent=fmt(au.duration)};
+au.onended=()=>step(1);
+const step=d=>{const n=S.tracks.length;if(!n)return;let i=cur;for(let k=0;k<n;k++){i=(i+d+n)%n;if(S.tracks[i].audio)return pick(i)}pick((cur+d+n)%n,false)};
+$('#bPlay').onclick=()=>{if(!au.src){const i=S.tracks.findIndex(t=>t.audio);return i<0?toast('Sube tus MP3 en Modo artista para reproducir aquí'):pick(i)}au.paused?au.play().catch(()=>{}):au.pause()};
+$('#bPrev').onclick=()=>step(-1);$('#bNext').onclick=()=>step(1);
+$('#bar').onclick=e=>{if(au.duration){const r=e.currentTarget.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}};
+$('#bar').onkeydown=e=>{if(e.key==='ArrowRight')au.currentTime+=5;if(e.key==='ArrowLeft')au.currentTime-=5};
+
+/* ---------- sharing ---------- */
+const pageUrl=()=>S.set.site||location.href.split('#')[0];
+const tags='#AlexMolina #MúsicaEcuatoriana #Ecuador #Balada #Salsa #Cumbia';
+function shareText(k){
+ if(k==='site')return `🎶 Conoce la música de Alex Molina, cantautor ecuatoriano con 25 años de trayectoria. Balada · Salsa · Cumbia.`;
+ if(k[0]==='t'){const t=S.tracks[+k.slice(1)];return `🎶 Escucha “${t.title}” de Alex Molina${t.meta?' ('+t.meta+')':''}.`}
+ if(k[0]==='e'){const e=S.events.find(x=>x.id===k.slice(1));if(!e)return '';const d=new Date(e.date+'T00:00').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'});return `📅 ${e.title} — Alex Molina en vivo. ${d}${e.time?', '+e.time:''} en ${e.place}. ¡No te lo pierdas!`}
+ if(k[0]==='r'){const p=S.premieres.find(x=>x.id===k.slice(1));return p?premMsg(p).split('\n\n')[0]:''}
+ if(k[0]==='p'){const p=S.photos.find(x=>x.id===k.slice(1));return `📸 ${p?.cap||'Alex Molina'} — Alex Molina, artista ecuatoriano.`}
+ return '';
+}
+async function share(k){
+ const text=shareText(k),url=pageUrl();
+ if(AA){AA.share(text+'\n'+tags+'\n'+url);return}
+ try{if(navigator.share){await navigator.share({title:'Alex Molina',text,url});return}}catch(e){if(e.name==='AbortError')return}
+ openShare(text,url);
+}
+function openShare(text,url){
+ const d=$('#dShare')||(()=>{const x=document.createElement('dialog');x.id='dShare';document.body.append(x);return x})();
+ const T=encodeURIComponent(text+' '+tags),U=encodeURIComponent(url);
+ d.innerHTML=`<h3>Compartir</h3><p class="lead" style="margin:4px 0 14px">${esc(text)}</p><div style="display:flex;gap:8px;flex-wrap:wrap">
+ <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/?text=${T}%20${U}">WhatsApp</a>
+ <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${U}">Facebook</a>
+ <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${T}&url=${U}">X</a>
+ <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${U}&text=${T}">Telegram</a>
+ <button type="button" id="cpy">Copiar texto y enlace</button></div><p style="color:var(--mute);font-size:14px">Para Instagram y TikTok: copia el texto y pégalo en tu publicación.</p><div class="row"><button type="button" data-close>Cerrar</button></div>`;
+ d.querySelector('#cpy').onclick=()=>copy(text+'\n'+tags+'\n'+url);
+ d.showModal();
+}
+const copy=t=>AA?(AA.copy(t),toast('Copiado ✓')):navigator.clipboard.writeText(t).then(()=>toast('Copiado ✓'),()=>toast('No se pudo copiar; selecciona el texto manualmente'));
+$('#shareSite').onclick=()=>share('site');
+
+/* promo studio */
+function promoOpts(){
+ const sel=$('#pWhat'),v=sel.value;
+ sel.innerHTML=`<option value="site">Mi sitio / mi música en general</option>`+S.tracks.map((t,i)=>`<option value="t${i}">Canción: ${esc(t.title)}</option>`).join('')+(S.premieres||[]).map(p=>`<option value="r${esc(p.id)}">Estreno: ${esc(p.title)}</option>`).join('')+S.events.map(e=>`<option value="e${esc(e.id)}">Evento: ${esc(e.title)} (${esc(e.date)})</option>`).join('')+S.photos.map(p=>`<option value="p${esc(p.id)}">Foto: ${esc(p.cap||'sin título')}</option>`).join('');
+ if([...sel.options].some(o=>o.value===v))sel.value=v;promo();
+}
+function promo(){
+ const k=$('#pWhat').value||'site',x=$('#pExtra').value.trim();
+ const txt=shareText(k)+(x?'\n'+x:'')+'\n\n'+tags+(S.set.tiktok?'\n@alexmolinaartista':'')+'\n'+pageUrl();
+ $('#pTxt').textContent=txt;
+ let img=src(S.heroImg);if(k[0]==='t')img=src(S.tracks[+k.slice(1)].cover)||img;if(k[0]==='p')img=src(S.photos.find(p=>p.id===k.slice(1))?.src)||img;if(k[0]==='r')img=src(S.premieres.find(p=>p.id===k.slice(1))?.cover)||img;
+ $('#pImg').src=img;
+ const T=encodeURIComponent(txt),U=encodeURIComponent(pageUrl());
+ $('#pWa').href='https://wa.me/?text='+T;$('#pFb').href='https://www.facebook.com/sharer/sharer.php?u='+U;$('#pX').href='https://twitter.com/intent/tweet?text='+T;
+}
+$('#pWhat').onchange=promo;$('#pExtra').oninput=promo;$('#pCopy').onclick=()=>copy($('#pTxt').textContent);
+
+/* ---------- admin ---------- */
+const setAdmin=on=>{document.body.classList.toggle('admin',on);$('#adminBtn').textContent=on?'Salir':'Modo artista';$('#adminBtn').setAttribute('aria-pressed',on);try{sessionStorage.am=on?'1':''}catch(e){}};
+$('#adminBtn').onclick=()=>{if(document.body.classList.contains('admin'))return setAdmin(false);$('#pin').value='';$('#pinErr').textContent='';$('#dPin').showModal()};
+$('#fPin').onsubmit=e=>{if($('#pin').value.trim()!==String(S.set.pin)){e.preventDefault();$('#pinErr').textContent='PIN incorrecto';return}setAdmin(true);toast('Modo artista activado: ya puedes subir y editar')};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();const d=$('#'+o.dataset.open);d.querySelector('form')?.reset();if(o.dataset.open==='dEvent'){editing=null;$('#evHead').textContent='Nuevo evento'}if(o.dataset.open==='dPrem'){editPrem=null;$('#prHead').textContent='Nuevo estreno'}if(o.dataset.open==='dPub')openPub();if(o.dataset.open==='dTrack'){editTrack=null;$('#trHead').textContent='Subir canción'}if(o.dataset.open==='dBio'){$('#bTxt').value=S.bio;$('#bFacts').value=S.facts.map(f=>f.join(' | ')).join('\n')}if(o.dataset.open==='dHero'){$('#hTag').value=S.hero.tag;$('#hNum').value=S.hero.num;$('#hNumTxt').value=S.hero.numTxt;$('#hGen').value=S.hero.genres;$('#hPos').value=S.heroPos||'50% 15%'}if(o.dataset.open==='dSet')fillSet();d.showModal();return}
+ const sh=e.target.closest('[data-share]');if(sh){e.stopPropagation();share(sh.dataset.share);return}
+ const dl=e.target.closest('[data-del]');if(dl){e.stopPropagation();const[k,id]=dl.dataset.del.split(':');const i=S[k].findIndex(x=>x.id===id);if(i<0)return;const [gone]=S[k].splice(i,1);if(k==='tracks'&&i===cur){au.pause();cur=-1}save();render();undo(k,i,gone);return}
+ const ps=e.target.closest('[data-pshare]');if(ps){openPremShare(ps.dataset.pshare);return}
+ const pp=e.target.closest('[data-pplay]');if(pp){playPrem(pp.dataset.pplay);return}
+ const pe2=e.target.closest('[data-pedit2]');if(pe2){const p=S.premieres.find(x=>x.id===pe2.dataset.pedit2);editPrem=p.id;$('#fPrem').reset();$('#prHead').textContent='Editar estreno';$('#rTitle').value=p.title;$('#rKind').value=p.kind;$('#rDate').value=p.date;$('#rTime').value=p.time||'';$('#rDesc').value=p.desc||'';$('#rYt').value=p.yt||'';$('#rSp').value=p.sp||'';$('#rPre').value=p.pre||'';$('#rFeat').checked=!!p.feat;$('#dPrem').showModal();return}
+ const ex=e.target.closest('[data-export]');if(ex){exportSite();return}
+ const te=e.target.closest('[data-tedit]');if(te){e.stopPropagation();const t=S.tracks[+te.dataset.tedit];editTrack=t.id;$('#fTrack').reset();$('#trHead').textContent='Editar canción';$('#tTitle').value=t.title;$('#tMeta').value=t.meta||'';$('#tLink').value=t.link||'';$('#dTrack').showModal();return}
+ const upb=e.target.closest('[data-up]');if(upb){e.stopPropagation();const[k,i]=upb.dataset.up.split(':');const n=+i;[S[k][n-1],S[k][n]]=[S[k][n],S[k][n-1]];cur=-1;save();render();return}
+ const pe=e.target.closest('[data-pedit]');if(pe){e.stopPropagation();const ph=S.photos.find(x=>x.id===pe.dataset.pedit);editPhoto=ph.id;$('#fPhoto').reset();$('#phPrev').src=src(ph.src);$('#phCap').value=ph.cap||'';$('#dPhoto').showModal();return}
+ const ed=e.target.closest('[data-edit]');if(ed){const ev=S.events.find(x=>x.id===ed.dataset.edit);editing=ev.id;$('#evHead').textContent='Editar evento';$('#eTitle').value=ev.title;$('#eDate').value=ev.date;$('#eTime').value=ev.time||'';$('#ePlace').value=ev.place;$('#eLink').value=ev.link||'';$('#dEvent').showModal();return}
+ if(e.target.closest('[data-stop]'))return;
+ const li=e.target.closest('#tracks li');if(li){pick(+li.dataset.i);return}
+ const f=e.target.closest('#grid figure');if(f){const p=S.photos.find(x=>x.id===f.dataset.ph);$('#lbImg').src=src(p.src);$('#lbCap').textContent=p.cap||'';$('#lbShare').onclick=()=>share('p'+p.id);$('#lb').showModal()}
+});
+function undo(k,i,item){const t=$('#toast');t.innerHTML='Eliminado · <u style="pointer-events:auto;cursor:pointer" id="und">Deshacer</u>';t.style.pointerEvents='auto';t.classList.add('on');clearTimeout(toast.h);
+ t.querySelector('#und').onclick=()=>{S[k].splice(i,0,item);save();render();t.classList.remove('on')};toast.h=setTimeout(()=>{t.classList.remove('on');t.style.pointerEvents='none'},5000)}
+
+let editTrack=null,editPhoto=null,editPrem=null;
+$('#fPrem').onsubmit=async()=>{const d={title:$('#rTitle').value.trim(),kind:$('#rKind').value,date:$('#rDate').value,time:$('#rTime').value,desc:$('#rDesc').value.trim(),yt:fixU($('#rYt').value),sp:fixU($('#rSp').value),pre:fixU($('#rPre').value),feat:$('#rFeat').checked};
+ {const [y,mo,da]=d.date.split('-').map(Number),[h,mi]=(d.time||'00:00').split(':').map(Number);d.at=Date.UTC(y,mo-1,da,h+5,mi)}const c=$('#rCover').files[0],a=$('#rAudio').files[0];
+ if(d.feat)S.premieres.forEach(p=>p.feat=false);
+ let p=editPrem&&S.premieres.find(x=>x.id===editPrem);if(p)Object.assign(p,d);else{p={id:uid(),cover:S.heroImg,audio:null,...d};S.premieres.push(p)}
+ if(c)p.cover=await shrink(c);if(a)p.audio=await smallAudio(a,p.title);save();render();toast(editPrem?'Estreno actualizado ✓':'Estreno creado ✓ Ahora compártelo');if(!editPrem)setTimeout(()=>openPremShare(p.id),400)};
+$('#fPub').onsubmit=e=>{e.preventDefault();let u=fixU($('#pubUrl').value);S.set.site=u;save();render();openPub();toast(u?'Dirección guardada ✓':'Dirección borrada')};
+$('#openDrop').onclick=()=>openX('https://app.netlify.com/drop');
+$('#fTrack').onsubmit=async e=>{const f=$('#tFile').files[0],c=$('#tCover').files[0],l=fixU($('#tLink').value);
+ if(editTrack){const t=S.tracks.find(x=>x.id===editTrack);t.title=$('#tTitle').value.trim();t.meta=$('#tMeta').value.trim();t.link=l;if(f)t.audio=await smallAudio(f,t.title);if(c)t.cover=await shrink(c);cur=-1;save();render();toast('Canción actualizada ✓');return}
+ if(!f&&!l){e.preventDefault();toast('Sube un MP3 o pega un enlace');return}
+ S.tracks.unshift({id:uid(),title:$('#tTitle').value.trim(),meta:$('#tMeta').value.trim(),audio:f?await smallAudio(f,$('#tTitle').value.trim()):null,cover:c?await shrink(c):'img/hero.jpg',link:l});cur=-1;save();render();toast('Canción publicada ✓')};
+let editing=null;
+$('#fEvent').onsubmit=()=>{const d={title:$('#eTitle').value.trim(),date:$('#eDate').value,time:$('#eTime').value,place:$('#ePlace').value.trim(),link:fixU($('#eLink').value)};
+ if(editing)Object.assign(S.events.find(x=>x.id===editing),d);else S.events.push({id:uid(),...d});save();render();toast('Evento guardado ✓')};
+$('#photoIn').onchange=async e=>{const fs=[...e.target.files];for(const f of fs)S.photos.unshift({id:uid(),src:await shrink(f),cap:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ')});e.target.value='';save();render();toast(fs.length+' foto(s) subida(s) ✓')};
+$('#fBio').onsubmit=async()=>{S.bio=$('#bTxt').value.trim()||S.bio;S.facts=$('#bFacts').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x[0]).map(([a,...b])=>[a,b.join(' | ')]);const b=$('#bImg').files[0];if(b)S.bioImg=await shrink(b);save();render();toast('Biografía actualizada ✓')};
+$('#fHero').onsubmit=async()=>{S.hero={tag:$('#hTag').value.trim(),num:$('#hNum').value.trim(),numTxt:$('#hNumTxt').value.trim(),genres:$('#hGen').value};S.heroPos=$('#hPos').value;const h=$('#hImg').files[0];if(h)S.heroImg=await shrink(h);save();render();toast('Portada actualizada ✓')};
+$('#hReset').onclick=()=>{S.hero={...DEF.hero};S.heroImg=DEF.heroImg;S.heroPos=DEF.heroPos;save();render();$('#dHero').close();toast('Portada original restaurada')};
+$('#heroIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.heroImg=await shrink(f);e.target.value='';save();render();toast('Foto de portada cambiada ✓')};
+$('#bioIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.bioImg=await shrink(f);e.target.value='';save();render();toast('Foto de biografía cambiada ✓')};
+$('#fPhoto').onsubmit=async()=>{const ph=S.photos.find(x=>x.id===editPhoto);if(!ph)return;ph.cap=$('#phCap').value.trim();const f=$('#phFile').files[0];if(f)ph.src=await shrink(f);if($('#phHero').checked)S.heroImg=ph.src;if($('#phBio').checked)S.bioImg=ph.src;save();render();toast('Foto actualizada ✓')};
+function fillSet(){const st=S.set;$('#setFields').innerHTML=[['whatsapp','WhatsApp para contrataciones (con código de país, ej. 593991234567)','tel'],['email','Correo de contacto','email'],...SOC.map(([k,n])=>[k,'Enlace de '+n,'url']),['site','Dirección de tu sitio publicado (para compartir)','url']].map(([k,l,t])=>`<label for="s_${k}">${l}</label><input id="s_${k}" type="${t==='url'?'text':t}" ${t==='url'?'inputmode="url" autocapitalize="off"':''} value="${esc(st[k])}">`).join('');$('#sPin').value=st.pin}
+$('#fSet').onsubmit=()=>{for(const k of Object.keys(S.set)){const el=$('#s_'+k);if(el)S.set[k]=['whatsapp','email','pin'].includes(k)?el.value.trim():fixU(el.value)}S.set.whatsapp=S.set.whatsapp.replace(/\D/g,'');if($('#sPin').value.trim())S.set.pin=$('#sPin').value.trim();save();render();toast('Ajustes guardados ✓')};
+/* resize large photos so the site stays light */
+const shrink=f=>new Promise(ok=>{const im=new Image();im.onload=()=>{const m=1400,r=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>ok(b||f),'image/jpeg',.85)};im.onerror=()=>ok(f);im.src=URL.createObjectURL(f)});
+
+/* ---------- backup / export ---------- */
+const toData=x=>typeof x==='string'&&!x.startsWith('img/')?Promise.resolve(x):(typeof x==='string'?fetch(x).then(r=>r.blob()):Promise.resolve(x)).then(b=>b?new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}):null).catch(()=>x);
+async function packed(){const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[]}));o.v=S.v;
+ o.tracks=await Promise.all(S.tracks.map(async t=>({...t,audio:t.audio?await toData(t.audio):null,cover:await toData(t.cover)})));
+ o.photos=await Promise.all(S.photos.map(async p=>({...p,src:await toData(p.src)})));
+ o.premieres=await Promise.all((S.premieres||[]).map(async p=>({...p,cover:await toData(p.cover),audio:p.audio?await toData(p.audio):null})));
+ o.heroImg=await toData(S.heroImg);o.bioImg=await toData(S.bioImg);return o}
+const AA=window.AndroidApp;
+const fixU=u=>{u=(u||'').trim();return u&&!/^[a-z]+:/i.test(u)?'https://'+u.replace(/^\/+/,''):u};
+const openX=u=>AA?AA.openUrl(u):window.open(u,'_blank','noopener');
+function dl(name,text,type){if(AA){try{const b=new Blob([text],{type});const r=new FileReader();r.onload=()=>{AA.saveFile(name,type,String(r.result).split(',')[1]);};r.readAsDataURL(b);return}catch(e){}}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();toast('Descargando '+name)}catch(e){toast('Tu navegador bloqueó la descarga')}}
+$('#bBackup').onclick=async()=>{toast('Preparando respaldo…');const p=await packed();delete p.set.pin;dl('alexmolina-respaldo.json',JSON.stringify(p),'application/json')};
+async function exportSite(){toast('Preparando sitio… puede tardar si hay mucha música');const p=await packed();p.pub=true;delete p.set.pin;let qr='';try{qr=await (await fetch('js/qrcode.js')).text()}catch(e){}
+ const json=JSON.stringify(p).replace(/</g,'\\u003c');
+ let html=SRC.replace(/<script type="application\/json" id="seed">[\s\S]*?<\/script>/,()=>'<script type="application/json" id="seed">'+json+'<\/script>');
+ let ic='';try{ic=await toData('img/icon-192.png')}catch(e){}
+ html=html.replace(/(<img[^>]*?) src="img\/[^"]*"/g,'$1');
+ html=html.replace('<link rel="manifest" href="manifest.json">','').replace(/href="img\/icon-192.png"/g,()=>'href="'+ic+'"');
+ if(qr)html=html.replace(/<script src="js\/qrcode.js" id="qrlib"><\/script>/,()=>'<script id="qrlib">'+qr.replace(/<\/script/gi,'<\\/script')+'<\/script>');
+ dl('index.html',html,'text/html')}
+$('#bRestore').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);S={...DEF,...o,set:{...DEF.set,...o.set,pin:S.set.pin}};save();render();toast('Respaldo restaurado ✓')}).catch(()=>toast('Archivo de respaldo no válido'));e.target.value=''};
+
+/* ---------- audio: convertir a MP3 para que pese poco ---------- */
+let lameP=null;
+const loadLame=()=>lameP||(lameP=new Promise((ok,ko)=>{if(window.lamejs)return ok();const sc=document.createElement('script');sc.src='js/lame.min.js';sc.onload=()=>ok();sc.onerror=()=>{lameP=null;ko(new Error('No se pudo cargar el conversor de audio'))};document.head.append(sc)}));
+const MB=1048576;
+const needsMp3=b=>b instanceof Blob&&(!/audio\/(mpeg|mp3)/.test(b.type)||b.size>12*MB);
+async function toMp3(blob,prog){
+ await loadLame();
+ const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();let ab;
+ try{ab=await ac.decodeAudioData(await blob.arrayBuffer())}finally{try{ac.close()}catch(e){}}
+ const ch=Math.min(2,ab.numberOfChannels),enc=new lamejs.Mp3Encoder(ch,ab.sampleRate,128);
+ const L=ab.getChannelData(0),Rc=ch>1?ab.getChannelData(1):null,n=L.length,BL=1152*16,out=[];
+ const cv=(f,a,b)=>{const o=new Int16Array(b-a);for(let i=a;i<b;i++){const v=f[i]<-1?-1:f[i]>1?1:f[i];o[i-a]=v<0?v*32768:v*32767}return o};
+ for(let i=0,k=0;i<n;i+=BL,k++){const e=Math.min(n,i+BL),d=Rc?enc.encodeBuffer(cv(L,i,e),cv(Rc,i,e)):enc.encodeBuffer(cv(L,i,e));if(d.length)out.push(new Uint8Array(d));if(k%30===0){prog&&prog(Math.round(i/n*100));await new Promise(r=>setTimeout(r))}}
+ const f=enc.flush();if(f.length)out.push(new Uint8Array(f));
+ return new Blob(out,{type:'audio/mpeg'})}
+async function smallAudio(f,label){
+ if(!needsMp3(f))return f;
+ try{const m=await toMp3(f,p=>toast('Convirtiendo «'+label+'» a MP3… '+p+'%'));toast('Audio listo: '+(f.size/MB).toFixed(1)+' MB → '+(m.size/MB).toFixed(1)+' MB ✓');return m.size<f.size||!/mpeg/.test(f.type)?m:f}
+ catch(e){toast('No se pudo convertir el audio; se guardó el original');return f}}
+
+/* ---------- publish (GitHub Pages) + QR ---------- */
+const qrSvg=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}};
+async function qrPoster(url){
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const rg=g.createRadialGradient(W/2,200,40,W/2,200,900);rg.addColorStop(0,'#4a3712');rg.addColorStop(1,'#0b0a0d');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ g.fillStyle='#ffd100';g.fillRect(0,0,W/2,14);g.fillStyle='#034ea2';g.fillRect(W/2,0,W/4,14);g.fillStyle='#ef3340';g.fillRect(W*.75,0,W/4,14);
+ g.textAlign='center';g.fillStyle='#f2cf74';g.font='150px Yellowtail, cursive';g.fillText('Alex Molina',W/2,210);
+ g.fillStyle='#b3aa9c';g.font='42px "DM Sans", sans-serif';g.fillText('Artista ecuatoriano · Balada · Salsa · Cumbia',W/2,285);
+ g.fillStyle='#fff';g.beginPath();g.roundRect(170,340,740,740,40);g.fill();
+ const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),cs=Math.floor(660/n),off=170+(740-cs*n)/2;
+ g.fillStyle='#0b0a0d';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(off+k*cs,off-170+340+r*cs,cs,cs);
+ g.fillStyle='#f3ede2';g.font='600 66px Oswald, Impact, sans-serif';g.fillText('ESCANEA Y ESCUCHA MI MÚSICA',W/2,1170);
+ g.fillStyle='#f2cf74';g.font='38px "DM Sans", sans-serif';g.fillText(url.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,1240);
+ return c.toDataURL('image/jpeg',.92)}
+let qrData='';
+async function openPub(){
+ const gh=await idb('readonly',s=>s.get('gh')).catch(()=>null)||{};
+ $('#ghToken').value=gh.tok||'';$('#ghRepo').value=gh.repo||'alexmolina';$('#pubUrl').value=S.set.site||'';$('#ghHelp').open=!gh.tok;
+ const u=S.set.site;$('#pubOn').hidden=!u;$('#pubOff').hidden=!!u;
+ if(u){$('#pubShow').textContent=u;$('#qrImg').src='';qrData=await qrPoster(u);$('#qrImg').src=qrData}
+ if(!$('#dPub').open)$('#dPub').showModal()}
+$('#ghJoin').onclick=e=>{e.preventDefault();openX('https://github.com/signup')};
+$('#ghTok').onclick=e=>{e.preventDefault();openX('https://github.com/settings/tokens/new?scopes=repo&description=App%20Alex%20Molina')};
+$('#qrShare').onclick=()=>{const t='🎶 Escanea o abre la página oficial de Alex Molina: '+S.set.site;if(AA&&AA.shareImage)return AA.shareImage(qrData.split(',')[1],t);copy(t)};
+$('#qrSave').onclick=()=>{if(AA&&AA.saveImage)return AA.saveImage('qr-alex-molina.jpg',qrData.split(',')[1]);try{const a=document.createElement('a');a.href=qrData;a.download='qr-alex-molina.jpg';document.body.append(a);a.click();a.remove()}catch(e){}toast('Si no se descargó, mantén presionada la imagen para guardarla')};
+$('#pubCopy').onclick=()=>copy(S.set.site);$('#pubOpen').onclick=()=>openX(S.set.site);
+$('#pageCopy').onclick=()=>copy(S.set.site);$('#pageShare').onclick=()=>share('site');
+const b64of=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.readAsDataURL(b)});
+let assetsP=null;
+const loadAssets=()=>assetsP||(assetsP=new Promise(ok=>{if(window.AM_ASSETS)return ok();const sc=document.createElement('script');sc.src='js/assets.js';sc.onload=()=>ok();sc.onerror=()=>{assetsP=null;ok()};document.head.append(sc)}));
+const toBlob=async x=>{if(x instanceof Blob)return x;if(typeof x!=='string')return null;
+ try{const r=await fetch(x);if(!r.ok)throw 0;return await r.blob()}catch(e){if(/^(data|blob):/.test(x))throw e;await loadAssets();const d=window.AM_ASSETS&&window.AM_ASSETS[x];if(!d)throw e;return (await fetch(d)).blob()}};
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function gitSha(b){const a=new Uint8Array(await b.arrayBuffer()),h=new TextEncoder().encode('blob '+a.length+'\0'),m=new Uint8Array(h.length+a.length);m.set(h);m.set(a,h.length);return hex(await crypto.subtle.digest('SHA-1',m))}
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/wav':'wav','audio/x-wav':'wav','audio/webm':'webm'};
+async function buildSite(base,warn){
+ const files=new Map(),add=(path,blob)=>files.set(path,blob);
+ const put=async x=>{if(!x)return x;if(typeof x==='string'&&x.startsWith('img/'))return x;const b=await toBlob(x).catch(()=>null);if(!b)return null;if(b.size>40*MB){warn&&warn('⚠ Se omitió un archivo de '+(b.size/MB).toFixed(0)+' MB: es demasiado grande para GitHub (máx. 40 MB).');return null}const sh=await gitSha(b);const path='media/'+sh.slice(0,16)+'.'+(EXT[b.type]||(b.type.startsWith('audio')?'mp3':'jpg'));add(path,b);return path};
+ const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],premieres:[]}));o.v=S.v;o.pub=true;delete o.set.pin;o.set.site=base;
+ o.tracks=[];for(const t of S.tracks)o.tracks.push({...t,audio:await put(t.audio),cover:await put(t.cover)});
+ o.photos=[];for(const x of S.photos)o.photos.push({...x,src:await put(x.src)});
+ o.premieres=[];for(const x of S.premieres||[])o.premieres.push({...x,cover:await put(x.cover),audio:await put(x.audio)});
+ o.heroImg=await put(S.heroImg);o.bioImg=await put(S.bioImg);
+ for(const f of ['img/hero.jpg','img/hero-retrato.jpg','img/boquita.jpg','img/manantial.jpg','img/quisiera.jpg','img/retrato.jpg','img/mar.jpg','img/icon-192.png','img/icon-512.png','js/qrcode.js','manifest.json','sw.js']){const b=await toBlob(f).catch(()=>null);if(b)add(f,b)}
+ const hero=typeof o.heroImg==='string'?o.heroImg:'img/hero.jpg';
+ let html=SRC.replace(/<script type="application\/json" id="seed">[\s\S]*?<\/script>/,()=>'<script type="application/json" id="seed">'+JSON.stringify(o).replace(/</g,'\\u003c')+'<\/script>');
+ html=html.replace('<meta property="og:image" content="img/hero.jpg">',()=>`<meta property="og:image" content="${base}${hero}"><meta property="og:url" content="${base}"><meta property="og:type" content="website">`);
+ add('index.html',new Blob([html],{type:'text/html'}));add('.nojekyll',new Blob([''],{type:'text/plain'}));
+ return files}
+async function publishGH(){
+ const tok=$('#ghToken').value.trim(),name=($('#ghRepo').value.trim()||'alexmolina').toLowerCase().replace(/[^a-z0-9._-]+/g,'-');
+ const log=m=>{$('#ghLog').textContent+=m+'\n';$('#ghLog').scrollTop=1e9};$('#ghLog').textContent='';
+ if(!tok){log('Pega primero tu código de acceso de GitHub (ver pasos arriba).');return}
+ await idb('readwrite',s=>s.put({tok,repo:name},'gh')).catch(()=>{});
+ const api=async(path,method='GET',body)=>{const r=await fetch('https://api.github.com'+path,{method,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});const j=r.status===204?{}:await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||('Error '+r.status));e.status=r.status;throw e}return j};
+ const btn=$('#ghGo');btn.disabled=true;
+ try{
+  log('Conectando con GitHub…');
+  let me;try{me=await api('/user')}catch(e){throw new Error(e.status===401?'El código de acceso no es válido o expiró. Crea uno nuevo.':'No se pudo conectar con GitHub ('+e.message+'). Revisa tu internet.')}
+  const own=me.login,R='/repos/'+own+'/'+name;log('Cuenta: '+own);
+  let repo;try{repo=await api(R)}catch(e){if(e.status!==404)throw e;log('Creando tu página «'+name+'»…');repo=await api('/user/repos','POST',{name,description:'Página oficial de Alex Molina',auto_init:true,has_issues:false,has_wiki:false,has_projects:false});await new Promise(r=>setTimeout(r,2500))}
+  const br=repo.default_branch||'main';
+  const pagesUrl=(name===own.toLowerCase()+'.github.io')?`https://${own.toLowerCase()}.github.io/`:`https://${own.toLowerCase()}.github.io/${name}/`;
+  let ref;try{ref=await api(R+'/git/ref/heads/'+br)}catch(e){log('Preparando…');await api(R+'/contents/README.md','PUT',{message:'Inicio',content:btoa('Página de Alex Molina'),branch:br});ref=await api(R+'/git/ref/heads/'+br)}
+  const head=await api(R+'/git/commits/'+ref.object.sha),old=await api(R+'/git/trees/'+head.tree.sha+'?recursive=1');
+  const have={};for(const t of old.tree||[])have[t.path]=t.sha;
+  log('Preparando tu música, fotos y estrenos…');
+  for(const it of [...S.tracks,...(S.premieres||[])]){let a=it.audio;if(typeof a==='string'&&a.startsWith('data:'))a=await toBlob(a).catch(()=>null);
+   if(needsMp3(a)){log('Convirtiendo «'+it.title+'» a MP3 ('+(a.size/MB).toFixed(1)+' MB)…');let last=-25;try{const m=await toMp3(a,p=>{if(p>=last+25){last=p;log('  '+p+'%')}});;if(m.size<a.size||!/mpeg/.test(a.type)){it.audio=m;log('  listo: '+(m.size/MB).toFixed(1)+' MB')}}catch(e){log('  no se pudo convertir: '+e.message)}}}
+  await save();
+  const files=await buildSite(pagesUrl,log),entries=[];let i=0,up=0;
+  for(const [path,b] of files){i++;const sh=await gitSha(b);if(have[path]!==sh){up++;log('Subiendo '+path.replace(/^media\//,'archivo ')+' ('+(b.size/1048576).toFixed(1)+' MB) · '+i+'/'+files.size);let r;try{r=await api(R+'/git/blobs','POST',{content:await b64of(b),encoding:'base64'})}catch(e){throw new Error('No se pudo subir '+path+' ('+(b.size/MB).toFixed(1)+' MB): '+e.message)}entries.push({path,mode:'100644',type:'blob',sha:r.sha})}else entries.push({path,mode:'100644',type:'blob',sha:sh})}
+  const tree=await api(R+'/git/trees','POST',{tree:entries});
+  if(tree.sha===head.tree.sha)log('No había cambios nuevos.');
+  else{const cm=await api(R+'/git/commits','POST',{message:'Actualización desde la app · '+new Date().toLocaleString('es-EC'),tree:tree.sha,parents:[head.sha]});await api(R+'/git/refs/heads/'+br,'PATCH',{sha:cm.sha});log('Cambios guardados ('+up+' archivo(s) nuevos).')}
+  let pg;try{pg=await api(R+'/pages')}catch(e){if(e.status!==404)throw e;log('Activando GitHub Pages…');pg=await api(R+'/pages','POST',{build_type:'legacy',source:{branch:br,path:'/'}});log('La primera vez GitHub tarda 1 o 2 minutos en mostrarla.')}
+  const url=(pg.html_url||pagesUrl).replace(/^http:/,'https:');
+  S.set.site=url;S.pubAt=Date.now();await save();render();
+  log('✓ ¡Listo! Tu página está en:\n'+url+'\nCada vez que cambies algo, vuelve a tocar «Publicar ahora».');toast('Página publicada ✓');openPub();
+ }catch(e){log('✗ '+(e.message==='Failed to fetch'?'No se pudo conectar con GitHub. Publica desde la app instalada o un navegador con internet.':e.message))}
+ finally{btn.disabled=false}}
+$('#ghGo').onclick=publishGH;
+
+/* ---------- quote ---------- */
+function quoteText(){return `Hola Alex, quiero cotizar una presentación.\nNombre: ${$('#qN').value}\nCiudad: ${$('#qC').value}\nFecha: ${$('#qD').value||'por definir'}\nFormato: ${$('#qF').value}\nDetalles: ${$('#qT').value}`}
+$('#quote').onsubmit=e=>{e.preventDefault();const w=S.set.whatsapp;if(!w){$('#qNote').textContent='El número de WhatsApp aún no está configurado. Copiamos tu mensaje para que lo envíes por redes.';copy(quoteText());return}
+ openX('https://wa.me/'+w+'?text='+encodeURIComponent(quoteText()));$('#qNote').textContent='Se abrió WhatsApp con tu mensaje. Si no se abrió, escribe al +'+w+'.'};
+$('#qMail').onclick=e=>{e.preventDefault();if(AA){AA.openUrl('mailto:'+S.set.email+'?subject='+encodeURIComponent('Cotización de presentación')+'&body='+encodeURIComponent(quoteText()));return}location.href='mailto:'+S.set.email+'?subject='+encodeURIComponent('Cotización de presentación')+'&body='+encodeURIComponent(quoteText());$('#qNote').textContent='Correo: '+S.set.email};
+
+/* ---------- start ---------- */
+(async()=>{
+ let seed=null;try{seed=JSON.parse($('#seed').textContent)}catch(e){}
+ const local=await load();
+ const base=seed||DEF;
+ const isPub=!AA&&!!(seed&&seed.pub);if(isPub)document.body.classList.add('pub');
+ S=!isPub&&local&&local.v>=(base.v||0)?local:JSON.parse(JSON.stringify(base));
+ S.set={...DEF.set,...S.set};if(!S.premieres)S.premieres=[];S.hero={...DEF.hero,...S.hero};if(!S.facts)S.facts=DEF.facts.map(f=>[...f]);
+ render();
+ try{if(sessionStorage.am&&!isPub)setAdmin(true)}catch(e){}
+ setTimeout(goHash,300);
+ if(!AA&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
+</script></body></html>
