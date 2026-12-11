@@ -217,6 +217,36 @@ summary{cursor:pointer;font-weight:600;color:var(--gold2);min-height:28px}
 .sharepage h3{font-size:22px}
 @media(max-width:760px){.pubgrid{grid-template-columns:1fr}}
 @media(max-width:420px){.sharepage{flex-direction:column;align-items:flex-start}}
+/* videos */
+#videos{background:var(--bg2)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.vgrid .vfeat{grid-column:1/-1}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vth{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;padding:0;border-radius:0;width:100%;min-height:0;display:block}
+.vth img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s}
+.vth:hover img{opacity:1}
+.vth .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(217,169,63,.95);color:#1a1306;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.vth .pl svg{width:30px;height:30px;margin-left:4px}
+.vth .src{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;border-radius:999px;padding:3px 10px}
+.vfeat .vth{aspect-ratio:21/9}
+.vb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vb h3{font-size:20px}
+.vb p{margin:0;color:var(--mute);font-size:15px}
+.vb .pacts{margin-top:auto;padding-top:6px}
+.vb .pacts .btn,.vb .pacts button{min-height:40px;padding:0 14px;font-size:14px}
+#dVid{width:min(980px,96vw);padding:12px}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.vbox.tall{aspect-ratio:9/16;max-height:78vh;width:auto;margin:0 auto}
+.vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* whatsapp */
+.wa-fab{position:fixed;right:18px;bottom:22px;z-index:45;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 26px rgba(0,0,0,.45);text-decoration:none;border:0;padding:0;min-height:0}
+.wa-fab svg{width:34px;height:34px}
+.wa-fab[hidden]{display:none}
+.wa-card{display:flex;align-items:center;gap:12px;background:#0f3d24;border:1px solid #25d366;border-radius:16px;padding:14px;margin-top:12px;color:#fff;text-decoration:none}
+.wa-card svg{width:34px;height:34px;flex:none;color:#25d366}
+.wa-card small{display:block;color:#bfe9cf}
+.btn.wa,button.wa{background:#25d366;border-color:#25d366;color:#04210f}
+@media(max-width:860px){.wa-fab{bottom:calc(78px + env(safe-area-inset-bottom));right:14px;width:56px;height:56px}}
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink);padding:22px;width:min(560px,94vw);max-height:90vh}
 dialog::backdrop{background:rgba(0,0,0,.75)}
@@ -272,13 +302,15 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"></path></symbol>
  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></symbol>
  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.3 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"></path></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"></rect><path d="M17 10l5-3v10l-5-3z"></path></symbol>
  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"></path></symbol>
 </svg>
 
 <header class="top">
   <a class="brand sig" href="#inicio">Alex Molina</a>
   <nav aria-label="Secciones">
-    <a href="#estrenos">Estrenos</a><a href="#musica">Música</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#biografia">Biografía</a><a href="#promo">Redes</a><a href="#contratar">Contratar</a>
+    <a href="#estrenos">Estrenos</a><a href="#musica">Música</a><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#biografia">Biografía</a><a href="#promo">Redes</a><a href="#contratar">Contratar</a>
   </nav>
   <button class="adminbtn adm" type="button" data-open="dPub" style="background:var(--gold);color:#1a1306">Publicar</button>
   <button class="adminbtn" id="adminBtn" type="button" aria-pressed="false">Modo artista</button>
@@ -336,6 +368,15 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
  </div>
 </section>
 
+<section class="band" id="videos">
+ <div class="wrap">
+  <h2>Videos</h2>
+  <p class="lead">Videos oficiales, promocionales y presentaciones en vivo.</p>
+  <div class="adm addbar"><span>Pega un enlace de YouTube, TikTok o Facebook, o sube un video MP4 desde tu teléfono.</span><button class="solid" type="button" data-open="dVidE">+ Agregar video</button></div>
+  <div class="vgrid" id="vgrid"></div>
+ </div>
+</section>
+
 <section class="band" id="eventos">
  <div class="wrap">
   <h2>Próximos eventos</h2>
@@ -374,6 +415,9 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
   <div class="promo">
    <div>
     <div class="socials" id="socials"></div>
+    <a class="wa-card" id="waCard" target="_blank" rel="noopener" hidden=""><svg class="i"><use href="#i-wa"></use></svg><span><b>Escríbeme por WhatsApp</b><small id="waNum"></small></span></a>
+    <a class="wa-card" id="waChan" target="_blank" rel="noopener" hidden=""><svg class="i"><use href="#i-wa"></use></svg><span><b>Únete a mi canal de WhatsApp</b><small>Entérate primero de mis estrenos y shows</small></span></a>
+    <div class="adm" style="margin-top:10px"><button type="button" class="wa" data-open="dWa"><svg class="i"><use href="#i-wa"></use></svg>Mi enlace de WhatsApp y QR</button></div>
     <div class="sharepage" id="sharePage" hidden=""><div class="qr" id="pageQR"></div><div><h3>Comparte esta página</h3><p class="note" style="margin:4px 0 10px">Escanea el código o envía el enlace a tus amigos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="solid" id="pageShare"><svg class="i"><use href="#i-share"></use></svg>Compartir</button><button type="button" id="pageCopy">Copiar enlace</button></div></div></div>
     <div class="adm" style="margin-top:12px"><button type="button" data-open="dSet"><svg class="i"><use href="#i-edit"></use></svg>Editar redes y contacto</button></div>
    </div>
@@ -434,10 +478,12 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
  <p id="footContact"></p>
 </footer>
 
+<a class="wa-fab" id="waFab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" hidden=""><svg class="i"><use href="#i-wa"></use></svg></a>
+
 <nav class="tabs" aria-label="Navegación">
- <a href="#inicio"><svg class="i"><use href="#i-home"></use></svg>Inicio</a>
  <a href="#estrenos"><svg class="i"><use href="#i-star"></use></svg>Estrenos</a>
  <a href="#musica"><svg class="i"><use href="#i-music"></use></svg>Música</a>
+ <a href="#videos"><svg class="i"><use href="#i-video"></use></svg>Videos</a>
  <a href="#eventos"><svg class="i"><use href="#i-cal"></use></svg>Eventos</a>
  <a href="#galeria"><svg class="i"><use href="#i-img"></use></svg>Fotos</a>
  <a href="#contratar"><svg class="i"><use href="#i-mic"></use></svg>Contratar</a>
@@ -584,6 +630,40 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
  <div class="row"><button type="button" data-close="">Cerrar</button></div>
 </dialog>
 
+<dialog id="dVidE"><form method="dialog" id="fVid">
+ <h3 id="vdHead">Agregar video</h3>
+ <label for="vTitle">Título</label><input id="vTitle" required="" placeholder="Ej.: Boquita Venenosa — Video oficial">
+ <label for="vLink">Enlace del video (YouTube, TikTok, Facebook o Instagram)</label><input id="vLink" type="text" inputmode="url" autocapitalize="off" placeholder="https://youtu.be/…">
+ <label for="vFile">…o sube el video desde tu teléfono (MP4)</label><input id="vFile" type="file" accept="video/*">
+ <p class="note" id="vNote">Para videos largos o pesados (más de 40 MB) es mejor subirlos a YouTube y pegar aquí el enlace: cargan más rápido para tus fans.</p>
+ <label for="vDesc">Descripción (opcional)</label><input id="vDesc" placeholder="Video promocional, en vivo, detrás de cámaras…">
+ <label for="vCover">Miniatura (opcional)</label><input id="vCover" type="file" accept="image/*">
+ <label class="chk"><input type="checkbox" id="vFeat">Destacar (se muestra grande)</label>
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar video</button></div>
+</form></dialog>
+
+<dialog id="dVid">
+ <div class="vbox" id="vbox"></div>
+ <h3 id="vdTitle" style="margin:12px 4px 4px"></h3>
+ <div class="row" style="justify-content:space-between;margin-top:8px"><a class="btn" id="vdOpen" target="_blank" rel="noopener">Abrir en la app</a><span style="display:flex;gap:8px"><button type="button" id="vdShare"><svg class="i"><use href="#i-share"></use></svg>Compartir</button><button type="button" data-close="">Cerrar</button></span></div>
+</dialog>
+
+<dialog id="dWa"><form method="dialog" id="fWa">
+ <h3>WhatsApp</h3>
+ <p class="lead" style="margin:4px 0 0">Con tu número, tus fans y clientes te escriben con un toque: botón verde flotante en toda la página, tarjeta en Redes y el formulario de contrataciones.</p>
+ <label for="wNum">Tu número de WhatsApp</label><input id="wNum" type="tel" inputmode="tel" placeholder="0991234567 o +593 99 123 4567">
+ <p class="note">Si escribes un celular de Ecuador que empieza con 09, se agrega el código 593 automáticamente.</p>
+ <label for="wMsg">Mensaje que aparece escrito al abrir el chat</label><input id="wMsg" placeholder="Hola Alex, te escribo desde tu página.">
+ <label for="wChan">Enlace de tu canal o grupo de WhatsApp (opcional)</label><input id="wChan" type="text" inputmode="url" autocapitalize="off" placeholder="https://whatsapp.com/channel/…">
+ <div id="waOut" hidden="">
+  <label for="wLink">Tu enlace directo de WhatsApp</label>
+  <div class="linkrow"><input id="wLink" readonly=""><button type="button" id="wCopy">Copiar</button></div>
+  <img id="wQR" alt="Código QR para escribir por WhatsApp" style="width:100%;max-width:360px;border-radius:14px;margin-top:12px;display:block">
+  <div class="btns"><button type="button" class="wa" id="wShare"><svg class="i"><use href="#i-share"></use></svg>Compartir QR</button><button type="button" id="wSave"><svg class="i"><use href="#i-dl"></use></svg>Guardar QR</button><button type="button" id="wTest">Probar enlace</button></div>
+ </div>
+ <div class="row"><button type="button" data-close="">Cerrar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
 <dialog id="dHero"><form method="dialog" id="fHero">
  <h3>Editar portada</h3>
  <label for="hTag">Frase bajo tu nombre</label><input id="hTag">
@@ -612,7 +692,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/qrcode.js" id="qrlib"></script>
-<script type="application/json" id="seed">{"v":1796753808351,"tracks":[{"id":"mx83vsnkkbkc8","title":"PERDERME EN TI","meta":"BALADA","audio":"media/39818428ff576d73.mp3","cover":"media/14fd674d9cec5fdd.jpg","link":"https://open.spotify.com/intl-es/track/6ym2ZaC9cZefRZToyQKIOm?si=6b1e89a26ecc4105"},{"id":"mx83ul42ieb4r","title":"MENTIRA","meta":"BALADA","audio":"media/fa17f6a0006f9377.mp3","cover":"media/1ce7ceac540267cb.jpg","link":"https://open.spotify.com/intl-es/track/1xQVDSwWAoagUn2KpErQsZ?si=ed73234683b94fb7"},{"id":"t5","title":"Boquita Venenosa","meta":"Cumbia · ft. Tauro Jr. · Video oficial","cover":"media/fe8b0d4f5e089a88.jpg","link":"https://open.spotify.com/intl-es/track/6520Uo9RHJw6gHaUDJcsPp?si=869b5e4595324f50"},{"id":"t2","title":"El Amante","meta":"Balada · Sencillo","cover":"media/6aa6302e19306952.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20El%20Amante","audio":"media/43515939d41840ab.mp3"},{"id":"t6","title":"Quisiera Verte Un Poco Más","meta":"Sencillo","cover":"media/24dfc9c0a6f1622c.jpg","link":"https://open.spotify.com/intl-es/track/2otEckUza7Akjw92ndLqfK?si=66ca1e58864440b9","audio":null},{"id":"t4","title":"ES QUE LLEGASTE TU","meta":"BALADA -COVER -LUIS ANGEL MARQUES","cover":"media/fd8fe7b176af9e0f.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Algo%20de%20M%C3%AD","audio":"media/ca36a385cfa57060.mp3"},{"id":"t7","title":"Para que lo baile el Ecuador entero","meta":"Salsa · con Manantial Orquesta","cover":"media/98603b77abee13a4.jpg","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina"}],"photos":[{"id":"mx83qhvmiv960","src":"media/9b9e305fa39008a7.jpg","cap":"998238 584184578293853 1418642678 n"},{"id":"mx83qdzofckmn","src":"media/24dfc9c0a6f1622c.jpg","cap":"AL"},{"id":"mx83qbe7ev6t7","src":"media/91a6e59c609f75e4.jpg","cap":"655"},{"id":"mx83q8mc4qrva","src":"media/7834a2942a23abc2.jpg","cap":"5656565"},{"id":"mx83q1ytgbsdu","src":"media/fe8b0d4f5e089a88.jpg","cap":"5"},{"id":"mx83pvoph9n1u","src":"media/0c97795d286f7acc.jpg","cap":"5656564545"},{"id":"mx83pq0eo06x2","src":"media/98603b77abee13a4.jpg","cap":"1"},{"id":"mx83pliqd5x28","src":"media/3c7b56eafef7b0f2.jpg","cap":"6"},{"id":"mx83pfo7hrr6f","src":"media/cf9284b5f847b208.jpg","cap":"64699 572819996096978 2008934738 n"},{"id":"p1","src":"img/hero.jpg","cap":"25 años de trayectoria musical"},{"id":"p2","src":"img/manantial.jpg","cap":"Manantial Orquesta x Alex Molina"},{"id":"p3","src":"img/boquita.jpg","cap":"Boquita Venenosa ft. Tauro Jr."},{"id":"p4","src":"img/quisiera.jpg","cap":"Quisiera Verte Un Poco Más"},{"id":"p5","src":"img/retrato.jpg","cap":"Retrato de estudio"},{"id":"p6","src":"img/mar.jpg","cap":"Frente al mar"}],"events":[],"bio":"Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.\n\nSu carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.\n\nHa grabado y producido varios sencillos y producciones —entre ellas “Perderme en Ti”, “El Amante”, “Perdóname” y el EP “Algo de Mí”— disponibles en Spotify y Apple Music.  Su repertorio incluye también un tributo artístico a Emanuel, homenajeando a uno de los referentes de la balada latinoamericana.\n\nSe presenta como solista con voz y guitarra o con agrupación musical completa, y ha colaborado con orquestas reconocidas a nivel nacional como Manantial Orquesta, Falconi Jr. Orquesta y Tauro Jr.","heroImg":"media/0c97795d286f7acc.jpg","bioImg":"media/3c7b56eafef7b0f2.jpg","set":{"whatsapp":"","email":"","tiktok":"https://www.tiktok.com/@alexmolinaartista","facebook":"","instagram":"","youtube":"","spotify":"","applemusic":"","site":"https://alexmolinasenagua-glitch.github.io/alexmolina/"},"hero":{"tag":"Cantautor · Guitarrista · Intérprete — artista ecuatoriano","num":"25","numTxt":"años de trayectoria musical","genres":"Balada, Salsa, Cumbia."},"facts":[["25 años","de trayectoria a nivel nacional"],["Compositor","de la mayor parte de su repertorio"],["Colaboraciones","Manantial Orquesta, Falconi Jr., Tauro Jr."],["Sello","VILLAMUSIC RECORD"]],"heroPos":"50% 15%","premieres":[{"id":"mxezli9s74175","cover":"media/98603b77abee13a4.jpg","audio":null,"title":"MIX MARIA CRISTINA-DANIELA","kind":"Colaboración","date":"2026-12-21","time":"20:00","desc":"","yt":"","sp":"","pre":"","feat":true,"at":1797901200000}],"pub":true}</script>
+<script type="application/json" id="seed">{"v":1796995935969,"tracks":[{"id":"mx83vsnkkbkc8","title":"PERDERME EN TI","meta":"BALADA","audio":"media/39818428ff576d73.mp3","cover":"media/14fd674d9cec5fdd.jpg","link":"https://open.spotify.com/intl-es/track/6ym2ZaC9cZefRZToyQKIOm?si=6b1e89a26ecc4105"},{"id":"mx83ul42ieb4r","title":"MENTIRA","meta":"BALADA","audio":"media/fa17f6a0006f9377.mp3","cover":"media/1ce7ceac540267cb.jpg","link":"https://open.spotify.com/intl-es/track/1xQVDSwWAoagUn2KpErQsZ?si=ed73234683b94fb7"},{"id":"t5","title":"Boquita Venenosa","meta":"Cumbia · ft. Tauro Jr. · Video oficial","cover":"media/fe8b0d4f5e089a88.jpg","link":"https://open.spotify.com/intl-es/track/6520Uo9RHJw6gHaUDJcsPp?si=869b5e4595324f50"},{"id":"t2","title":"El Amante","meta":"Balada · Sencillo","cover":"media/6aa6302e19306952.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20El%20Amante","audio":"media/43515939d41840ab.mp3"},{"id":"t6","title":"Quisiera Verte Un Poco Más","meta":"Sencillo","cover":"media/24dfc9c0a6f1622c.jpg","link":"https://open.spotify.com/intl-es/track/2otEckUza7Akjw92ndLqfK?si=66ca1e58864440b9","audio":null},{"id":"t4","title":"ES QUE LLEGASTE TU","meta":"BALADA -COVER -LUIS ANGEL MARQUES","cover":"media/fd8fe7b176af9e0f.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Algo%20de%20M%C3%AD","audio":"media/ca36a385cfa57060.mp3"},{"id":"t7","title":"Para que lo baile el Ecuador entero","meta":"Salsa · con Manantial Orquesta","cover":"media/98603b77abee13a4.jpg","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina"}],"photos":[{"id":"mx83qhvmiv960","src":"media/9b9e305fa39008a7.jpg","cap":"998238 584184578293853 1418642678 n"},{"id":"mx83qdzofckmn","src":"media/24dfc9c0a6f1622c.jpg","cap":"AL"},{"id":"mx83qbe7ev6t7","src":"media/91a6e59c609f75e4.jpg","cap":"655"},{"id":"mx83q8mc4qrva","src":"media/7834a2942a23abc2.jpg","cap":"5656565"},{"id":"mx83q1ytgbsdu","src":"media/fe8b0d4f5e089a88.jpg","cap":"5"},{"id":"mx83pvoph9n1u","src":"media/0c97795d286f7acc.jpg","cap":"5656564545"},{"id":"mx83pq0eo06x2","src":"media/98603b77abee13a4.jpg","cap":"1"},{"id":"mx83pliqd5x28","src":"media/3c7b56eafef7b0f2.jpg","cap":"6"},{"id":"mx83pfo7hrr6f","src":"media/cf9284b5f847b208.jpg","cap":"64699 572819996096978 2008934738 n"},{"id":"p1","src":"img/hero.jpg","cap":"25 años de trayectoria musical"},{"id":"p2","src":"img/manantial.jpg","cap":"Manantial Orquesta x Alex Molina"},{"id":"p3","src":"img/boquita.jpg","cap":"Boquita Venenosa ft. Tauro Jr."},{"id":"p4","src":"img/quisiera.jpg","cap":"Quisiera Verte Un Poco Más"},{"id":"p5","src":"img/retrato.jpg","cap":"Retrato de estudio"},{"id":"p6","src":"img/mar.jpg","cap":"Frente al mar"}],"events":[],"bio":"Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.\n\nSu carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.\n\nHa grabado y producido varios sencillos y producciones —entre ellas “Perderme en Ti”, “El Amante”, “Perdóname” y el EP “Algo de Mí”— disponibles en Spotify y Apple Music.  Su repertorio incluye también un tributo artístico a Emanuel, homenajeando a uno de los referentes de la balada latinoamericana.\n\nSe presenta como solista con voz y guitarra o con agrupación musical completa, y ha colaborado con orquestas reconocidas a nivel nacional como Manantial Orquesta, Falconi Jr. Orquesta y Tauro Jr.","heroImg":"media/0c97795d286f7acc.jpg","bioImg":"media/3c7b56eafef7b0f2.jpg","set":{"whatsapp":"593990674901","waMsg":"Hola Alex, te escribo desde tu página.","waChannel":"","email":"alexmolinasenagua@gmail.com","tiktok":"https://www.tiktok.com/@alexmolinaartista","facebook":"","instagram":"","youtube":"","spotify":"","applemusic":"","site":"https://alexmolinasenagua-glitch.github.io/alexmolina/"},"hero":{"tag":"Cantautor · Guitarrista · Intérprete — artista ecuatoriano","num":"25","numTxt":"años de trayectoria musical","genres":"Balada, Salsa, Cumbia."},"facts":[["25 años","de trayectoria a nivel nacional"],["Compositor","de la mayor parte de su repertorio"],["Colaboraciones","Manantial Orquesta, Falconi Jr., Tauro Jr."],["Sello","VILLAMUSIC RECORD"]],"heroPos":"50% 15%","premieres":[{"id":"mxezli9s74175","cover":"media/98603b77abee13a4.jpg","audio":null,"title":"MIX MARIA CRISTINA-DANIELA","kind":"Colaboración","date":"2026-12-21","time":"20:00","desc":"","yt":"","sp":"","pre":"","feat":true,"at":1797901200000}],"pubAt":1796753842644,"videos":[{"id":"mxj0ue5uuivtt","file":null,"cover":null,"title":"El Amante / Alex Molina","desc":"","link":"https://youtu.be/NqtkqB-C6Zc?si=hTDwDW98OjepGW-t","feat":false},{"id":"mxj0svzfhgyb3","file":null,"cover":null,"title":"Tanto Tiempo Atrás / Simone Tomasinni","desc":"","link":"https://youtu.be/ZfHoSS_e3ck?si=BgvOLCf2NRj5J5gu","feat":false},{"id":"mxj0qz4anhbof","file":null,"cover":null,"title":"Perderme en Tí / Alex Molina","desc":"","link":"https://youtu.be/5FBH2S2FnN4?si=IuNZHSxnyp-xBksO","feat":false},{"id":"mxj0pimz70db3","file":null,"cover":null,"title":"Quisiera Verte un Poco Mas / Alex Molina","desc":"","link":"https://youtu.be/OfHF-yJWHH8?si=AiSV2lh4XTw8HvK3","feat":false},{"id":"mxj0mkarbtere","file":null,"cover":null,"title":"BOQUITA VENENOSA feat Orquesta Tauros Jr.","desc":"","link":"https://youtu.be/iMA8fAPo9oo?si=HtZbdZlFMFKT3I57","feat":false}],"pub":true}</script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -643,6 +723,10 @@ const DEF={
  ],
  events:[],
  premieres:[],
+ videos:[
+  {id:'v1',title:'Boquita Venenosa ft. Tauro Jr.',desc:'Video oficial',link:'https://www.youtube.com/results?search_query='+encodeURIComponent('Alex Molina Boquita Venenosa'),cover:'img/boquita.jpg',feat:true},
+  {id:'v2',title:'Para que lo baile el Ecuador entero',desc:'Con Manantial Orquesta',link:'https://www.youtube.com/results?search_query='+encodeURIComponent('Manantial Orquesta Alex Molina'),cover:'img/manantial.jpg'}
+ ],
  bio:`Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.
 
 Su carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.
@@ -653,7 +737,7 @@ Se presenta como solista con voz y guitarra o con agrupación musical completa, 
  heroImg:'img/hero-retrato.jpg', bioImg:'img/retrato.jpg', heroPos:'50% 15%',
  hero:{tag:'Cantautor · Guitarrista · Intérprete — artista ecuatoriano',num:'25',numTxt:'años de trayectoria musical',genres:'Balada, Salsa, Cumbia, Tributo a Emanuel'},
  facts:[['25 años','de trayectoria a nivel nacional'],['Compositor','de la mayor parte de su repertorio'],['Colaboraciones','Manantial Orquesta, Falconi Jr., Tauro Jr.'],['Sello','Fusion Music Records / GM Records']],
- set:{pin:'2525',whatsapp:'',email:'',tiktok:'https://www.tiktok.com/@alexmolinaartista',facebook:'',instagram:'',youtube:'',spotify:'',applemusic:'',site:''}
+ set:{pin:'2525',whatsapp:'',waMsg:'Hola Alex, te escribo desde tu página.',waChannel:'',email:'',tiktok:'https://www.tiktok.com/@alexmolinaartista',facebook:'',instagram:'',youtube:'',spotify:'',applemusic:'',site:''}
 };
 const SOC=[['tiktok','TikTok'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['spotify','Spotify'],['applemusic','Apple Music']];
 
@@ -699,9 +783,77 @@ function render(){
  $('#footContact').innerHTML=[st.whatsapp&&'WhatsApp: '+esc(st.whatsapp),st.email&&esc(st.email)].filter(Boolean).join(' · ')||'Contrataciones: usa el formulario de cotización';
  $('#qMail').style.display=st.email?'':'none';
  renderPrem();
+ renderVideos();renderWa();
  promoOpts();
  const sp=$('#sharePage');if(S.set.site&&window.qrcode){sp.hidden=false;$('#pageQR').innerHTML=qrSvg(S.set.site)}else sp.hidden=true;
 }
+
+/* ---------- videos ---------- */
+function vInfo(u){u=u||'';let m;
+ if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/))return {kind:'youtube',id:m[1],label:'YouTube',embed:'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1',thumb:'https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg'};
+ if(m=u.match(/tiktok\.com\/.*\/video\/(\d+)/))return {kind:'tiktok',id:m[1],label:'TikTok',embed:'https://www.tiktok.com/embed/v2/'+m[1],tall:true};
+ if(/youtube\.com|youtu\.be/.test(u))return {kind:'link',label:'YouTube'};
+ if(/tiktok\.com/.test(u))return {kind:'link',label:'TikTok'};
+ if(/facebook\.com|fb\.watch/.test(u))return {kind:'link',label:'Facebook'};
+ if(/instagram\.com/.test(u))return {kind:'link',label:'Instagram'};
+ return {kind:u?'link':'none',label:'Video'}}
+const vThumb=v=>{if(v.cover)return src(v.cover);const i=vInfo(v.link);return i.thumb||src(S.heroImg)};
+function renderVideos(){
+ const V=S.videos||[];const f=V.find(v=>v.feat);const L=f?[f,...V.filter(v=>v!==f)]:V;
+ $('#vgrid').innerHTML=L.length?L.map((v,i)=>{const inf=v.file?{label:'Video'}:vInfo(v.link),idx=V.indexOf(v);return `<article class="vc ${v===f?'vfeat':''}" id="video-${esc(v.id)}">
+  <button type="button" class="vth" data-vplay="${esc(v.id)}" aria-label="Reproducir ${esc(v.title)}"><img src="${esc(vThumb(v))}" alt="" loading="lazy" data-fb="${esc(src(S.heroImg))}"><span class="src">${esc(inf.label)}</span><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+  <div class="vb"><h3>${esc(v.title)}</h3>${v.desc?`<p>${esc(v.desc)}</p>`:''}
+  <div class="pacts"><button type="button" data-vshare="${esc(v.id)}"><svg class="i"><use href="#i-share"/></svg>Compartir</button>
+  <button type="button" class="adm" data-vedit="${esc(v.id)}"><svg class="i"><use href="#i-edit"/></svg>Editar</button>
+  ${idx?`<button type="button" class="adm" data-up="videos:${idx}" aria-label="Mover antes">↑</button>`:''}
+  <button type="button" class="adm" data-del="videos:${esc(v.id)}" style="border-color:var(--ec3)"><svg class="i"><use href="#i-x"/></svg></button></div></div></article>`}).join(''):'<div class="empty">Muy pronto, videos de Alex Molina.</div>';
+ $$('#vgrid img[data-fb]').forEach(im=>im.onerror=()=>{im.onerror=null;im.src=im.dataset.fb})}
+function playVideo(id){const v=(S.videos||[]).find(x=>x.id===id);if(!v)return;
+ const box=$('#vbox'),inf=v.file?null:vInfo(v.link);box.className='vbox';box.innerHTML='';
+ $('#vdTitle').textContent=v.title;$('#vdOpen').hidden=!v.link;$('#vdOpen').href=v.link||'#';$('#vdOpen').textContent='Abrir en '+(inf?inf.label:'la app');
+ $('#vdShare').onclick=()=>share('v'+v.id);
+ if(v.file){au.pause();const el=document.createElement('video');el.controls=true;el.playsInline=true;el.autoplay=true;el.src=src(v.file);if(v.cover)el.poster=src(v.cover);box.append(el)}
+ else if(inf&&inf.embed){au.pause();if(inf.tall)box.classList.add('tall');box.innerHTML=`<iframe src="${esc(inf.embed)}" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
+ else{openX(v.link);return}
+ $('#dVid').showModal()}
+$('#dVid').addEventListener('close',()=>{$('#vbox').innerHTML=''});
+async function videoPoster(f){return new Promise(ok=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';const u=URL.createObjectURL(f);v.src=u;
+ const done=b=>{URL.revokeObjectURL(u);ok(b)};const t=setTimeout(()=>done(null),8000);
+ v.onloadeddata=()=>{try{v.currentTime=Math.min(1.5,(v.duration||2)/3)}catch(e){clearTimeout(t);done(null)}};
+ v.onseeked=()=>{clearTimeout(t);try{const c=document.createElement('canvas'),k=Math.min(1,960/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>done(b),'image/jpeg',.82)}catch(e){done(null)}};
+ v.onerror=()=>{clearTimeout(t);done(null)}})}
+let editVid=null;
+$('#vFile').onchange=e=>{const f=e.target.files[0];$('#vNote').textContent=f&&f.size>40*1048576?'⚠ Este video pesa '+(f.size/1048576).toFixed(0)+' MB: se verá en esta app, pero es muy grande para publicarlo en tu página. Súbelo a YouTube y pega el enlace.':'Para videos largos o pesados (más de 40 MB) es mejor subirlos a YouTube y pegar aquí el enlace.'};
+$('#fVid').onsubmit=async e=>{const f=$('#vFile').files[0],l=fixU($('#vLink').value),c=$('#vCover').files[0];
+ let v=editVid&&S.videos.find(x=>x.id===editVid);
+ if(!v&&!f&&!l){e.preventDefault();toast('Pega un enlace o elige un video');return}
+ const d={title:$('#vTitle').value.trim(),desc:$('#vDesc').value.trim(),link:l,feat:$('#vFeat').checked};
+ if(d.feat)S.videos.forEach(x=>x.feat=false);
+ if(v)Object.assign(v,d);else{v={id:uid(),file:null,cover:null,...d};S.videos.unshift(v)}
+ if(f){v.file=f;if(!c){toast('Preparando miniatura…');const pb=await videoPoster(f);if(pb)v.cover=pb}}
+ if(c)v.cover=await shrink(c);
+ save();render();toast(editVid?'Video actualizado ✓':'Video agregado ✓')};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-vplay]');if(a){playVideo(a.dataset.vplay);return}
+ const b=e.target.closest('[data-vshare]');if(b){share('v'+b.dataset.vshare);return}
+ const c=e.target.closest('[data-vedit]');if(c){const v=S.videos.find(x=>x.id===c.dataset.vedit);editVid=v.id;$('#fVid').reset();$('#vdHead').textContent='Editar video';$('#vTitle').value=v.title;$('#vLink').value=v.link||'';$('#vDesc').value=v.desc||'';$('#vFeat').checked=!!v.feat;$('#dVidE').showModal()}});
+
+/* ---------- whatsapp ---------- */
+const waNorm=n=>{let d=String(n||'').replace(/\D/g,'');if(/^0\d{9}$/.test(d))d='593'+d.slice(1);else if(/^9\d{8}$/.test(d))d='593'+d;return d};
+const waLink=(t)=>S.set.whatsapp?'https://wa.me/'+S.set.whatsapp+'?text='+encodeURIComponent(t||S.set.waMsg||'Hola Alex'):'';
+const waPretty=n=>n.startsWith('593')&&n.length===12?'+593 '+n.slice(3,5)+' '+n.slice(5,8)+' '+n.slice(8):'+'+n;
+function renderWa(){const w=S.set.whatsapp,admin=document.body.classList.contains('admin');
+ const fab=$('#waFab');fab.hidden=!w&&!admin;fab.href=w?waLink():'#';fab.onclick=w?null:(e=>{e.preventDefault();openWa()});
+ $('#waCard').hidden=!w;if(w){$('#waCard').href=waLink();$('#waNum').textContent=waPretty(w)}
+ $('#waChan').hidden=!S.set.waChannel;if(S.set.waChannel)$('#waChan').href=S.set.waChannel}
+let waQR='';
+async function openWa(){$('#fWa').reset();$('#wNum').value=S.set.whatsapp?waPretty(S.set.whatsapp):'';$('#wMsg').value=S.set.waMsg||'';$('#wChan').value=S.set.waChannel||'';await waShow();if(!$('#dWa').open)$('#dWa').showModal()}
+async function waShow(){const L=waLink();$('#waOut').hidden=!L;if(!L)return;$('#wLink').value=L;$('#wQR').src='';waQR=await qrPoster(L,'ESCRÍBEME POR WHATSAPP','wa.me/'+S.set.whatsapp);$('#wQR').src=waQR}
+$('#fWa').onsubmit=async e=>{e.preventDefault();const n=waNorm($('#wNum').value);if($('#wNum').value.trim()&&n.length<10){toast('Revisa el número: parece incompleto');return}
+ S.set.whatsapp=n;S.set.waMsg=$('#wMsg').value.trim()||DEF.set.waMsg;S.set.waChannel=fixU($('#wChan').value);save();render();await waShow();toast(n?'WhatsApp guardado ✓ '+waPretty(n):'WhatsApp quitado')};
+$('#wCopy').onclick=()=>copy(waLink());$('#wTest').onclick=()=>openX(waLink());
+$('#wShare').onclick=()=>{const t='📲 Escríbeme por WhatsApp: '+waLink();if(AA&&AA.shareImage)return AA.shareImage(waQR.split(',')[1],t);copy(t)};
+$('#wSave').onclick=()=>{if(AA&&AA.saveImage)return AA.saveImage('whatsapp-alex-molina.jpg',waQR.split(',')[1]);try{const a=document.createElement('a');a.href=waQR;a.download='whatsapp-alex-molina.jpg';document.body.append(a);a.click();a.remove()}catch(e){}toast('Si no se descargó, mantén presionada la imagen para guardarla')};
 
 /* ---------- estrenos ---------- */
 const TZ='America/Guayaquil';
@@ -734,7 +886,7 @@ function renderPrem(){
 }
 function tick(){let flip=false;$$('[data-at]').forEach(el=>{let r=+el.dataset.at-Date.now();if(r<=0){flip=true;r=0}const v={d:Math.floor(r/864e5),h:Math.floor(r/36e5)%24,m:Math.floor(r/6e4)%60,s:Math.floor(r/1e3)%60};el.querySelectorAll('[data-u]').forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(b.dataset.u==='d'?1:2,'0'))});if(flip&&S)render()}
 setInterval(tick,1000);
-function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith('estreno-'))return;const el=document.getElementById(h);if(el){el.scrollIntoView({block:'center'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}}
+function goHash(){const h=decodeURIComponent(location.hash.slice(1));if(!/^(estreno|video)-/.test(h))return;const el=document.getElementById(h);if(el){el.scrollIntoView({block:'center'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}}
 addEventListener('hashchange',goHash);
 
 /* share studio */
@@ -832,6 +984,7 @@ function shareText(k){
  if(k==='site')return `🎶 Conoce la música de Alex Molina, cantautor ecuatoriano con 25 años de trayectoria. Balada · Salsa · Cumbia.`;
  if(k[0]==='t'){const t=S.tracks[+k.slice(1)];return `🎶 Escucha “${t.title}” de Alex Molina${t.meta?' ('+t.meta+')':''}.`}
  if(k[0]==='e'){const e=S.events.find(x=>x.id===k.slice(1));if(!e)return '';const d=new Date(e.date+'T00:00').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'});return `📅 ${e.title} — Alex Molina en vivo. ${d}${e.time?', '+e.time:''} en ${e.place}. ¡No te lo pierdas!`}
+ if(k[0]==='v'){const v=(S.videos||[]).find(x=>x.id===k.slice(1));if(!v)return '';const L=v.link&&!/results\?search_query/.test(v.link)?v.link:(pubBase()?pubBase()+'#video-'+v.id:'');return `🎬 Mira “${v.title}” de Alex Molina${v.desc?' — '+v.desc:''}.${L?'\n👉 '+L:''}`}
  if(k[0]==='r'){const p=S.premieres.find(x=>x.id===k.slice(1));return p?premMsg(p).split('\n\n')[0]:''}
  if(k[0]==='p'){const p=S.photos.find(x=>x.id===k.slice(1));return `📸 ${p?.cap||'Alex Molina'} — Alex Molina, artista ecuatoriano.`}
  return '';
@@ -860,14 +1013,14 @@ $('#shareSite').onclick=()=>share('site');
 /* promo studio */
 function promoOpts(){
  const sel=$('#pWhat'),v=sel.value;
- sel.innerHTML=`<option value="site">Mi sitio / mi música en general</option>`+S.tracks.map((t,i)=>`<option value="t${i}">Canción: ${esc(t.title)}</option>`).join('')+(S.premieres||[]).map(p=>`<option value="r${esc(p.id)}">Estreno: ${esc(p.title)}</option>`).join('')+S.events.map(e=>`<option value="e${esc(e.id)}">Evento: ${esc(e.title)} (${esc(e.date)})</option>`).join('')+S.photos.map(p=>`<option value="p${esc(p.id)}">Foto: ${esc(p.cap||'sin título')}</option>`).join('');
+ sel.innerHTML=`<option value="site">Mi sitio / mi música en general</option>`+S.tracks.map((t,i)=>`<option value="t${i}">Canción: ${esc(t.title)}</option>`).join('')+(S.premieres||[]).map(p=>`<option value="r${esc(p.id)}">Estreno: ${esc(p.title)}</option>`).join('')+(S.videos||[]).map(v=>`<option value="v${esc(v.id)}">Video: ${esc(v.title)}</option>`).join('')+S.events.map(e=>`<option value="e${esc(e.id)}">Evento: ${esc(e.title)} (${esc(e.date)})</option>`).join('')+S.photos.map(p=>`<option value="p${esc(p.id)}">Foto: ${esc(p.cap||'sin título')}</option>`).join('');
  if([...sel.options].some(o=>o.value===v))sel.value=v;promo();
 }
 function promo(){
  const k=$('#pWhat').value||'site',x=$('#pExtra').value.trim();
  const txt=shareText(k)+(x?'\n'+x:'')+'\n\n'+tags+(S.set.tiktok?'\n@alexmolinaartista':'')+'\n'+pageUrl();
  $('#pTxt').textContent=txt;
- let img=src(S.heroImg);if(k[0]==='t')img=src(S.tracks[+k.slice(1)].cover)||img;if(k[0]==='p')img=src(S.photos.find(p=>p.id===k.slice(1))?.src)||img;if(k[0]==='r')img=src(S.premieres.find(p=>p.id===k.slice(1))?.cover)||img;
+ let img=src(S.heroImg);if(k[0]==='t')img=src(S.tracks[+k.slice(1)].cover)||img;if(k[0]==='p')img=src(S.photos.find(p=>p.id===k.slice(1))?.src)||img;if(k[0]==='r')img=src(S.premieres.find(p=>p.id===k.slice(1))?.cover)||img;if(k[0]==='v'){const v=S.videos.find(x=>x.id===k.slice(1));if(v&&v.cover)img=src(v.cover)}
  $('#pImg').src=img;
  const T=encodeURIComponent(txt),U=encodeURIComponent(pageUrl());
  $('#pWa').href='https://wa.me/?text='+T;$('#pFb').href='https://www.facebook.com/sharer/sharer.php?u='+U;$('#pX').href='https://twitter.com/intent/tweet?text='+T;
@@ -875,12 +1028,12 @@ function promo(){
 $('#pWhat').onchange=promo;$('#pExtra').oninput=promo;$('#pCopy').onclick=()=>copy($('#pTxt').textContent);
 
 /* ---------- admin ---------- */
-const setAdmin=on=>{document.body.classList.toggle('admin',on);$('#adminBtn').textContent=on?'Salir':'Modo artista';$('#adminBtn').setAttribute('aria-pressed',on);try{sessionStorage.am=on?'1':''}catch(e){}};
+const setAdmin=on=>{document.body.classList.toggle('admin',on);S&&renderWa();$('#adminBtn').textContent=on?'Salir':'Modo artista';$('#adminBtn').setAttribute('aria-pressed',on);try{sessionStorage.am=on?'1':''}catch(e){}};
 $('#adminBtn').onclick=()=>{if(document.body.classList.contains('admin'))return setAdmin(false);$('#pin').value='';$('#pinErr').textContent='';$('#dPin').showModal()};
 $('#fPin').onsubmit=e=>{if($('#pin').value.trim()!==String(S.set.pin)){e.preventDefault();$('#pinErr').textContent='PIN incorrecto';return}setAdmin(true);toast('Modo artista activado: ya puedes subir y editar')};
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
- const o=e.target.closest('[data-open]');if(o){e.preventDefault();const d=$('#'+o.dataset.open);d.querySelector('form')?.reset();if(o.dataset.open==='dEvent'){editing=null;$('#evHead').textContent='Nuevo evento'}if(o.dataset.open==='dPrem'){editPrem=null;$('#prHead').textContent='Nuevo estreno'}if(o.dataset.open==='dPub')openPub();if(o.dataset.open==='dTrack'){editTrack=null;$('#trHead').textContent='Subir canción'}if(o.dataset.open==='dBio'){$('#bTxt').value=S.bio;$('#bFacts').value=S.facts.map(f=>f.join(' | ')).join('\n')}if(o.dataset.open==='dHero'){$('#hTag').value=S.hero.tag;$('#hNum').value=S.hero.num;$('#hNumTxt').value=S.hero.numTxt;$('#hGen').value=S.hero.genres;$('#hPos').value=S.heroPos||'50% 15%'}if(o.dataset.open==='dSet')fillSet();d.showModal();return}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();const d=$('#'+o.dataset.open);d.querySelector('form')?.reset();if(o.dataset.open==='dEvent'){editing=null;$('#evHead').textContent='Nuevo evento'}if(o.dataset.open==='dPrem'){editPrem=null;$('#prHead').textContent='Nuevo estreno'}if(o.dataset.open==='dPub')openPub();if(o.dataset.open==='dWa'){openWa();return}if(o.dataset.open==='dVidE'){editVid=null;$('#vdHead').textContent='Agregar video'}if(o.dataset.open==='dTrack'){editTrack=null;$('#trHead').textContent='Subir canción'}if(o.dataset.open==='dBio'){$('#bTxt').value=S.bio;$('#bFacts').value=S.facts.map(f=>f.join(' | ')).join('\n')}if(o.dataset.open==='dHero'){$('#hTag').value=S.hero.tag;$('#hNum').value=S.hero.num;$('#hNumTxt').value=S.hero.numTxt;$('#hGen').value=S.hero.genres;$('#hPos').value=S.heroPos||'50% 15%'}if(o.dataset.open==='dSet')fillSet();d.showModal();return}
  const sh=e.target.closest('[data-share]');if(sh){e.stopPropagation();share(sh.dataset.share);return}
  const dl=e.target.closest('[data-del]');if(dl){e.stopPropagation();const[k,id]=dl.dataset.del.split(':');const i=S[k].findIndex(x=>x.id===id);if(i<0)return;const [gone]=S[k].splice(i,1);if(k==='tracks'&&i===cur){au.pause();cur=-1}save();render();undo(k,i,gone);return}
  const ps=e.target.closest('[data-pshare]');if(ps){openPremShare(ps.dataset.pshare);return}
@@ -920,16 +1073,17 @@ $('#hReset').onclick=()=>{S.hero={...DEF.hero};S.heroImg=DEF.heroImg;S.heroPos=D
 $('#heroIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.heroImg=await shrink(f);e.target.value='';save();render();toast('Foto de portada cambiada ✓')};
 $('#bioIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.bioImg=await shrink(f);e.target.value='';save();render();toast('Foto de biografía cambiada ✓')};
 $('#fPhoto').onsubmit=async()=>{const ph=S.photos.find(x=>x.id===editPhoto);if(!ph)return;ph.cap=$('#phCap').value.trim();const f=$('#phFile').files[0];if(f)ph.src=await shrink(f);if($('#phHero').checked)S.heroImg=ph.src;if($('#phBio').checked)S.bioImg=ph.src;save();render();toast('Foto actualizada ✓')};
-function fillSet(){const st=S.set;$('#setFields').innerHTML=[['whatsapp','WhatsApp para contrataciones (con código de país, ej. 593991234567)','tel'],['email','Correo de contacto','email'],...SOC.map(([k,n])=>[k,'Enlace de '+n,'url']),['site','Dirección de tu sitio publicado (para compartir)','url']].map(([k,l,t])=>`<label for="s_${k}">${l}</label><input id="s_${k}" type="${t==='url'?'text':t}" ${t==='url'?'inputmode="url" autocapitalize="off"':''} value="${esc(st[k])}">`).join('');$('#sPin').value=st.pin}
-$('#fSet').onsubmit=()=>{for(const k of Object.keys(S.set)){const el=$('#s_'+k);if(el)S.set[k]=['whatsapp','email','pin'].includes(k)?el.value.trim():fixU(el.value)}S.set.whatsapp=S.set.whatsapp.replace(/\D/g,'');if($('#sPin').value.trim())S.set.pin=$('#sPin').value.trim();save();render();toast('Ajustes guardados ✓')};
+function fillSet(){const st=S.set;$('#setFields').innerHTML=[['whatsapp','WhatsApp (ej. 0991234567)','tel'],['waChannel','Enlace de tu canal o grupo de WhatsApp (opcional)','url'],['email','Correo de contacto','email'],...SOC.map(([k,n])=>[k,'Enlace de '+n,'url']),['site','Dirección de tu sitio publicado (para compartir)','url']].map(([k,l,t])=>`<label for="s_${k}">${l}</label><input id="s_${k}" type="${t==='url'?'text':t}" ${t==='url'?'inputmode="url" autocapitalize="off"':''} value="${esc(st[k])}">`).join('');$('#sPin').value=st.pin}
+$('#fSet').onsubmit=()=>{for(const k of Object.keys(S.set)){const el=$('#s_'+k);if(el)S.set[k]=['whatsapp','email','pin'].includes(k)?el.value.trim():fixU(el.value)}S.set.whatsapp=waNorm(S.set.whatsapp);if($('#sPin').value.trim())S.set.pin=$('#sPin').value.trim();save();render();toast('Ajustes guardados ✓')};
 /* resize large photos so the site stays light */
 const shrink=f=>new Promise(ok=>{const im=new Image();im.onload=()=>{const m=1400,r=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>ok(b||f),'image/jpeg',.85)};im.onerror=()=>ok(f);im.src=URL.createObjectURL(f)});
 
 /* ---------- backup / export ---------- */
 const toData=x=>typeof x==='string'&&!x.startsWith('img/')?Promise.resolve(x):(typeof x==='string'?fetch(x).then(r=>r.blob()):Promise.resolve(x)).then(b=>b?new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}):null).catch(()=>x);
-async function packed(){const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[]}));o.v=S.v;
+async function packed(){const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],videos:[]}));o.v=S.v;
  o.tracks=await Promise.all(S.tracks.map(async t=>({...t,audio:t.audio?await toData(t.audio):null,cover:await toData(t.cover)})));
  o.photos=await Promise.all(S.photos.map(async p=>({...p,src:await toData(p.src)})));
+ o.videos=await Promise.all((S.videos||[]).map(async v=>({...v,file:v.file?await toData(v.file):null,cover:v.cover?await toData(v.cover):null})));
  o.premieres=await Promise.all((S.premieres||[]).map(async p=>({...p,cover:await toData(p.cover),audio:p.audio?await toData(p.audio):null})));
  o.heroImg=await toData(S.heroImg);o.bioImg=await toData(S.bioImg);return o}
 const AA=window.AndroidApp;
@@ -969,7 +1123,7 @@ async function smallAudio(f,label){
 
 /* ---------- publish (GitHub Pages) + QR ---------- */
 const qrSvg=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}};
-async function qrPoster(url){
+async function qrPoster(url,head,sub){
  try{await document.fonts.ready}catch(e){}
  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const rg=g.createRadialGradient(W/2,200,40,W/2,200,900);rg.addColorStop(0,'#4a3712');rg.addColorStop(1,'#0b0a0d');g.fillStyle=rg;g.fillRect(0,0,W,H);
@@ -979,8 +1133,8 @@ async function qrPoster(url){
  g.fillStyle='#fff';g.beginPath();g.roundRect(170,340,740,740,40);g.fill();
  const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),cs=Math.floor(660/n),off=170+(740-cs*n)/2;
  g.fillStyle='#0b0a0d';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(off+k*cs,off-170+340+r*cs,cs,cs);
- g.fillStyle='#f3ede2';g.font='600 66px Oswald, Impact, sans-serif';g.fillText('ESCANEA Y ESCUCHA MI MÚSICA',W/2,1170);
- g.fillStyle='#f2cf74';g.font='38px "DM Sans", sans-serif';g.fillText(url.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,1240);
+ g.fillStyle='#f3ede2';g.font='600 66px Oswald, Impact, sans-serif';g.fillText(head||'ESCANEA Y ESCUCHA MI MÚSICA',W/2,1170);
+ g.fillStyle='#f2cf74';g.font='38px "DM Sans", sans-serif';g.fillText(sub||url.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,1240);
  return c.toDataURL('image/jpeg',.92)}
 let qrData='';
 async function openPub(){
@@ -1006,10 +1160,11 @@ const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':
 async function buildSite(base,warn){
  const files=new Map(),add=(path,blob)=>files.set(path,blob);
  const put=async x=>{if(!x)return x;if(typeof x==='string'&&x.startsWith('img/'))return x;const b=await toBlob(x).catch(()=>null);if(!b)return null;if(b.size>40*MB){warn&&warn('⚠ Se omitió un archivo de '+(b.size/MB).toFixed(0)+' MB: es demasiado grande para GitHub (máx. 40 MB).');return null}const sh=await gitSha(b);const path='media/'+sh.slice(0,16)+'.'+(EXT[b.type]||(b.type.startsWith('audio')?'mp3':'jpg'));add(path,b);return path};
- const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],premieres:[]}));o.v=S.v;o.pub=true;delete o.set.pin;o.set.site=base;
+ const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],premieres:[],videos:[]}));o.v=S.v;o.pub=true;delete o.set.pin;o.set.site=base;
  o.tracks=[];for(const t of S.tracks)o.tracks.push({...t,audio:await put(t.audio),cover:await put(t.cover)});
  o.photos=[];for(const x of S.photos)o.photos.push({...x,src:await put(x.src)});
  o.premieres=[];for(const x of S.premieres||[])o.premieres.push({...x,cover:await put(x.cover),audio:await put(x.audio)});
+ o.videos=[];for(const x of S.videos||[]){const fp=await put(x.file);if(x.file&&!fp&&!x.link)continue;o.videos.push({...x,file:fp,cover:await put(x.cover)})}
  o.heroImg=await put(S.heroImg);o.bioImg=await put(S.bioImg);
  for(const f of ['img/hero.jpg','img/hero-retrato.jpg','img/boquita.jpg','img/manantial.jpg','img/quisiera.jpg','img/retrato.jpg','img/mar.jpg','img/icon-192.png','img/icon-512.png','js/qrcode.js','manifest.json','sw.js']){const b=await toBlob(f).catch(()=>null);if(b)add(f,b)}
  const hero=typeof o.heroImg==='string'?o.heroImg:'img/hero.jpg';
@@ -1064,7 +1219,7 @@ $('#qMail').onclick=e=>{e.preventDefault();if(AA){AA.openUrl('mailto:'+S.set.ema
  const base=seed||DEF;
  const isPub=!AA&&!!(seed&&seed.pub);if(isPub)document.body.classList.add('pub');
  S=!isPub&&local&&local.v>=(base.v||0)?local:JSON.parse(JSON.stringify(base));
- S.set={...DEF.set,...S.set};if(!S.premieres)S.premieres=[];S.hero={...DEF.hero,...S.hero};if(!S.facts)S.facts=DEF.facts.map(f=>[...f]);
+ S.set={...DEF.set,...S.set};if(!S.premieres)S.premieres=[];if(!S.videos)S.videos=JSON.parse(JSON.stringify(DEF.videos));S.hero={...DEF.hero,...S.hero};if(!S.facts)S.facts=DEF.facts.map(f=>[...f]);
  render();
  try{if(sessionStorage.am&&!isPub)setAdmin(true)}catch(e){}
  setTimeout(goHash,300);
