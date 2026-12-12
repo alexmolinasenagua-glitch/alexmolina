@@ -1,0 +1,27 @@
+name: Compilar APK de Estudio Cover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['estudio/**', 'android-app/**']
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - name: Instalar SDK 37
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+      - name: Compilar
+        working-directory: android-app
+        run: |
+          npm ci || npm install
+          npm run apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EstudioCover-apk
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk

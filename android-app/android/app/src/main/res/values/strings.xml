@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Estudio Cover</string>
+    <string name="title_activity_main">Estudio Cover</string>
+    <string name="package_name">com.alexmolina.estudiocover</string>
+    <string name="custom_url_scheme">com.alexmolina.estudiocover</string>
+</resources>
