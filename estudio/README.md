@@ -4,6 +4,14 @@ App para crear **covers** y **música nueva** a partir de prompts, con instrumen
 Funciona en el navegador (`/estudio/` en GitHub Pages) y como **APK de Android** (`descargas/EstudioCover.apk`).
 
 ## Qué hace
+- **Mi voz** (pestaña principal): cambia la voz de Suno por la tuya.
+  1. Carga tu pista de Suno: canción completa (la app separa la voz), *stems* de Suno (voz + instrumental, mejor calidad) o solo el instrumental.
+  2. Pon tu voz de una de dos formas:
+     - **Grabar cantando**: escuchas la pista y la voz guía con audífonos y grabas tomas; se sincronizan solas con la voz de Suno.
+     - **Clonar con IA**: entrenas un modelo de tu voz (RVC en Replicate, o ElevenLabs) con 5–15 min de canto a capela
+       y la IA canta la canción de Suno con tu timbre, respetando melodía y letra. Necesita tu propia clave del servicio (de pago por uso).
+  3. **Mezcla y máster**: afinación automática hacia la melodía guía, EQ, de-esser, compresión, reverb y eco a tempo,
+     la pista se aparta cuando cantas y máster a −14 LUFS (Spotify/YouTube) con limitador a −1 dB. Exporta MP3, WAV o solo la voz.
 - **Cover**: cargas tu canción, la app detecta tempo, tonalidad, acordes y energía de cada compás,
   separa la voz (aproximado) y te propone 3 versiones según tu prompt
   (ej.: “salsa con trompetas y congas, más rápida, ambiente de concierto”).
@@ -16,8 +24,10 @@ Funciona en el navegador (`/estudio/` en GitHub Pages) y como **APK de Android**
 Estilos: salsa, cumbia, balada, bolero, bachata, merengue, vallenato, reggaetón, pop, rock, acústico, lo-fi, electrónica, jazz.
 
 ## Cómo está hecho
-Todo corre en el dispositivo, sin servidor ni IA en la nube:
+Todo corre en el dispositivo, excepto la clonación con IA (opcional), que usa tu cuenta de Replicate o ElevenLabs:
 - `js/dsp.js` (en un Web Worker): FFT, detección de tempo/tonalidad/acordes, separación de voz, vocoder de fase (tempo y tono), seguimiento de melodía.
+- `js/voz.js`, `js/cloud.js`, `js/rec-worklet.js`: pestaña Mi voz (grabación, IA en la nube, mezcla profesional).
+  Las claves de IA se guardan solo en el teléfono y se envían solo al servicio elegido.
 - `js/arranger.js`: patrones de cada estilo y mezcla con Web Audio (`OfflineAudioContext`).
 - `js/prompt.js`: interpreta los prompts en español.
 - `js/sounds.js`: bancos de sonidos. Créditos en `sonidos/CREDITOS.md`.

@@ -2,6 +2,7 @@
 import { SoundBank, INSTRUMENTS, KITS, PERC, NOTE_NAMES, pickSample } from './sounds.js';
 import { STYLES, render, makeCreatePlan } from './arranger.js';
 import { makeProposals, refine, parsePrompt } from './prompt.js';
+import { initVoz } from './voz.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -375,6 +376,8 @@ const CREATE_CHIPS = ['Cumbia alegre en La menor con acordeón', 'Salsa brava a 
 function init() {
   for (const b of $$('.tabs button')) b.onclick = () => showTab(b.dataset.tab);
   if (isNative()) $('#apk-link').remove();
+  for (const b of $$('.subtabs button')) b.onclick = () => { for (const x of $$('.subtabs button')) x.setAttribute('aria-selected', x === b); for (const p of $$('.sub')) p.hidden = p.id !== 'sub-' + b.dataset.sub; };
+  initVoz({ $, $$, h, fmt, audio, work, player, playerEl, saveBlob, wavBlob, mp3Blob, DB, toast, safeName, isNative });
   // cargar canción
   const fileIn = $('#file');
   fileIn.onchange = () => fileIn.files[0] && loadSong(fileIn.files[0]);

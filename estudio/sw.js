@@ -1,6 +1,6 @@
 /* Funciona sin conexión: guarda la app y los sonidos que ya se usaron. */
-const V = 'estudio-cover-v1';
-const SHELL = ['./', 'index.html', 'js/app.js', 'js/arranger.js', 'js/prompt.js', 'js/sounds.js', 'js/dsp.js', 'js/worker.js', 'js/vendor/lame.min.js', 'sonidos/manifest.json', 'img/icon-192.png', 'manifest.webmanifest'];
+const V = 'estudio-cover-v2';
+const SHELL = ['./', 'index.html', 'js/app.js', 'js/arranger.js', 'js/prompt.js', 'js/sounds.js', 'js/dsp.js', 'js/worker.js', 'js/voz.js', 'js/cloud.js', 'js/rec-worklet.js', 'js/vendor/lame.min.js', 'sonidos/manifest.json', 'img/icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

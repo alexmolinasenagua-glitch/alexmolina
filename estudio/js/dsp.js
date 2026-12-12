@@ -376,8 +376,10 @@ const DSP = (() => {
       if (found < 0) { pitch[f] = 0; continue; }
       if (SR / found < 82 || SR / found > 1100) { pitch[f] = 0; continue; }
       const a = d[found - 1] || d[found], b = d[found], c = d[found + 1] || d[found];
-      const sh = (a - 2 * b + c) ? 0.5 * (a - c) / (a - 2 * b + c) : 0;
+      const den = a - 2 * b + c;
+      const sh = den > 1e-9 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den)) : 0;
       const hz = SR / (found + sh);
+      if (!(hz > 0 && isFinite(hz))) { pitch[f] = 0; continue; }
       pitch[f] = 69 + 12 * Math.log2(hz / 440);
       if ((f & 255) === 0) progress(f / nF);
     }
@@ -415,7 +417,187 @@ const DSP = (() => {
     return out;
   }
 
-  return { fft, analyze, isolateVocals, stretchPitch, trackMelody, resample, toMono };
+
+  // ---------- SEGUIMIENTO DE TONO cuadro a cuadro (YIN) ----------
+  // Devuelve f0 en Hz por cuadro (0 = sin voz). hopSec = segundos por cuadro.
+  function pitchTrack(x, sr, opts) {
+    opts = opts || {};
+    const SR = 22050, y = resample(x, sr, SR), W = opts.win || 512, H = opts.hop || 256;
+    const fMin = opts.fMin || 70, fMax = opts.fMax || 1000;
+    const tMin = Math.floor(SR / fMax), tMax = Math.ceil(SR / fMin);
+    const nF = Math.max(0, Math.floor((y.length - W - tMax) / H));
+    const hz = new Float32Array(nF), en = new Float32Array(nF), d = new Float32Array(tMax + 2);
+    let maxE = 0;
+    for (let f = 0; f < nF; f++) { const o = f * H; let e = 0; for (let i = 0; i < W; i++) e += y[o + i] * y[o + i]; en[f] = Math.sqrt(e / W); if (en[f] > maxE) maxE = en[f]; }
+    const gate = maxE * (opts.gate || 0.04);
+    for (let f = 0; f < nF; f++) {
+      if (en[f] < gate) continue;
+      const o = f * H; let run = 0, found = -1;
+      d[0] = 1;
+      for (let tau = 1; tau <= tMax; tau++) {
+        let s = 0; for (let i = 0; i < W; i++) { const v = y[o + i] - y[o + i + tau]; s += v * v; }
+        run += s; d[tau] = run > 0 ? s * tau / run : 1;
+      }
+      for (let tau = tMin; tau < tMax; tau++) if (d[tau] < 0.25) { while (tau + 1 < tMax && d[tau + 1] < d[tau]) tau++; found = tau; break; }
+      if (found < 0) continue;
+      const a = d[found - 1], b = d[found], c = d[found + 1];
+      const den = a - 2 * b + c;
+      const sh = den > 1e-9 ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den)) : 0;
+      const v = SR / (found + sh); if (v > 0 && isFinite(v)) hz[f] = v;
+    }
+    // mediana 5 para quitar saltos de octava sueltos
+    const out = new Float32Array(nF), tmp = [];
+    for (let f = 0; f < nF; f++) {
+      if (!hz[f]) continue; tmp.length = 0;
+      for (let k = -2; k <= 2; k++) if (hz[f + k] > 0) tmp.push(hz[f + k]);
+      tmp.sort((p, q) => p - q); const med = tmp[tmp.length >> 1];
+      let v = hz[f]; for (let g = 0; g < 4 && v > med * 1.6; g++) v /= 2; for (let g = 0; g < 4 && v < med / 1.6; g++) v *= 2; out[f] = v;
+    }
+    return { hz: out, hopSec: H / SR, en };
+  }
+
+  // ---------- AFINACIÓN AUTOMÁTICA (TD-PSOLA) ----------
+  // Lleva cada nota de la toma hacia la melodía guía (voz de Suno) o hacia la escala.
+  // opts: { guide: {hz, hopSec} | null, scale: [pcs] | null, strength 0..1, speed (s de reacción) }
+  function tuneVoice(x, sr, opts, progress) {
+    progress = progress || (() => {});
+    const strength = opts.strength == null ? 0.8 : opts.strength, speed = opts.speed == null ? 0.04 : opts.speed;
+    const pt = pitchTrack(x, sr); progress(0.25);
+    const n = pt.hz.length, ratio = new Float32Array(n).fill(1);
+    const midi = (f) => 69 + 12 * Math.log2(f / 440);
+    const g = opts.guide;
+    let prev = 1; const alpha = Math.min(1, pt.hopSec / Math.max(0.001, speed));
+    for (let f = 0; f < n; f++) {
+      const f0 = pt.hz[f];
+      if (!f0) { ratio[f] = 1; prev = 1; continue; }
+      const s = midi(f0);
+      let target = null;
+      if (g) {
+        const gi = Math.round(f * pt.hopSec / g.hopSec);
+        // buscar la guía con voz más cercana (±60 ms)
+        for (let k = 0; k <= 5 && target == null; k++) for (const j of [gi - k, gi + k]) { const gf = g.hz[j]; if (gf > 0) { const gm = midi(gf); target = gm + 12 * Math.round((s - gm) / 12); break; } }
+      }
+      if (target == null && opts.scale && opts.scale.length) {
+        let best = Math.round(s), bd = 99;
+        for (let m = Math.floor(s) - 2; m <= Math.ceil(s) + 2; m++) if (opts.scale.includes(((m % 12) + 12) % 12) && Math.abs(m - s) < bd) { bd = Math.abs(m - s); best = m; }
+        target = best;
+      }
+      if (target == null) target = Math.round(s);
+      const want = Math.pow(2, (target - s) * strength / 12);
+      prev = prev + (want - prev) * alpha; ratio[f] = Math.max(0.5, Math.min(2, prev));
+    }
+    // marcas de periodo en la señal original
+    const N = x.length, hopS = pt.hopSec * sr;
+    const f0At = (i) => { const f = Math.min(n - 1, Math.max(0, Math.round(i / hopS))); return pt.hz[f]; };
+    const rAt = (i) => { const f = Math.min(n - 1, Math.max(0, Math.round(i / hopS))); return ratio[f]; };
+    const marks = [], unv = Math.round(sr * 0.008);
+    let i = 0;
+    while (i < N) {
+      const f0 = f0At(i);
+      if (f0 > 0) {
+        const P = sr / f0;
+        // ajustar al pico local para que las marcas caigan en el mismo punto del ciclo
+        let best = i, bv = -1; const a = Math.max(0, Math.round(i - P / 4)), z = Math.min(N - 1, Math.round(i + P / 4));
+        for (let k = a; k <= z; k++) if (x[k] > bv) { bv = x[k]; best = k; }
+        if (marks.length && best <= marks[marks.length - 1].t + P * 0.5) best = Math.round(marks[marks.length - 1].t + P);
+        marks.push({ t: best, P, v: true }); i = Math.round(best + P);
+      } else { marks.push({ t: i, P: unv, v: false }); i += unv; }
+    }
+    progress(0.5);
+    const y = new Float32Array(N), wsum = new Float32Array(N);
+    let ts = 0, mi = 0;
+    while (ts < N) {
+      while (mi + 1 < marks.length && Math.abs(marks[mi + 1].t - ts) <= Math.abs(marks[mi].t - ts)) mi++;
+      const m = marks[mi], P = m.P, r = m.v ? rAt(m.t) : 1;
+      const L = Math.max(4, Math.round(P)), sh = Math.round(ts) - m.t;
+      for (let k = -L; k < L; k++) {
+        const a = m.t + k, b = a + sh; if (a < 0 || a >= N || b < 0 || b >= N) continue;
+        const w = 0.5 + 0.5 * Math.cos(Math.PI * k / L);
+        y[b] += x[a] * w; wsum[b] += w;
+      }
+      ts += P / r;
+      if ((mi & 1023) === 0) progress(0.5 + 0.5 * ts / N);
+    }
+    for (let k = 0; k < N; k++) y[k] = wsum[k] > 0.15 ? y[k] / wsum[k] : y[k] / 0.15;
+    progress(1);
+    return y;
+  }
+
+  // ---------- ALINEAR una toma con la guía (correlación de envolventes) ----------
+  function alignOffset(ref, take, sr, maxSec) {
+    const hop = Math.round(sr * 0.005), env = (x) => { const n = Math.floor(x.length / hop), e = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < hop; k++) { const v = x[i * hop + k]; s += v * v; } e[i] = Math.sqrt(s / hop); } let p = 0; for (let i = 1; i < n; i++) { const d = e[i] - p; p = e[i]; e[i] = Math.max(0, d) + e[i] * 0.3; } return e; };
+    const A = env(ref), B = env(take), M = Math.round(maxSec * sr / hop);
+    let best = 0, bv = -Infinity;
+    for (let lag = -M; lag <= M; lag++) {
+      let s = 0; for (let i = 0; i < B.length; i++) { const j = i + lag; if (j >= 0 && j < A.length) s += A[j] * B[i]; }
+      if (s > bv) { bv = s; best = lag; }
+    }
+    return best * hop / sr; // segundos que hay que ADELANTAR la toma (positivo = la toma va después)
+  }
+
+  // ---------- MASTER: sonoridad LUFS + limitador ----------
+  function biquad(x, b0, b1, b2, a1, a2) { const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = x[i], o = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = o; y[i] = o; } return y; }
+  function kWeight(x, sr) {
+    // pre-filtro de alto estante + paso alto (ITU-R BS.1770), coeficientes para cualquier sr
+    let f0 = 1681.974450955533, G = 3.999843853973347, Q = 0.7071752369554196, K = Math.tan(Math.PI * f0 / sr);
+    const Vh = Math.pow(10, G / 20), Vb = Math.pow(Vh, 0.4996667741545416), a0 = 1 + K / Q + K * K;
+    let y = biquad(x, (Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0);
+    f0 = 38.13547087602444; Q = 0.5003270373238773; K = Math.tan(Math.PI * f0 / sr);
+    const d = 1 + K / Q + K * K;
+    return biquad(y, 1, -2, 1, 2 * (K * K - 1) / d, (1 - K / Q + K * K) / d);
+  }
+  function loudness(chs, sr) {
+    const kw = chs.map(c => kWeight(c, sr)), B = Math.round(sr * 0.4), S = Math.round(sr * 0.1), n = kw[0].length, blocks = [];
+    for (let o = 0; o + B <= n; o += S) { let z = 0; for (const c of kw) { let s = 0; for (let i = o; i < o + B; i++) s += c[i] * c[i]; z += s / B; } blocks.push(z); }
+    const L = (z) => -0.691 + 10 * Math.log10(z + 1e-12);
+    let g = blocks.filter(z => L(z) > -70); if (!g.length) return -70;
+    const rel = L(g.reduce((a, b) => a + b, 0) / g.length) - 10;
+    g = g.filter(z => L(z) > rel); if (!g.length) return -70;
+    return L(g.reduce((a, b) => a + b, 0) / g.length);
+  }
+  function master(chs, sr, opts, progress) {
+    opts = opts || {}; progress = progress || (() => {});
+    const target = opts.lufs == null ? -14 : opts.lufs, ceil = Math.pow(10, (opts.ceiling == null ? -1 : opts.ceiling) / 20);
+    const before = loudness(chs, sr); progress(0.3);
+    const gain = Math.pow(10, (target - before) / 20);
+    const n = chs[0].length, look = Math.round(sr * 0.005), rel = Math.exp(-1 / (sr * 0.08));
+    // envolvente de pico con anticipación
+    const need = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let p = 0; for (const c of chs) { const a = Math.abs(c[i] * gain); if (a > p) p = a; } need[i] = p > ceil ? ceil / p : 1; }
+    const gr = new Float32Array(n); let cur = 1;
+    // mínimo en ventana de anticipación (deque simple)
+    const q = []; 
+    for (let i = 0; i < n + look; i++) {
+      if (i < n) { while (q.length && need[q[q.length - 1]] >= need[i]) q.pop(); q.push(i); }
+      const j = i - look; if (j < 0) continue;
+      while (q.length && q[0] < j) q.shift();
+      const m = q.length ? need[q[0]] : 1;
+      cur = m < cur ? m : 1 - (1 - cur) * rel; if (cur > 1) cur = 1; if (m < cur) cur = m;
+      gr[j] = cur;
+      if ((j & 262143) === 0) progress(0.3 + 0.6 * j / n);
+    }
+    const out = chs.map(c => { const o = new Float32Array(n); for (let i = 0; i < n; i++) { let v = c[i] * gain * gr[i]; if (v > ceil) v = ceil; else if (v < -ceil) v = -ceil; o[i] = v; } return o; });
+    progress(1);
+    return { channels: out, before, after: loudness(out, sr) };
+  }
+
+  // ---------- preparar grabaciones para entrenar un modelo de voz ----------
+  // Quita silencios y corta en trozos de ~10 s.
+  function datasetChunks(x, sr, chunkSec) {
+    chunkSec = chunkSec || 10;
+    const hop = Math.round(sr * 0.02), n = Math.floor(x.length / hop), e = new Float32Array(n); let mx = 0;
+    for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < hop; k++) { const v = x[i * hop + k]; s += v * v; } e[i] = Math.sqrt(s / hop); if (e[i] > mx) mx = e[i]; }
+    const keep = []; const thr = mx * 0.03;
+    for (let i = 0; i < n; i++) { let on = false; for (let k = -10; k <= 10; k++) if (e[i + k] > thr) { on = true; break; } if (on) keep.push(i); }
+    const cleaned = new Float32Array(keep.length * hop); keep.forEach((i, j) => cleaned.set(x.subarray(i * hop, i * hop + hop), j * hop));
+    const L = Math.round(chunkSec * sr), chunks = [];
+    for (let o = 0; o + sr * 2 < cleaned.length; o += L) chunks.push(cleaned.slice(o, Math.min(cleaned.length, o + L)));
+    let peak = 0, clip = 0; for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > peak) peak = a; if (a > 0.985) clip++; }
+    const sorted = Array.from(e).sort((a, b) => a - b), noise = sorted[Math.floor(sorted.length * 0.1)] || 0;
+    return { chunks, seconds: cleaned.length / sr, peak, clipPct: clip / x.length * 100, snrDb: 20 * Math.log10((mx + 1e-9) / (noise + 1e-9)) };
+  }
+
+  return { fft, analyze, isolateVocals, stretchPitch, trackMelody, pitchTrack, tuneVoice, alignOffset, loudness, master, datasetChunks, resample, toMono };
 })();
 
 if (typeof module !== 'undefined') module.exports = DSP;

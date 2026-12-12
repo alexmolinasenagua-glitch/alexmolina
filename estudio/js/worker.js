@@ -17,6 +17,16 @@ self.onmessage = (ev) => {
       result = out; transfer = out.map(c => c.buffer);
     } else if (cmd === 'melody') {
       result = DSP.trackMelody(data.x, data.sampleRate, progress);
+    } else if (cmd === 'pitch') {
+      result = DSP.pitchTrack(data.x, data.sampleRate);
+    } else if (cmd === 'tune') {
+      const y = DSP.tuneVoice(data.x, data.sampleRate, data.opts, progress); result = y; transfer = [y.buffer];
+    } else if (cmd === 'align') {
+      result = DSP.alignOffset(data.ref, data.take, data.sampleRate, data.maxSec || 0.6);
+    } else if (cmd === 'master') {
+      result = DSP.master(data.channels, data.sampleRate, data.opts, progress); transfer = result.channels.map(c => c.buffer);
+    } else if (cmd === 'dataset') {
+      result = DSP.datasetChunks(data.x, data.sampleRate, data.chunkSec); transfer = result.chunks.map(c => c.buffer);
     } else if (cmd === 'mp3') {
       if (!lameLoaded) { importScripts('vendor/lame.min.js'); lameLoaded = true; }
       const { L, R, sampleRate, kbps } = data;

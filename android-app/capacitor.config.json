@@ -2,5 +2,8 @@
   "appId": "com.alexmolina.estudiocover",
   "appName": "Estudio Cover",
   "webDir": "www",
-  "android": { "backgroundColor": "#0b0a0d" }
+  "android": { "backgroundColor": "#0b0a0d" },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
 }
