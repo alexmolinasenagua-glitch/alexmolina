@@ -8,6 +8,11 @@ Funciona en el navegador (`/estudio/` en GitHub Pages) y como **APK de Android**
   1. Carga tu pista de Suno: canción completa (la app separa la voz), *stems* de Suno (voz + instrumental, mejor calidad) o solo el instrumental.
   2. Pon tu voz de una de dos formas:
      - **Grabar cantando**: escuchas la pista y la voz guía con audífonos y grabas tomas; se sincronizan solas con la voz de Suno.
+     - **Clonar sin IA** (gratis, sin internet):
+       - *Doblaje guiado* (estilo VocAlign + Melodyne): cantas la canción y la app ajusta cada sílaba al tiempo de la voz de Suno
+         (DTW sobre rasgos MFCC + WSOLA) y afina cada nota a su melodía. El resultado es 100 % tu voz.
+       - *Transformar timbre*: mide tu voz (registro, formantes, color) y transforma la voz de Suno hacia tu timbre
+         (cambio de octava, deformación de formantes por cepstro y ecualización de color). Se acerca a tu voz; no es una copia exacta.
      - **Clonar con IA**: entrenas un modelo de tu voz (RVC en Replicate, o ElevenLabs) con 5–15 min de canto a capela
        y la IA canta la canción de Suno con tu timbre, respetando melodía y letra. Necesita tu propia clave del servicio (de pago por uso).
   3. **Mezcla y máster**: afinación automática hacia la melodía guía, EQ, de-esser, compresión, reverb y eco a tempo,

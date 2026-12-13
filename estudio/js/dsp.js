@@ -597,7 +597,200 @@ const DSP = (() => {
     return { chunks, seconds: cleaned.length / sr, peak, clipPct: clip / x.length * 100, snrDb: 20 * Math.log10((mx + 1e-9) / (noise + 1e-9)) };
   }
 
-  return { fft, analyze, isolateVocals, stretchPitch, trackMelody, pitchTrack, tuneVoice, alignOffset, loudness, master, datasetChunks, resample, toMono };
+
+  // ---------- DOBLAJE GUIADO SIN IA (alineación sílaba por sílaba, estilo VocAlign) ----------
+  // Rasgos tipo MFCC cada 10 ms
+  function dtwFeatures(x, sr) {
+    const SR = 16000, y = resample(x, sr, SR), N = 512, H = 160, nb = 26, nc = 13;
+    const nF = Math.max(1, Math.floor((y.length - N) / H) + 1), { win } = tables(N);
+    const mel = (f) => 2595 * Math.log10(1 + f / 700), imel = (m) => 700 * (Math.pow(10, m / 2595) - 1);
+    const lo = mel(90), hi = mel(7000), edges = [];
+    for (let b = 0; b < nb + 2; b++) edges.push(Math.round(imel(lo + (hi - lo) * b / (nb + 1)) / SR * N));
+    const re = new Float32Array(N), im = new Float32Array(N), band = new Float32Array(nb);
+    const F = new Float32Array(nF * nc), E = new Float32Array(nF);
+    for (let f = 0; f < nF; f++) {
+      const o = f * H; for (let i = 0; i < N; i++) { re[i] = (y[o + i] || 0) * win[i]; im[i] = 0; }
+      fft(re, im, false);
+      let tot = 0;
+      for (let b = 0; b < nb; b++) {
+        const a = edges[b], c = edges[b + 1], z = edges[b + 2]; let s = 0;
+        for (let k = a; k <= z; k++) { const w = k <= c ? (k - a) / Math.max(1, c - a) : (z - k) / Math.max(1, z - c); s += w * (re[k] * re[k] + im[k] * im[k]); }
+        band[b] = Math.log(s + 1e-9); tot += s;
+      }
+      E[f] = Math.log(tot + 1e-9);
+      for (let c = 1; c < nc; c++) { let s = 0; for (let b = 0; b < nb; b++) s += band[b] * Math.cos(Math.PI * c * (b + 0.5) / nb); F[f * nc + c] = s / nb; }
+    }
+    // energía normalizada como rasgo 0 (marca silencios y ataques)
+    let mx = -Infinity; for (let f = 0; f < nF; f++) mx = Math.max(mx, E[f]);
+    for (let f = 0; f < nF; f++) F[f * nc] = Math.max(-6, E[f] - mx) * 0.35;
+    return { F, nF, nc, hop: H / SR, E, mx };
+  }
+  // DTW con banda: devuelve, para cada fotograma de la guía, el tiempo (s) correspondiente en la toma
+  function dtwMap(A, B, bandSec) {
+    const nA = A.nF, nB = B.nF, nc = A.nc, W = Math.max(5, Math.round(bandSec / A.hop)), BW = 2 * W + 1;
+    const D = new Float32Array(nA * BW).fill(Infinity), P = new Uint8Array(nA * BW);
+    const dist = (i, j) => { let s = 0; const a = i * nc, b = j * nc; for (let c = 0; c < nc; c++) { const v = A.F[a + c] - B.F[b + c]; s += v * v; } return Math.sqrt(s); };
+    const pen = 0.15;
+    for (let i = 0; i < nA; i++) {
+      for (let k = 0; k < BW; k++) {
+        const j = i + k - W; if (j < 0 || j >= nB) continue;
+        const d = dist(i, j); let best = Infinity, dir = 0;
+        if (i === 0 && j === 0) { best = 0; }
+        else {
+          if (i > 0) { const v = D[(i - 1) * BW + k]; if (v < best) { best = v; dir = 1; } }        // (i-1, j-1)
+          if (i > 0 && k + 1 < BW) { const v = D[(i - 1) * BW + k + 1] + pen; if (v < best) { best = v; dir = 2; } } // (i-1, j)
+          if (k > 0) { const v = D[i * BW + k - 1] + pen; if (v < best) { best = v; dir = 3; } }     // (i, j-1)
+        }
+        D[i * BW + k] = best + d; P[i * BW + k] = dir;
+      }
+    }
+    // fin: mejor j en la última fila
+    let i = nA - 1, k = W, bv = Infinity; for (let kk = 0; kk < BW; kk++) { const j = i + kk - W; if (j < 0 || j >= nB) continue; if (D[i * BW + kk] < bv) { bv = D[i * BW + kk]; k = kk; } }
+    const sum = new Float32Array(nA), cnt = new Float32Array(nA);
+    while (i >= 0 && k >= 0 && k < BW) {
+      const j = i + k - W; sum[i] += j; cnt[i]++;
+      const dir = P[i * BW + k]; if (i === 0 && j <= 0) break;
+      if (dir === 1) i--; else if (dir === 2) { i--; k++; } else if (dir === 3) k--; else break;
+    }
+    const map = new Float32Array(nA);
+    for (let t = 0; t < nA; t++) map[t] = cnt[t] ? sum[t] / cnt[t] : (t ? map[t - 1] + 1 : 0);
+    // suavizar (60 ms) y limitar la velocidad de deformación entre 0.5x y 2x
+    const sm = new Float32Array(nA), R = 3;
+    for (let t = 0; t < nA; t++) { let s = 0, n = 0; for (let q = -R; q <= R; q++) { const v = map[t + q]; if (v !== undefined) { s += v; n++; } } sm[t] = s / n; }
+    for (let t = 1; t < nA; t++) sm[t] = Math.min(sm[t - 1] + 2, Math.max(sm[t - 1] + 0.5, sm[t]));
+    for (let t = 0; t < nA; t++) sm[t] *= B.hop;
+    return { map: sm, hop: A.hop };
+  }
+  // WSOLA con mapa de tiempo variable (no cambia el tono ni el timbre)
+  function wsolaMap(x, sr, mapAt, outLen) {
+    const N = Math.round(sr * 0.04) & ~1, Ho = N >> 1, tol = Math.round(sr * 0.012), w = new Float32Array(N);
+    for (let i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+    const y = new Float32Array(outLen + N), ws = new Float32Array(outLen + N), maxS = x.length - N;
+    let prev = -1;
+    for (let o = 0; o < outLen; o += Ho) {
+      let want = Math.round(mapAt(o / sr) * sr), best = Math.max(0, Math.min(maxS, want));
+      const nat = prev + Ho;
+      if (prev >= 0 && nat >= 0 && nat <= maxS) {
+        let bv = -Infinity, cb = best;
+        for (let d = -tol; d <= tol; d += 4) { const s = want + d; if (s < 0 || s > maxS) continue; let c = 0; for (let k = 0; k < N; k += 8) c += x[s + k] * x[nat + k]; if (c > bv) { bv = c; cb = s; } }
+        bv = -Infinity; best = cb;
+        for (let d = -4; d <= 4; d++) { const s = cb + d; if (s < 0 || s > maxS) continue; let c = 0; for (let k = 0; k < N; k += 2) c += x[s + k] * x[nat + k]; if (c > bv) { bv = c; best = s; } }
+      }
+      if (best < 0 || best > maxS) { prev = -1; continue; }
+      for (let k = 0; k < N; k++) { y[o + k] += x[best + k] * w[k]; ws[o + k] += w[k]; }
+      prev = best;
+    }
+    const out = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) out[i] = ws[i] > 0.05 ? y[i] / ws[i] : y[i];
+    return out;
+  }
+  // Alinea una toma con la voz guía (mismo tramo). Devuelve la toma deformada, ya en el tiempo de la guía.
+  function alignTake(take, sr, ref, refSr, progress) {
+    progress = progress || (() => {});
+    const A = dtwFeatures(ref, refSr); progress(0.2);
+    const B = dtwFeatures(take, sr); progress(0.4);
+    const { map, hop } = dtwMap(A, B, 0.45); progress(0.7);
+    const n = map.length, mapAt = (t) => { const p = t / hop, i = Math.floor(p); if (i >= n - 1) return map[n - 1] + (t - (n - 1) * hop); if (i < 0) return t; return map[i] + (map[i + 1] - map[i]) * (p - i); };
+    const outLen = Math.round(ref.length / refSr * sr);
+    const y = wsolaMap(take, sr, mapAt, outLen); progress(1);
+    // cuánto se movió (para informar)
+    let dev = 0; for (let t = 0; t < n; t++) dev = Math.max(dev, Math.abs(map[t] - t * hop));
+    return { x: y, maxShift: dev };
+  }
+
+  // ---------- TRANSFORMAR TIMBRE SIN IA (formantes + color de voz) ----------
+  // Envolvente espectral promedio (cepstro suavizado) de los fotogramas con voz
+  function voiceProfile(x, sr) {
+    const N = 2048, H = 1024, nb = N / 2 + 1, { win } = tables(N), L = Math.round(sr * 0.0011);
+    const re = new Float32Array(N), im = new Float32Array(N), acc = new Float64Array(nb);
+    let nF = Math.floor((x.length - N) / H), used = 0, mx = 0;
+    const en = new Float32Array(Math.max(0, nF));
+    for (let f = 0; f < nF; f++) { let s = 0; for (let i = 0; i < N; i += 4) s += x[f * H + i] * x[f * H + i]; en[f] = s; mx = Math.max(mx, s); }
+    for (let f = 0; f < nF; f++) {
+      if (en[f] < mx * 0.02) continue;
+      for (let i = 0; i < N; i++) { re[i] = x[f * H + i] * win[i]; im[i] = 0; }
+      fft(re, im, false);
+      const env = cepEnv(re, im, N, L);
+      for (let k = 0; k < nb; k++) acc[k] += env[k];
+      used++;
+    }
+    const prof = new Float32Array(nb); for (let k = 0; k < nb; k++) prof[k] = used ? acc[k] / used : 0;
+    const p = pitchTrack(x, sr), v = [...p.hz].filter(h => h > 0).sort((a, b) => a - b);
+    return { env: prof, f0: v.length ? v[v.length >> 1] : 0, N, sr, frames: used };
+  }
+  // log-envolvente por cepstro (re, im = espectro); devuelve Float32Array(nb) en log natural
+  function cepEnv(re, im, N, L) {
+    const nb = N / 2 + 1, cr = new Float32Array(N), ci = new Float32Array(N);
+    for (let k = 0; k < N; k++) { const kk = k < nb ? k : N - k; cr[k] = Math.log(Math.hypot(re[kk], im[kk]) + 1e-7); ci[k] = 0; }
+    fft(cr, ci, true);
+    for (let q = 0; q < N; q++) { const qq = q < N / 2 ? q : N - q; const w = qq === 0 ? 1 : (qq < L ? 1 : (qq < L + 6 ? 0.5 + 0.5 * Math.cos(Math.PI * (qq - L) / 6) : 0)); cr[q] *= w; ci[q] *= w; }
+    fft(cr, ci, false);
+    const s = cr[0] !== cr[0] ? 1 : 1, out = new Float32Array(nb);
+    // fft(true) puede o no escalar: normalizar por la media del log original
+    for (let k = 0; k < nb; k++) out[k] = cr[k];
+    return out;
+  }
+  // factor de formantes que mejor lleva la envolvente "a" hacia "b"
+  function bestWarp(a, b, sr, N) {
+    const nb = a.length, lo = Math.round(250 / sr * N), hi = Math.round(5000 / sr * N);
+    const norm = (v) => { let m = 0; for (let k = lo; k < hi; k++) m += v[k]; m /= (hi - lo); return (k) => v[k] - m; };
+    const B = norm(b);
+    let best = 1, bv = Infinity;
+    for (let al = 0.8; al <= 1.25001; al += 0.01) {
+      const wa = warpEnv(a, al), A = norm(wa); let s = 0;
+      for (let k = lo; k < hi; k++) { const d = A(k) - B(k); s += d * d; }
+      if (s < bv) { bv = s; best = al; }
+    }
+    return best;
+  }
+  function warpEnv(env, al) { const nb = env.length, o = new Float32Array(nb); for (let k = 0; k < nb; k++) { const p = k / al, i = Math.floor(p); o[k] = i >= nb - 1 ? env[nb - 1] : env[i] + (env[i + 1] - env[i]) * (p - i); } return o; }
+  // Transforma la voz x (guía de Suno) hacia el perfil "me" (tu voz). opts: { octave: -1|0|1, amount 0..1 }
+  function morphVoice(x, sr, me, opts, progress) {
+    progress = progress || (() => {});
+    const amount = opts.amount == null ? 0.8 : opts.amount;
+    let src = x, r = 1;
+    if (opts.octave) { r = Math.pow(2, opts.octave); src = stretchPitch(x, 1, 12 * opts.octave, p => progress(p * 0.3)); }
+    if (src.length > x.length) src = src.subarray(0, x.length);
+    progress(0.3);
+    const prof = voiceProfile(x, sr); progress(0.4);
+    const N = 2048, H = 512, nb = N / 2 + 1, { win } = tables(N), L = Math.round(sr * 0.0011);
+    // perfil de tu voz llevado a esta frecuencia de muestreo/tamaño
+    const meEnv = me.N === N && me.sr === sr ? me.env : (() => { const o = new Float32Array(nb); for (let k = 0; k < nb; k++) { const f = k * sr / N, p = f / me.sr * me.N, i = Math.floor(p); o[k] = i >= me.env.length - 1 ? me.env[me.env.length - 1] : me.env[i] + (me.env[i + 1] - me.env[i]) * (p - i); } return o; })();
+    const alpha = bestWarp(prof.env, meEnv, sr, N);
+    const alEff = 1 + (alpha - 1) * amount;            // formantes deseados
+    const alApply = alEff / r;                         // el cambio de octava ya movió los formantes por r
+    // EQ de color: tu envolvente / la de Suno ya deformada (suave, limitada a ±12 dB)
+    const warped = warpEnv(prof.env, alEff), eq = new Float32Array(nb);
+    for (let k = 0; k < nb; k++) eq[k] = Math.max(-1.4, Math.min(1.4, (meEnv[k] - warped[k]))) * amount;
+    const eqS = new Float32Array(nb); for (let k = 0; k < nb; k++) { let s = 0, n = 0; for (let q = -8; q <= 8; q++) { const v = eq[k + q]; if (v !== undefined) { s += v; n++; } } eqS[k] = s / n; }
+    let eqMean = 0; for (let k = 0; k < nb; k++) eqMean += eqS[k]; eqMean /= nb; for (let k = 0; k < nb; k++) eqS[k] -= eqMean;
+    const nF = Math.floor((src.length - N) / H) + 1, y = new Float32Array(src.length + N), ws = new Float32Array(src.length + N);
+    const re = new Float32Array(N), im = new Float32Array(N);
+    let pk = 0; for (let i = 0; i < src.length; i += 64) pk = Math.max(pk, Math.abs(src[i]));
+    const silence = pk * pk * N * 0.375 * 1e-5; // ~ -50 dB respecto al pico
+    for (let f = 0; f < nF; f++) {
+      const o = f * H; let fe = 0; for (let i = 0; i < N; i++) { re[i] = (src[o + i] || 0) * win[i]; im[i] = 0; fe += re[i] * re[i]; }
+      if (fe < silence) { for (let i = 0; i < N; i++) { y[o + i] += re[i] * win[i]; ws[o + i] += win[i] * win[i]; } continue; }
+      fft(re, im, false);
+      const env = cepEnv(re, im, N, L), envW = warpEnv(env, alApply);
+      for (let k = 0; k < nb; k++) {
+        const g = Math.exp(Math.max(-4, Math.min(4, envW[k] - env[k] + eqS[k])));
+        re[k] *= g; im[k] *= g; if (k > 0 && k < N / 2) { re[N - k] = re[k]; im[N - k] = -im[k]; }
+      }
+      fft(re, im, true);
+      for (let i = 0; i < N; i++) { y[o + i] += re[i] * win[i]; ws[o + i] += win[i] * win[i]; }
+      if ((f & 127) === 0) progress(0.4 + 0.6 * f / nF);
+    }
+    const out = new Float32Array(src.length);
+    // igualar nivel RMS con el original
+    let e0 = 0, e1 = 0;
+    for (let i = 0; i < out.length; i++) { out[i] = ws[i] > 1e-3 ? y[i] / ws[i] : 0; e1 += out[i] * out[i]; e0 += (src[i] || 0) * (src[i] || 0); }
+    const gn = e1 > 0 ? Math.sqrt(e0 / e1) : 1; for (let i = 0; i < out.length; i++) out[i] *= gn;
+    progress(1);
+    return { x: out, alpha: alEff, myF0: me.f0, sunoF0: prof.f0 };
+  }
+
+  return { fft, analyze, isolateVocals, stretchPitch, trackMelody, pitchTrack, tuneVoice, alignOffset, loudness, master, datasetChunks, alignTake, voiceProfile, morphVoice, resample, toMono };
 })();
 
 if (typeof module !== 'undefined') module.exports = DSP;

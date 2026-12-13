@@ -25,6 +25,12 @@ self.onmessage = (ev) => {
       result = DSP.alignOffset(data.ref, data.take, data.sampleRate, data.maxSec || 0.6);
     } else if (cmd === 'master') {
       result = DSP.master(data.channels, data.sampleRate, data.opts, progress); transfer = result.channels.map(c => c.buffer);
+    } else if (cmd === 'alignTake') {
+      result = DSP.alignTake(data.take, data.sampleRate, data.ref, data.refRate, progress); transfer = [result.x.buffer];
+    } else if (cmd === 'profile') {
+      result = DSP.voiceProfile(data.x, data.sampleRate);
+    } else if (cmd === 'morph') {
+      result = DSP.morphVoice(data.x, data.sampleRate, data.me, data.opts, progress); transfer = [result.x.buffer];
     } else if (cmd === 'dataset') {
       result = DSP.datasetChunks(data.x, data.sampleRate, data.chunkSec); transfer = result.chunks.map(c => c.buffer);
     } else if (cmd === 'mp3') {

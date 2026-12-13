@@ -138,8 +138,8 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 #vz-files[data-mode=inst] .vz-stems{display:grid;grid-template-columns:1fr}
 #vz-files[data-mode=inst] .vz-voc{display:none}
 .mini-players{display:grid;gap:4px;margin-top:8px}
-.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0f0d12;border-radius:14px;padding:4px;margin:6px 0 12px}
-.subtabs button{border:0;background:none;color:var(--mute);min-height:44px;border-radius:10px;font-weight:600}
+.subtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#0f0d12;border-radius:14px;padding:4px;margin:6px 0 12px}
+.subtabs button{border:0;background:none;color:var(--mute);min-height:48px;border-radius:10px;font-weight:600;font-size:13px;line-height:1.2;padding:4px}
 .subtabs button[aria-selected=true]{background:#2b2431;color:var(--gold2)}
 .recrow{display:flex;align-items:center;gap:12px;margin:14px 0}
 .recbtn{min-height:56px;padding:0 24px;border-radius:999px;border:2px solid var(--red);background:#2a1416;color:#ffb4b2;font-weight:700;font-size:17px}
@@ -224,7 +224,8 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
     <h2><span class="n">2</span>Tu voz</h2>
     <div class="subtabs" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-sub="grabar">🎙 Grabar cantando</button>
-      <button type="button" role="tab" aria-selected="false" data-sub="ia">✨ Clonar mi voz con IA</button>
+      <button type="button" role="tab" aria-selected="false" data-sub="noia">🎛 Clonar sin IA</button>
+      <button type="button" role="tab" aria-selected="false" data-sub="ia">✨ Clonar con IA</button>
     </div>
 
     <div class="sub" id="sub-grabar">
@@ -244,6 +245,39 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
       </details>
     </div>
 
+
+    <div class="sub" id="sub-noia" hidden>
+      <p class="lead">Dos técnicas de estudio que funcionan <b>en el teléfono, gratis y sin internet</b>. No usan inteligencia artificial: procesan el audio directamente.</p>
+      <ol class="iasteps">
+        <li>
+          <h3>Doblaje guiado: tu voz real, con la precisión de Suno</h3>
+          <p class="note">Es lo que usan los estudios profesionales (como VocAlign + Melodyne). Grabas la canción con tu voz en “🎙 Grabar cantando”, sin preocuparte por ser exacto. La app <b>ajusta cada sílaba al tiempo de la voz de Suno</b> y <b>afina cada nota a su melodía</b>. El resultado es <b>100 % tu voz</b>, con la interpretación de Suno.</p>
+          <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="na-align" checked> Ajustar mis tomas sílaba por sílaba a la voz de Suno (en la mezcla del paso 3)</label>
+          <div class="row wrap"><button type="button" class="mini" id="na-go-rec">🎙 Ir a grabar</button><button type="button" class="mini" id="na-preview">▶ Probar con mi última toma</button></div>
+          <div class="prog" id="na-aprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div id="na-aresult"></div>
+        </li>
+        <li>
+          <h3>Transformar la voz de Suno hacia tu timbre</h3>
+          <p class="note">La app mide tu voz (registro, formantes y color) y transforma la voz de Suno para que se parezca a la tuya: ajusta la octava, mueve los formantes y aplica tu color de voz. <b>Se acerca a tu timbre, pero no es una copia exacta</b>. Para que suene totalmente a ti usa el doblaje guiado (arriba) o la IA.</p>
+          <p class="note">Graba o sube <b>20 a 60 segundos</b> de tu voz cantando a capela (sirven las mismas muestras de la pestaña IA):</p>
+          <div class="row wrap">
+            <button type="button" class="recbtn small" id="na-sample-rec">● Grabar muestra</button>
+            <label class="mini filebtn">Subir audios<input type="file" id="na-sample-file" accept="audio/*" multiple></label>
+            <button type="button" class="mini" id="na-use-takes">Usar mis tomas</button>
+          </div>
+          <p class="note" id="na-total">Voz reunida: 0:00</p>
+          <div class="opts">
+            <label><span>La voz de Suno es de</span><select id="na-suno-g"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+            <label><span>Tu voz es de</span><select id="na-my-g"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+            <label><span>Intensidad del cambio</span><input type="range" id="na-amount" min="0.3" max="1" step="0.05" value="0.85"></label>
+          </div>
+          <button type="button" class="gold" id="na-morph">Transformar a mi timbre</button>
+          <div class="prog" id="na-mprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div id="na-mresult"></div>
+        </li>
+      </ol>
+    </div>
     <div class="sub" id="sub-ia" hidden>
       <p class="lead">La IA aprende el timbre de tu voz y canta la canción de Suno <b>con tu voz</b>, respetando su melodía y su letra.</p>
       <ol class="iasteps">
@@ -302,7 +336,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
       <legend>Voz para la mezcla</legend>
       <div class="seg">
         <label><input type="radio" name="vz-src" value="takes" checked><span>Mis tomas grabadas<small>con afinación automática</small></span></label>
-        <label><input type="radio" name="vz-src" value="ai"><span>Mi voz clonada (IA)<small>resultado del paso 2</small></span></label>
+        <label><input type="radio" name="vz-src" value="ai"><span>Mi voz clonada<small>con IA o sin IA (paso 2)</small></span></label>
         <label><input type="radio" name="vz-src" value="none"><span>Solo la pista<small>para ensayar o karaoke</small></span></label>
       </div>
     </fieldset>

@@ -40,6 +40,14 @@ export function initVoz(core) {
   $('#ia-convert').onclick = convertVoice;
   $('#ia-forget').onclick = () => { if (confirm('¿Olvidar el modelo de voz guardado en este teléfono?')) { settings.save({ rvcModel: '', elevenVoice: '' }); $('#ia-model').value = ''; refreshModelState(); } };
   syncProv();
+  // sin IA
+  $('#na-go-rec').onclick = () => $('.subtabs [data-sub=grabar]').click();
+  $('#na-preview').onclick = previewAlign;
+  $('#na-align').onchange = () => { vz.tuned = {}; };
+  $('#na-sample-rec').onclick = () => (sampleRec.on ? stopSampleRec() : startSampleRec('#na-sample-rec'));
+  $('#na-sample-file').onchange = (e) => addSampleFiles([...e.target.files]);
+  $('#na-use-takes').onclick = useTakesAsSamples;
+  $('#na-morph').onclick = morphMine;
   // mezcla
   $('#mx-preset').onchange = () => applyPreset($('#mx-preset').value);
   applyPreset('balada');
@@ -195,7 +203,7 @@ function refreshModelState() {
 }
 // muestras de voz
 const sampleRec = { on: false };
-async function startSampleRec() {
+async function startSampleRec(btnSel = '#ia-sample-rec') {
   const ctx = C.audio();
   let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false, channelCount: 1 } }); } catch (e) { C.toast('Necesito permiso para usar el micrófono'); return; }
   try { await ctx.audioWorklet.addModule('js/rec-worklet.js'); } catch (e) { }
@@ -203,13 +211,13 @@ async function startSampleRec() {
   src.connect(node); node.connect(sink); sink.connect(ctx.destination);
   const chunks = []; node.port.onmessage = (e) => chunks.push(e.data.data);
   Object.assign(sampleRec, { on: true, stream, src, node, chunks, sr: ctx.sampleRate, t: performance.now() });
-  const b = C.$('#ia-sample-rec'); b.classList.add('on'); b.textContent = '■ Detener';
+  sampleRec.btn = btnSel; const b = C.$(btnSel); b.classList.add('on'); b.textContent = '■ Detener';
   const tick = () => { if (!sampleRec.on) return; b.textContent = '■ Detener (' + C.fmt((performance.now() - sampleRec.t) / 1000) + ')'; setTimeout(tick, 500); }; tick();
 }
 async function stopSampleRec() {
   sampleRec.on = false; sampleRec.node.port.postMessage('stop'); await new Promise(r => setTimeout(r, 150));
   sampleRec.stream.getTracks().forEach(t => t.stop()); sampleRec.src.disconnect(); sampleRec.node.disconnect();
-  const b = C.$('#ia-sample-rec'); b.classList.remove('on'); b.textContent = '● Grabar muestra';
+  const b = C.$(sampleRec.btn || '#ia-sample-rec'); b.classList.remove('on'); b.textContent = '● Grabar muestra';
   const n = sampleRec.chunks.reduce((a, c) => a + c.length, 0), x = new Float32Array(n); let o = 0; for (const c of sampleRec.chunks) { x.set(c, o); o += c.length; }
   await addSample(x, sampleRec.sr, 'Grabación ' + (vz.sampleBufs.length + 1));
 }
@@ -231,6 +239,7 @@ function renderSamples() {
   const pct = Math.min(100, total / need * 100);
   $('#ia-total').textContent = 'Voz reunida: ' + C.fmt(total) + (total < need ? ' — recomendado al menos ' + C.fmt(need) : ' — ¡suficiente!');
   $('#ia-total-bar i').style.width = pct + '%';
+  $('#na-total').textContent = 'Voz reunida: ' + C.fmt(total) + (total < 20 ? ' — necesito al menos 0:20' : (total < 30 ? ' — sirve; con 0:30 o más sale mejor' : ' — ✔ suficiente'));
 }
 async function trainVoice() {
   const { $, toast } = C;
@@ -315,6 +324,55 @@ async function convertVoice() {
   btn.disabled = false;
 }
 
+// ---------------- CLONAR SIN IA ----------------
+function progBar(sel) { const bar = C.$(sel); bar.hidden = false; return (p, m) => { C.$('i', bar).style.width = Math.round(p * 100) + '%'; C.$('span', bar).textContent = m; }; }
+async function previewAlign() {
+  const { $, h } = C;
+  const t = [...vz.takes].reverse().find(t => t.on) || vz.takes[vz.takes.length - 1];
+  const onp = progBar('#na-aprog');
+  if (!vz.guide) { onp(0, 'Necesito la voz de Suno como guía (modo canción completa o stems).'); return; }
+  if (!t) { onp(0, 'Primero graba una toma en “🎙 Grabar cantando”.'); return; }
+  const btn = $('#na-preview'); btn.disabled = true;
+  try {
+    onp(0.05, 'Escuchando tu toma y la de Suno sílaba por sílaba…');
+    const tt = await tunedTake(t, +$('#mx-tune').value, (p) => onp(0.05 + p * 0.7, 'Alineando sílaba por sílaba…'));
+    onp(0.85, 'Armando la vista previa…');
+    const sr = vz.inst.sampleRate, a = Math.round(tt.at * sr), ratio = t.sr / sr, n = Math.min(vz.inst.length - a, Math.floor(tt.x.length / ratio));
+    const out = new AudioBuffer({ numberOfChannels: 2, length: Math.max(1, n), sampleRate: sr });
+    for (let c = 0; c < 2; c++) { const src = vz.inst.getChannelData(Math.min(c, vz.inst.numberOfChannels - 1)), d = out.getChannelData(c); for (let i = 0; i < n; i++) d[i] = src[a + i] * 0.7 + tt.x[Math.floor(i * ratio)] * 0.9; }
+    const box = $('#na-aresult'); box.innerHTML = '';
+    box.append(h('span', { class: 'lbl' }, t.name + ' alineada y afinada, sobre la pista' + (tt.shift ? ' · se corrigieron hasta ' + Math.round(tt.shift * 1000) + ' ms' : '')), C.playerEl(out, 'na-prev'));
+    onp(1, '¡Listo! Escucha la diferencia. En el paso 3 se aplica a todas tus tomas.');
+  } catch (e) { console.error(e); onp(1, '✖ ' + e.message); }
+  btn.disabled = false;
+}
+async function morphMine() {
+  const { $, h } = C;
+  const onp = progBar('#na-mprog');
+  if (!vz.guide) { onp(0, 'Necesito la voz de Suno (modo canción completa o stems).'); return; }
+  let parts = vz.sampleBufs.flatMap(s => s.chunks.map(c => ({ c, sr: s.sr })));
+  if (!parts.length) parts = vz.takes.filter(t => t.on).map(t => ({ c: t.x, sr: t.sr }));
+  const secs = parts.reduce((a, p) => a + p.c.length / p.sr, 0);
+  if (secs < 20) { onp(0, 'Necesito al menos 20 segundos de tu voz: graba o sube muestras (o graba tomas).'); return; }
+  const btn = $('#na-morph'); btn.disabled = true;
+  try {
+    onp(0.03, 'Midiendo tu voz (registro, formantes y color)…');
+    const sr0 = parts[0].sr, use = parts.filter(p => p.sr === sr0), tot = Math.min(sr0 * 150, use.reduce((a, p) => a + p.c.length, 0)), mine = new Float32Array(tot);
+    let o = 0; for (const p of use) { if (o >= tot) break; const k = Math.min(p.c.length, tot - o); mine.set(p.c.subarray(0, k), o); o += k; }
+    const me = await C.work('profile', { x: mine, sampleRate: sr0 }, null, [mine.buffer]);
+    const sunoG = $('#na-suno-g').value, myG = $('#na-my-g').value, octave = sunoG === myG ? 0 : (myG === 'f' ? 1 : -1);
+    const g = vz.guide.getChannelData(0).slice();
+    const r = await C.work('morph', { x: g, sampleRate: vz.guide.sampleRate, me, opts: { octave, amount: +$('#na-amount').value } }, (p) => onp(0.1 + p * 0.88, 'Transformando la voz de Suno hacia tu timbre… ' + Math.round(p * 100) + '%'), [g.buffer]);
+    vz.ai = new AudioBuffer({ numberOfChannels: 1, length: r.x.length, sampleRate: vz.guide.sampleRate }); vz.ai.copyToChannel(r.x, 0);
+    const box = $('#na-mresult'); box.innerHTML = '';
+    const fm = Math.round((r.alpha - 1) * 100);
+    box.append(h('span', { class: 'lbl' }, 'Voz de Suno con tu timbre' + (octave ? (octave > 0 ? ' · una octava arriba' : ' · una octava abajo') : '') + ' · formantes ' + (fm >= 0 ? '+' : '') + fm + ' %'), C.playerEl(vz.ai, 'na-morph'));
+    $('input[name=vz-src][value=ai]').checked = true; $('#mx-tune-l').hidden = true;
+    onp(1, '¡Listo! Ya puedes mezclar en el paso 3 (“Mi voz clonada”).');
+  } catch (e) { console.error(e); onp(1, '✖ ' + e.message); }
+  btn.disabled = false;
+}
+
 // ---------------- MEZCLA PROFESIONAL ----------------
 const PRESETS = {
   balada: { name: 'Balada / romántica', vox: 1, inst: 0.9, rev: 0.38, dly: 0.18, duck: 0.25, bright: 2.5, comp: 4, tune: 0.7 },
@@ -326,16 +384,29 @@ function applyPreset(k) {
   const p = PRESETS[k]; const $ = C.$;
   $('#mx-vox').value = p.vox; $('#mx-inst').value = p.inst; $('#mx-rev').value = p.rev; $('#mx-dly').value = p.dly; $('#mx-duck').value = p.duck; $('#mx-bright').value = p.bright; $('#mx-tune').value = p.tune; vz.comp = p.comp;
 }
-async function tunedTake(t, strength) {
-  const key = t.id + ':' + strength; if (vz.tuned[key]) return vz.tuned[key];
-  if (strength <= 0.01) return (vz.tuned[key] = t.x);
+// Doblaje guiado: la toma se ajusta sílaba por sílaba al tiempo de la voz de Suno (sin IA)
+async function alignedTake(t, onp) {
+  if (t.aligned) return t.aligned;
+  let x = t.x, at = t.at;
+  if (at < 0) { x = x.subarray(Math.round(-at * t.sr)); at = 0; }
+  const gsr = vz.guide.sampleRate, g = vz.guide.getChannelData(0), a = Math.round(at * gsr), n = Math.min(g.length - a, Math.round(x.length / t.sr * gsr));
+  if (n < gsr) return (t.aligned = { x, at, shift: 0 });
+  const r = await C.work('alignTake', { take: x.slice(), sampleRate: t.sr, ref: g.slice(a, a + n), refRate: gsr }, onp);
+  return (t.aligned = { x: r.x, at, shift: r.maxShift });
+}
+async function tunedTake(t, strength, onp) {
+  const align = !!(vz.guide && C.$('#na-align') && C.$('#na-align').checked);
+  const key = t.id + ':' + strength + ':' + align; if (vz.tuned[key]) return vz.tuned[key];
+  const base = align ? await alignedTake(t, onp) : { x: t.x, at: t.at, shift: null };
+  if (strength <= 0.01) return (vz.tuned[key] = { ...base });
   const opts = { strength, speed: 0.05 - strength * 0.035, guide: null, scale: vz.an ? scaleOf(vz.an.key) : null };
   if (vz.guidePitch) {
     // guía recortada al tramo de la toma
-    const g = vz.guidePitch, a = Math.max(0, Math.round(t.at / g.hopSec));
-    opts.guide = { hz: g.hz.slice(a, a + Math.ceil(t.x.length / t.sr / g.hopSec) + 10), hopSec: g.hopSec };
+    const g = vz.guidePitch, a = Math.max(0, Math.round(base.at / g.hopSec));
+    opts.guide = { hz: g.hz.slice(a, a + Math.ceil(base.x.length / t.sr / g.hopSec) + 10), hopSec: g.hopSec };
   }
-  return (vz.tuned[key] = await C.work('tune', { x: t.x.slice(), sampleRate: t.sr, opts }));
+  const x = await C.work('tune', { x: base.x.slice(), sampleRate: t.sr, opts });
+  return (vz.tuned[key] = { ...base, x });
 }
 function reverbIR(ctx, sec) { const n = Math.floor(ctx.sampleRate * sec), b = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2) * (i < ctx.sampleRate * 0.004 ? i / (ctx.sampleRate * 0.004) : 1); } return b; }
 
@@ -352,15 +423,15 @@ async function mixdown() {
     // 1) armar la pista de voz
     const vox = new Float32Array(len);
     if (srcKind === 'ai') {
-      if (!vz.ai) throw new Error('Aún no hay voz convertida por IA (paso “Clonar mi voz”).');
+      if (!vz.ai) throw new Error('Aún no hay voz clonada: usa “Clonar sin IA” o “Clonar con IA” en el paso 2.');
       const d = mono(vz.ai), ratio = vz.ai.sampleRate / sr;
       for (let i = 0; i < len; i++) { const p = i * ratio, i0 = p | 0; vox[i] = d[i0] === undefined ? 0 : d[i0] + ((d[i0 + 1] || 0) - d[i0]) * (p - i0); }
     } else if (srcKind === 'takes') {
       const ts = vz.takes.filter(t => t.on); if (!ts.length) throw new Error('No hay tomas activas. Graba tu voz primero.');
       const strength = +$('#mx-tune').value, nudge = +$('#vz-lat').value / 1000;
       for (let k = 0; k < ts.length; k++) {
-        onp(0.05 + 0.4 * k / ts.length, 'Afinando ' + ts[k].name + '…');
-        const t = ts[k], x = await tunedTake(t, strength), ratio = t.sr / sr, start = Math.round((t.at - nudge) * sr), n = Math.floor(x.length / ratio), fade = Math.round(sr * 0.015);
+        onp(0.05 + 0.4 * k / ts.length, ($('#na-align').checked && vz.guide ? 'Alineando sílaba por sílaba y afinando ' : 'Afinando ') + ts[k].name + '…');
+        const t = ts[k], tt = await tunedTake(t, strength), x = tt.x, ratio = t.sr / sr, start = Math.round((tt.at - (tt.shift == null ? nudge : 0)) * sr), n = Math.floor(x.length / ratio), fade = Math.round(sr * 0.015);
         for (let i = 0; i < n; i++) { const j = start + i; if (j < 0 || j >= len) continue; const v = x[Math.floor(i * ratio)]; const w = Math.min(1, i / fade, (n - i) / fade); vox[j] = vox[j] * (1 - w) + v * w; }
       }
     } else if (srcKind === 'guide') {
