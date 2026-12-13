@@ -123,7 +123,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 .credits{color:var(--mute);font-size:13px}
 .credits a{color:var(--gold2)}
 /* pestañas */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(14,12,17,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(14,12,17,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .tabs button{border:0;background:none;color:var(--mute);min-height:60px;border-radius:12px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{color:var(--gold2);background:#1d1a22}
@@ -193,6 +193,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 <nav class="tabs" role="tablist" aria-label="Secciones">
   <button role="tab" data-tab="voz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Mi voz</button>
   <button role="tab" data-tab="cover" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Cover</button>
+  <button role="tab" data-tab="neural" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.8 10.2 11M7 17.2 10.2 13M13.8 11 17 6.8M13.8 13 17 17.2"/></svg>Neural</button>
   <button role="tab" data-tab="crear" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Crear</button>
   <button role="tab" data-tab="sonidos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Sonidos</button>
   <button role="tab" data-tab="temas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg>Mis temas</button>
@@ -405,6 +406,33 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 </section>
 
 <!-- ============ CREAR ============ -->
+<section class="panel" id="p-neural" hidden>
+  <div class="step">
+    <h2><span class="n">1</span>Cover con redes neuronales</h2>
+    <p class="lead">Redes neuronales de Google Magenta que corren <b>dentro de tu teléfono</b>, sin internet y gratis. Toman una canción original y crean un cover nuevo:</p>
+    <ul class="note">
+      <li><b>DDSP</b> — instrumentos neurales (violín, flauta, saxo, trompeta) aprendidos de grabaciones reales: tocan la melodía de la voz con toda su expresión.</li>
+      <li><b>MusicRNN</b> — una red LSTM entrenada con miles de melodías: <b>improvisa líneas nuevas</b> sobre los acordes de tu canción. Cada vez sale distinta.</li>
+    </ul>
+    <div class="drop"><b>Elegir canción original</b><span>MP3 o WAV · la app separa voz y música</span><input type="file" id="nn-file" accept="audio/*"></div>
+    <div id="nn-song" hidden></div>
+  </div>
+  <div class="step off" id="nn-step2">
+    <h2><span class="n">2</span>Qué hará cada red</h2>
+    <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="nn-lead-on" checked> <span><b>Melodía neural (DDSP):</b> un instrumento neural toca la melodía de la voz</span></label>
+    <div class="opts"><label><span>Instrumento de la melodía</span><select id="nn-lead"><option value="violin">Violín</option><option value="tenor_saxophone">Saxo tenor</option><option value="flute">Flauta</option><option value="trumpet">Trompeta</option></select></label></div>
+    <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="nn-imp-on" checked> <span><b>Improvisación neural (MusicRNN):</b> la red crea una melodía nueva sobre los acordes</span></label>
+    <div class="opts">
+      <label><span>Instrumento de la improvisación</span><select id="nn-imp"><option value="flute">Flauta</option><option value="violin">Violín</option><option value="tenor_saxophone">Saxo tenor</option><option value="trumpet">Trompeta</option></select></label>
+      <label><span>Dónde improvisa</span><select id="nn-imp-where"><option value="gaps">En los espacios donde no hay voz (intro, puentes)</option><option value="all">En toda la canción (contramelodía)</option></select></label>
+      <label><span>Creatividad de la red: <b id="nn-temp-v">equilibrada</b></span><input type="range" id="nn-temp" min="0.6" max="1.5" step="0.05" value="1"></label>
+      <label><span>Voz original</span><select id="nn-voc"><option value="0">Quitarla (cover instrumental)</option><option value="0.35">Dejarla de fondo</option><option value="1">Dejarla completa</option></select></label>
+    </div>
+    <button type="button" class="gold big" id="nn-go">🧠 Crear cover neuronal</button>
+    <p class="note">La primera vez tarda un poco más mientras se cargan las redes (≈25 MB, ya incluidas en la app).</p>
+    <div id="nn-out" class="card"></div>
+  </div>
+</section>
 <section class="panel" id="p-crear" hidden>
   <div class="step">
     <h2><span class="n">♪</span>Crea música desde cero</h2>
