@@ -43,6 +43,7 @@ export function initVoz(core) {
   // sin IA
   $('#na-go-rec').onclick = () => $('.subtabs [data-sub=grabar]').click();
   $('#na-preview').onclick = previewAlign;
+  $('#na-voice-file').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) uploadVoice(f); };
   $('#na-align').onchange = () => { vz.tuned = {}; };
   $('#na-sample-rec').onclick = () => (sampleRec.on ? stopSampleRec() : startSampleRec('#na-sample-rec'));
   $('#na-sample-file').onchange = (e) => addSampleFiles([...e.target.files]);
@@ -345,6 +346,39 @@ async function previewAlign() {
     onp(1, '¡Listo! Escucha la diferencia. En el paso 3 se aplica a todas tus tomas.');
   } catch (e) { console.error(e); onp(1, '✖ ' + e.message); }
   btn.disabled = false;
+}
+// Subir tu voz ya grabada: se convierte en una toma, se ubica en la canción y se alinea
+async function uploadVoice(file) {
+  const { $ } = C;
+  const onp = progBar('#na-vprog');
+  if (!vz.inst) { onp(0, 'Primero carga tu pista de Suno (paso 1).'); return; }
+  try {
+    onp(0.05, 'Abriendo “' + file.name + '”…');
+    const buf = await decode(file), sr = buf.sampleRate;
+    let x;
+    if ($('#na-voice-mix').checked && buf.numberOfChannels > 1) {
+      const L = buf.getChannelData(0).slice(), R = buf.getChannelData(1).slice();
+      x = await C.work('isolate', { L, R, sampleRate: sr, opts: { low: 100, high: 11000 } }, (p) => onp(0.1 + p * 0.4, 'Separando tu voz de la música… ' + Math.round(p * 100) + '%'), [L.buffer, R.buffer]);
+    } else x = mono(buf).slice();
+    let peak = 0; for (let i = 0; i < x.length; i += 8) peak = Math.max(peak, Math.abs(x[i]));
+    if (peak < 0.003) { onp(1, '✖ El archivo está en silencio.'); return; }
+    if (peak < 0.5) { const g = 0.7 / peak; for (let i = 0; i < x.length; i++) x[i] *= g; peak = 0.7; }
+    let at = 0, synced = null;
+    if (vz.guide) {
+      onp(0.55, 'Buscando dónde empieza tu voz en la canción…');
+      const g = vz.guide.getChannelData(0), n = Math.min(g.length, x.length + sr * 30);
+      const maxSec = Math.min(30, Math.max(1, x.length / sr / 2));
+      const off = await C.work('align', { ref: g.slice(0, n), take: x.slice(0, Math.min(x.length, n)), sampleRate: sr, maxSec });
+      at = off; synced = Math.round(off * 1000);
+    }
+    const take = { id: Date.now(), x, sr, at, name: file.name.replace(/\.[^.]+$/, ''), peak, on: true, synced, uploaded: true };
+    vz.takes.push(take); renderTakes();
+    onp(0.7, 'Voz cargada (' + C.fmt(x.length / sr) + (synced ? ', desfase ' + (synced / 1000).toFixed(2) + ' s corregido' : '') + '). Alineando sílaba por sílaba…');
+    if (vz.guide) await previewAlign();
+    else onp(1, 'Voz cargada. Sin voz guía de Suno solo se afinará a la tonalidad.');
+    onp(1, '✔ ' + take.name + ' cargada y alineada. Escúchala abajo o mezcla en el paso 3.');
+    $('input[name=vz-src][value=takes]').checked = true; $('#mx-tune-l').hidden = false;
+  } catch (e) { console.error(e); onp(1, '✖ No pude trabajar ese archivo: ' + e.message); }
 }
 async function morphMine() {
   const { $, h } = C;

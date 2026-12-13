@@ -253,7 +253,14 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
           <h3>Doblaje guiado: tu voz real, con la precisión de Suno</h3>
           <p class="note">Es lo que usan los estudios profesionales (como VocAlign + Melodyne). Grabas la canción con tu voz en “🎙 Grabar cantando”, sin preocuparte por ser exacto. La app <b>ajusta cada sílaba al tiempo de la voz de Suno</b> y <b>afina cada nota a su melodía</b>. El resultado es <b>100 % tu voz</b>, con la interpretación de Suno.</p>
           <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="na-align" checked> Ajustar mis tomas sílaba por sílaba a la voz de Suno (en la mezcla del paso 3)</label>
-          <div class="row wrap"><button type="button" class="mini" id="na-go-rec">🎙 Ir a grabar</button><button type="button" class="mini" id="na-preview">▶ Probar con mi última toma</button></div>
+          <p class="note"><b>¿Ya tienes tu voz grabada?</b> Sube el archivo (MP3, WAV, M4A…). La app lo ubica sola en la canción, lo ajusta sílaba por sílaba y lo afina.</p>
+          <div class="row wrap">
+            <label class="gold filebtn">📁 Subir mi voz cantando<input type="file" id="na-voice-file" accept="audio/*"></label>
+            <button type="button" class="mini" id="na-go-rec">🎙 O grabar aquí</button>
+          </div>
+          <label class="chk" style="margin:8px 0"><input type="checkbox" id="na-voice-mix"> Mi archivo tiene música de fondo (separar mi voz primero)</label>
+          <div class="prog" id="na-vprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div class="row wrap"><button type="button" class="mini" id="na-preview">▶ Escuchar mi voz alineada</button></div>
           <div class="prog" id="na-aprog" hidden><div class="pbar"><i></i></div><span></span></div>
           <div id="na-aresult"></div>
         </li>
