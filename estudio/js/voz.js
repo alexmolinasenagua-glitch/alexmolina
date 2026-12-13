@@ -36,6 +36,7 @@ export function initVoz(core) {
   $('#ia-sample-file').onchange = (e) => addSampleFiles([...e.target.files]);
   $('#ia-use-takes').onclick = useTakesAsSamples;
   $('#ia-train').onclick = trainVoice;
+  $('#ia-consent').onchange = (e) => e.target.closest('label').classList.remove('need');
   $('#ia-convert').onclick = convertVoice;
   $('#ia-forget').onclick = () => { if (confirm('¿Olvidar el modelo de voz guardado en este teléfono?')) { settings.save({ rvcModel: '', elevenVoice: '' }); $('#ia-model').value = ''; refreshModelState(); } };
   syncProv();
@@ -233,9 +234,12 @@ function renderSamples() {
 }
 async function trainVoice() {
   const { $, toast } = C;
-  if (!$('#ia-consent').checked) { toast('Confirma que la voz es tuya'); $('#ia-consent').focus(); return; }
+  const say = (m) => { const bar = $('#ia-prog'); bar.hidden = false; $('i', bar).style.width = '0%'; $('span', bar).textContent = m; toast(m); };
+  if (!$('#ia-consent').checked) { const c = $('#ia-consent').closest('label'); c.classList.remove('need'); void c.offsetWidth; c.classList.add('need'); c.scrollIntoView({ block: 'center', behavior: 'smooth' }); say('Marca la casilla “Confirmo que esta voz es mía” para continuar.'); return; }
   const chunks = vz.sampleBufs.flatMap(s => s.chunks.map(c => ({ c, sr: s.sr })));
-  if (!chunks.length) { toast('Agrega muestras de tu voz'); return; }
+  if (!chunks.length) { say('Primero agrega muestras de tu voz (grabar, subir audios o usar tus tomas).'); return; }
+  const key = prov() === 'elevenlabs' ? settings.load().elevenKey : settings.load().replicateKey;
+  if (!key && !$('#ia-key').value.trim()) { say('Falta tu clave de ' + (prov() === 'elevenlabs' ? 'ElevenLabs' : 'Replicate') + ' (paso 1).'); $('#ia-key').focus(); return; }
   const name = ($('#ia-name').value.trim() || 'mi_voz').normalize('NFD').replace(/[^\w]/g, '_').slice(0, 30);
   const btn = $('#ia-train'); btn.disabled = true;
   const bar = $('#ia-prog'); bar.hidden = false;

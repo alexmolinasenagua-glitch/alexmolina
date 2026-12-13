@@ -154,8 +154,11 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 .take .player{grid-column:1/-1;margin:4px 0 0}
 .take .mini{grid-row:1;grid-column:2}
 .chk{display:flex;gap:8px;align-items:center}
-.chk input{width:20px;height:20px;accent-color:var(--gold)}
-.consent{margin:12px 0;font-size:14px;color:var(--mute);align-items:flex-start}
+.chk input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--gold)}
+.consent{margin:12px 0;padding:12px;border:1px solid #3a3342;border-radius:12px;font-size:14px;color:var(--mute);align-items:flex-start;cursor:pointer}
+.consent:has(input:checked){border-color:var(--gold);color:var(--ink,#eee)}
+.consent.need{border-color:#e05555;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .adv{margin-top:12px;color:var(--mute);font-size:14px}
 .adv summary{cursor:pointer;min-height:36px}
 .adv label span{display:block;margin:6px 0 4px}
