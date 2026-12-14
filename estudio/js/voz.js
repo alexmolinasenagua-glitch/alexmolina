@@ -4,6 +4,7 @@
    3) Mezcla profesional: cadena vocal de estudio, reverb/delay a tempo, ducking y master a -14 LUFS. */
 import { settings, Replicate, ElevenLabs, wav16, zipStore, fetchAudio } from './cloud.js';
 import { NOTE_NAMES } from './sounds.js';
+import { vocalsAndInst } from './separar.js';
 import { scaleOf } from './arranger.js';
 
 let C; // utilidades compartidas de app.js
@@ -70,11 +71,10 @@ async function loadFull(file) {
     vz.full = buf; vz.name = file.name.replace(/\.[^.]+$/, ''); vz.takes = []; vz.ai = null; vz.tuned = {};
     setBusy(box, 'Separando la voz de Suno de la música… 0%');
     const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
-    const voc = await C.work('isolate', { L: L.slice(), R: R.slice(), sampleRate: buf.sampleRate, opts: { low: 100, high: 11000 } }, p => setBusy(box, 'Separando la voz de Suno de la música… ' + Math.round(p * 100) + '%'));
-    // instrumental = original − voz estimada
+    // separación neuronal por instrumentos (voz | batería + bajo + otros); si falla, la clásica
+    const { voc, iL, iR, neural } = await vocalsAndInst(buf, (p, m) => setBusy(box, m.replace('separando voz', 'separando la voz de Suno')));
+    vz.neuralSep = neural;
     const inst = new AudioBuffer({ numberOfChannels: 2, length: buf.length, sampleRate: buf.sampleRate });
-    const iL = new Float32Array(buf.length), iR = new Float32Array(buf.length);
-    for (let i = 0; i < buf.length; i++) { iL[i] = L[i] - voc[i]; iR[i] = R[i] - voc[i]; }
     inst.copyToChannel(iL, 0); inst.copyToChannel(iR, 1);
     const g = new AudioBuffer({ numberOfChannels: 1, length: buf.length, sampleRate: buf.sampleRate }); g.copyToChannel(voc, 0);
     vz.inst = inst; vz.guide = g;
@@ -107,7 +107,7 @@ async function afterTrack(box) {
     h('div', { class: 'mini-players' },
       h('div', {}, h('span', { class: 'lbl' }, 'Pista (sin voz)'), C.playerEl(vz.inst, 'vz-inst')),
       vz.guide ? h('div', {}, h('span', { class: 'lbl' }, 'Voz de Suno (guía)'), C.playerEl(vz.guide, 'vz-guide')) : null),
-    vz.mode === 'full' ? h('p', { class: 'note' }, 'La separación en el teléfono es buena pero no perfecta. Para un resultado de estudio descarga en Suno los stems (“Get Stems”: voz + instrumental) y elige el modo “Stems de Suno”.') : null,
+    vz.mode === 'full' ? h('p', { class: 'note' }, (vz.neuralSep ? 'Voz separada con la red neuronal por instrumentos (voz · batería · bajo · otros). ' : 'Voz separada con el método clásico (la red neuronal no pudo correr en este teléfono). ') + 'Para un resultado de estudio descarga en Suno los stems (“Get Stems”: voz + instrumental) y elige el modo “Stems de Suno”.') : null,
   );
   C.$('#vz-from').max = Math.floor(vz.inst.duration - 1);
   for (const id of ['#vz-step2', '#vz-step3']) C.$(id).classList.remove('off');

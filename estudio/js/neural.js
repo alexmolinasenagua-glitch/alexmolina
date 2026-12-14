@@ -4,6 +4,7 @@
    - MusicRNN · Improv (Google Magenta): red LSTM que improvisa melodías nuevas siguiendo los acordes de la canción.
    Modelos y motor: Apache 2.0 (ver modelos/CREDITOS.md). */
 import { NOTE_NAMES } from './sounds.js';
+import { loadMM, vocalsAndInst } from './separar.js';
 
 let C;
 const FR = 250, SR16 = 16000, HOP = 64, LOW = -120;
@@ -13,13 +14,7 @@ const nn = { song: null, inst: null, voc: null, an: null, pitch: null, last: nul
 // ---------- motor ----------
 let mmP = null;
 function loadMagenta() {
-  if (!mmP) mmP = new Promise((res, rej) => {
-    if (window.mm) return res(window.mm);
-    const s = document.createElement('script'); s.src = 'js/vendor/magentamusic.js';
-    s.onload = () => (window.mm ? res(window.mm) : rej(new Error('El motor neuronal no se inició')));
-    s.onerror = () => { mmP = null; rej(new Error('No pude cargar el motor neuronal')); };
-    document.head.append(s);
-  }).then(async (mm) => {
+  if (!mmP) mmP = loadMM().then(async (mm) => {
     const tf = mm.tf;
     try { await tf.setBackend('webgl'); } catch (e) { }
     if (tf.getBackend() !== 'webgl') { await tf.setBackend('cpu'); }
@@ -28,7 +23,7 @@ function loadMagenta() {
     tf.registerOp('Roll', (node) => { const p = tf.split(node.inputs[0], 2, 2), r = tf.concat([p[1], p[0]], 2); p.forEach(t => t.dispose()); return r; });
     tf.env().set('WEBGL_PACK', false); tf.env().set('WEBGL_CONV_IM2COL', false);
     return mm;
-  });
+  }).catch(e => { mmP = null; throw e; });
   return mmP;
 }
 const ddspCache = {};
@@ -154,10 +149,8 @@ async function loadSong(file) {
     const ctx = C.audio(), buf = await ctx.decodeAudioData(await file.arrayBuffer());
     nn.song = buf; nn.name = file.name.replace(/\.[^.]+$/, ''); nn.last = null;
     const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
-    const voc = await C.work('isolate', { L: L.slice(), R: R.slice(), sampleRate: buf.sampleRate, opts: { low: 100, high: 11000 } }, p => st.textContent = 'Separando la voz de la música… ' + Math.round(p * 100) + '%');
+    const { voc, iL, iR } = await vocalsAndInst(buf, (p, m) => st.textContent = m);
     const inst = new AudioBuffer({ numberOfChannels: 2, length: buf.length, sampleRate: buf.sampleRate });
-    const iL = new Float32Array(buf.length), iR = new Float32Array(buf.length);
-    for (let i = 0; i < buf.length; i++) { iL[i] = L[i] - voc[i]; iR[i] = R[i] - voc[i]; }
     inst.copyToChannel(iL, 0); inst.copyToChannel(iR, 1);
     nn.inst = inst; nn.voc = voc;
     st.textContent = 'Midiendo tempo, tonalidad y acordes…';

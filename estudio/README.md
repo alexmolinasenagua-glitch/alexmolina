@@ -17,10 +17,14 @@ Funciona en el navegador (`/estudio/` en GitHub Pages) y como **APK de Android**
        y la IA canta la canción de Suno con tu timbre, respetando melodía y letra. Necesita tu propia clave del servicio (de pago por uso).
   3. **Mezcla y máster**: afinación automática hacia la melodía guía, EQ, de-esser, compresión, reverb y eco a tempo,
      la pista se aparta cuando cantas y máster a −14 LUFS (Spotify/YouTube) con limitador a −1 dB. Exporta MP3, WAV o solo la voz.
+- **Separar por instrumentos** (pestaña Neural, arriba), estilo Moises: la red neuronal **Spleeter 4 stems** (Deezer)
+  divide la canción en **voz · batería · bajo · otros**. Mezclador con volumen, silenciar (M) y solo (S) por instrumento,
+  y descarga de cada stem o de tu mezcla en MP3/WAV. La misma red separa ahora la voz de Suno en **Mi voz** y en **Neural**
+  (si el teléfono no puede correrla, se usa la separación clásica).
 - **Neural**: cover creado por **redes neuronales que corren en el teléfono** (Google Magenta, sin internet):
   *DDSP* — violín, flauta, saxo o trompeta neurales tocan la melodía de la voz original;
   *MusicRNN* — una red LSTM improvisa melodías nuevas sobre los acordes detectados (en los huecos de la voz o como contramelodía).
-  Modelos en `modelos/` (≈22 MB), créditos en `modelos/CREDITOS.md`.
+  Modelos en `modelos/` (≈60 MB con la separación), créditos en `modelos/CREDITOS.md`.
 - **Cover**: cargas tu canción, la app detecta tempo, tonalidad, acordes y energía de cada compás,
   separa la voz (aproximado) y te propone 3 versiones según tu prompt
   (ej.: “salsa con trompetas y congas, más rápida, ambiente de concierto”).
@@ -37,6 +41,7 @@ Todo corre en el dispositivo, excepto la clonación con IA (opcional), que usa t
 - `js/dsp.js` (en un Web Worker): FFT, detección de tempo/tonalidad/acordes, separación de voz, vocoder de fase (tempo y tono), seguimiento de melodía.
 - `js/voz.js`, `js/cloud.js`, `js/rec-worklet.js`: pestaña Mi voz (grabación, IA en la nube, mezcla profesional).
   Las claves de IA se guardan solo en el teléfono y se envían solo al servicio elegido.
+- `js/separar.js`: separación por instrumentos (4 U-Net de Spleeter en TensorFlow.js; espectros e ISTFT en el worker).
 - `js/neural.js`: pestaña Neural (DDSP + MusicRNN con TensorFlow.js en la GPU del teléfono).
 - `js/arranger.js`: patrones de cada estilo y mezcla con Web Audio (`OfflineAudioContext`).
 - `js/prompt.js`: interpreta los prompts en español.

@@ -137,6 +137,10 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 #vz-files[data-mode=inst] .vz-full{display:none}
 #vz-files[data-mode=inst] .vz-stems{display:grid;grid-template-columns:1fr}
 #vz-files[data-mode=inst] .vz-voc{display:none}
+.stem{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#1a171e}
+.stem-h{display:flex;align-items:center;gap:8px}.stem-h strong{flex:1;font-size:15px}
+.stem input[type=range],#sp-seek{width:100%}
+.mini.tg.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 .mini-players{display:grid;gap:4px;margin-top:8px}
 .subtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#0f0d12;border-radius:14px;padding:4px;margin:6px 0 12px}
 .subtabs button{border:0;background:none;color:var(--mute);min-height:48px;border-radius:10px;font-weight:600;font-size:13px;line-height:1.2;padding:4px}
@@ -408,7 +412,13 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 <!-- ============ CREAR ============ -->
 <section class="panel" id="p-neural" hidden>
   <div class="step">
-    <h2><span class="n">1</span>Cover con redes neuronales</h2>
+    <h2><span class="n">🎚</span>Separar por instrumentos</h2>
+    <p class="lead">Como Moises: una red neuronal (Spleeter, 4 redes U-Net) divide la canción en <b>voz, batería, bajo y otros instrumentos</b>, dentro de tu teléfono y sin internet. Luego puedes subir, bajar, silenciar o dejar solo cada uno y descargarlos por separado.</p>
+    <label class="drop"><b>Elegir canción para separar</b><span>MP3 o WAV · puede tardar varios minutos según el teléfono</span><input type="file" id="sp-file" accept="audio/*"></label>
+    <div id="sp-out"></div>
+  </div>
+  <div class="step">
+    <h2><span class="n">🧠</span>Cover con redes neuronales</h2>
     <p class="lead">Redes neuronales de Google Magenta que corren <b>dentro de tu teléfono</b>, sin internet y gratis. Toman una canción original y crean un cover nuevo:</p>
     <ul class="note">
       <li><b>DDSP</b> — instrumentos neurales (violín, flauta, saxo, trompeta) aprendidos de grabaciones reales: tocan la melodía de la voz con toda su expresión.</li>

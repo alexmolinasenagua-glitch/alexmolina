@@ -790,7 +790,59 @@ const DSP = (() => {
     return { x: out, alpha: alEff, myF0: me.f0, sunoF0: prof.f0 };
   }
 
-  return { fft, analyze, isolateVocals, stretchPitch, trackMelody, pitchTrack, tuneVoice, alignOffset, loudness, master, datasetChunks, alignTake, voiceProfile, morphVoice, resample, toMono };
+
+  // ---------- SEPARACIÓN NEURONAL POR INSTRUMENTOS (Spleeter 4 stems): espectros y reconstrucción ----------
+  // Tramos de 512 cuadros (≈11.9 s) con ventana Hann de 4096 y salto de 1024, como el modelo original.
+  const SP = { N: 4096, H: 1024, T: 512, F: 1024 };
+  function sepWin() { const w = new Float32Array(SP.N); for (let i = 0; i < SP.N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / SP.N); return w; }
+  // L, R: muestras del tramo empezando 2048 antes del primer cuadro. Devuelve |STFT| [T][F][2] (para la red)
+  function sepSpec(L, R) {
+    const { N, H, T, F } = SP, w = sepWin(), out = new Float32Array(T * F * 2), re = new Float32Array(N), im = new Float32Array(N);
+    for (let t = 0; t < T; t++) {
+      const o = t * H; if (o >= L.length) break;
+      for (let c = 0; c < 2; c++) {
+        const x = c ? R : L;
+        for (let i = 0; i < N; i++) { re[i] = (x[o + i] || 0) * w[i]; im[i] = 0; }
+        fft(re, im, false);
+        const b = t * F * 2 + c;
+        for (let k = 0; k < F; k++) out[b + k * 2] = Math.hypot(re[k], im[k]);
+      }
+    }
+    return out;
+  }
+  // Aplica las 4 máscaras (Uint8: 255·√sigmoide) y reconstruye cada instrumento en el tramo
+  function sepApply(L, R, masks, nValid) {
+    const { N, H, T, F } = SP, w = sepWin(), K = masks.length, nb = N / 2 + 1, len = L.length;
+    const outs = []; for (let i = 0; i < K; i++) outs.push([new Float32Array(len), new Float32Array(len)]);
+    const re = new Float32Array(N), im = new Float32Array(N), yr = new Float32Array(N), yi = new Float32Array(N);
+    const s2 = new Float32Array(K * F), ratio = new Float32Array(K * nb);
+    for (let t = 0; t < Math.min(T, nValid); t++) {
+      const o = t * H; if (o >= len) break;
+      for (let c = 0; c < 2; c++) {
+        const x = c ? R : L;
+        for (let i = 0; i < N; i++) { re[i] = (x[o + i] || 0) * w[i]; im[i] = 0; }
+        fft(re, im, false);
+        const b = t * F * 2 + c;
+        for (let i = 0; i < K; i++) for (let k = 0; k < F; k++) { const q = masks[i][b + k * 2] / 255, s = q * q; s2[i * F + k] = s * s; }
+        const avg = new Float32Array(K);
+        for (let k = 0; k < F; k++) {
+          let d = 1e-12; for (let i = 0; i < K; i++) d += s2[i * F + k];
+          for (let i = 0; i < K; i++) { const r = (s2[i * F + k] + 0.25e-12) / d; ratio[i * nb + k] = r; avg[i] += r / F; }
+        }
+        for (let i = 0; i < K; i++) for (let k = F; k < nb; k++) ratio[i * nb + k] = avg[i]; // extensión "promedio" sobre 11 kHz
+        for (let i = 0; i < K; i++) {
+          for (let k = 0; k < nb; k++) { const g = ratio[i * nb + k]; yr[k] = re[k] * g; yi[k] = im[k] * g; }
+          for (let k = 1; k < N / 2; k++) { yr[N - k] = yr[k]; yi[N - k] = -yi[k]; }
+          fft(yr, yi, true);
+          const y = outs[i][c];
+          for (let n = 0; n < N; n++) { const j = o + n; if (j < len) y[j] += yr[n] * w[n] / 1.5; }
+        }
+      }
+    }
+    return outs;
+  }
+
+  return { fft, analyze, isolateVocals, stretchPitch, trackMelody, pitchTrack, tuneVoice, alignOffset, loudness, master, datasetChunks, alignTake, voiceProfile, morphVoice, sepSpec, sepApply, resample, toMono };
 })();
 
 if (typeof module !== 'undefined') module.exports = DSP;
