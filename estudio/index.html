@@ -217,6 +217,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
     </div>
     <div id="vz-files" data-mode="full">
       <label class="drop vz-full"><input type="file" id="vz-file-full" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><b>Elegir canción de Suno</b><span class="note">MP3 o WAV descargado de Suno</span></label>
+      <div class="vz-full"><label class="chk"><input type="checkbox" class="sep-neural" id="vz-sepnn" checked> <span>Separar la voz con la red neuronal (mejor calidad, más lenta). Desmárcalo si tu teléfono va lento.</span></label></div>
       <div class="two vz-stems">
         <label class="drop vz-inst"><input type="file" id="vz-file-inst" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><b>Pista instrumental</b><span class="note">sin voz</span></label>
         <label class="drop vz-voc"><input type="file" id="vz-file-voc" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><b>Voz de Suno</b><span class="note">stem “Vocals” (opcional)</span></label>
@@ -425,6 +426,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
       <li><b>MusicRNN</b> — una red LSTM entrenada con miles de melodías: <b>improvisa líneas nuevas</b> sobre los acordes de tu canción. Cada vez sale distinta.</li>
     </ul>
     <label class="drop"><b>Elegir canción original</b><span>MP3 o WAV · la app separa voz y música</span><input type="file" id="nn-file" accept="audio/*"></label>
+    <label class="chk"><input type="checkbox" class="sep-neural" id="nn-sepnn" checked> <span>Separar la voz con la red neuronal (mejor calidad, más lenta). Desmárcalo si tu teléfono va lento.</span></label>
     <div id="nn-song" hidden></div>
   </div>
   <div class="step off" id="nn-step2">

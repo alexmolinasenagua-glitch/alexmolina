@@ -32,9 +32,9 @@ self.onmessage = (ev) => {
     } else if (cmd === 'morph') {
       result = DSP.morphVoice(data.x, data.sampleRate, data.me, data.opts, progress); transfer = [result.x.buffer];
     } else if (cmd === 'sepSpec') {
-      result = DSP.sepSpec(data.L, data.R); transfer = [result.buffer];
+      result = DSP.sepSpec(data.L, data.R, data.T); transfer = [result.buffer];
     } else if (cmd === 'sepApply') {
-      result = DSP.sepApply(data.L, data.R, data.masks, data.nValid); transfer = result.flatMap(s => [s[0].buffer, s[1].buffer]);
+      result = DSP.sepApply(data.L, data.R, data.masks, data.nValid, data.T); transfer = result.flatMap(s => [s[0].buffer, s[1].buffer]);
     } else if (cmd === 'dataset') {
       result = DSP.datasetChunks(data.x, data.sampleRate, data.chunkSec); transfer = result.chunks.map(c => c.buffer);
     } else if (cmd === 'mp3') {

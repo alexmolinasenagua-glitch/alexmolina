@@ -107,7 +107,7 @@ async function afterTrack(box) {
     h('div', { class: 'mini-players' },
       h('div', {}, h('span', { class: 'lbl' }, 'Pista (sin voz)'), C.playerEl(vz.inst, 'vz-inst')),
       vz.guide ? h('div', {}, h('span', { class: 'lbl' }, 'Voz de Suno (guía)'), C.playerEl(vz.guide, 'vz-guide')) : null),
-    vz.mode === 'full' ? h('p', { class: 'note' }, (vz.neuralSep ? 'Voz separada con la red neuronal por instrumentos (voz · batería · bajo · otros). ' : 'Voz separada con el método clásico (la red neuronal no pudo correr en este teléfono). ') + 'Para un resultado de estudio descarga en Suno los stems (“Get Stems”: voz + instrumental) y elige el modo “Stems de Suno”.') : null,
+    vz.mode === 'full' ? h('p', { class: 'note' }, (vz.neuralSep ? 'Voz separada con la red neuronal por instrumentos (voz · batería · bajo · otros). ' : (localStorage.getItem('sepNeural') === '0' ? 'Voz separada con el método rápido (clásico). ' : 'Voz separada con el método clásico (la red neuronal no pudo correr en este teléfono). ')) + 'Para un resultado de estudio descarga en Suno los stems (“Get Stems”: voz + instrumental) y elige el modo “Stems de Suno”.') : null,
   );
   C.$('#vz-from').max = Math.floor(vz.inst.duration - 1);
   for (const id of ['#vz-step2', '#vz-step3']) C.$(id).classList.remove('off');

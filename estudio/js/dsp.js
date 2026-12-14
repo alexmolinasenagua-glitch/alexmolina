@@ -796,8 +796,8 @@ const DSP = (() => {
   const SP = { N: 4096, H: 1024, T: 512, F: 1024 };
   function sepWin() { const w = new Float32Array(SP.N); for (let i = 0; i < SP.N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / SP.N); return w; }
   // L, R: muestras del tramo empezando 2048 antes del primer cuadro. Devuelve |STFT| [T][F][2] (para la red)
-  function sepSpec(L, R) {
-    const { N, H, T, F } = SP, w = sepWin(), out = new Float32Array(T * F * 2), re = new Float32Array(N), im = new Float32Array(N);
+  function sepSpec(L, R, T = SP.T) {
+    const { N, H, F } = SP, w = sepWin(), out = new Float32Array(T * F * 2), re = new Float32Array(N), im = new Float32Array(N);
     for (let t = 0; t < T; t++) {
       const o = t * H; if (o >= L.length) break;
       for (let c = 0; c < 2; c++) {
@@ -811,8 +811,8 @@ const DSP = (() => {
     return out;
   }
   // Aplica las 4 máscaras (Uint8: 255·√sigmoide) y reconstruye cada instrumento en el tramo
-  function sepApply(L, R, masks, nValid) {
-    const { N, H, T, F } = SP, w = sepWin(), K = masks.length, nb = N / 2 + 1, len = L.length;
+  function sepApply(L, R, masks, nValid, T = SP.T) {
+    const { N, H, F } = SP, w = sepWin(), K = masks.length, nb = N / 2 + 1, len = L.length;
     const outs = []; for (let i = 0; i < K; i++) outs.push([new Float32Array(len), new Float32Array(len)]);
     const re = new Float32Array(N), im = new Float32Array(N), yr = new Float32Array(N), yi = new Float32Array(N);
     const s2 = new Float32Array(K * F), ratio = new Float32Array(K * nb);

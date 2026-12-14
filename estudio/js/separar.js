@@ -7,7 +7,7 @@ export const STEMS = [
   { id: 'bass', name: 'Bajo', icon: '🎸' },
   { id: 'other', name: 'Otros (guitarras, pianos, sintes…)', icon: '🎹' },
 ];
-const SR = 44100, T = 512, F = 1024, HOP = 1024, NFFT = 4096, SEG = (T - 1) * HOP + NFFT;
+const SR = 44100, T = 256, F = 1024, HOP = 1024, NFFT = 4096, SEG = (T - 1) * HOP + NFFT;
 let C;
 
 // ---------- motor (el mismo TensorFlow.js que trae Magenta) ----------
@@ -61,24 +61,48 @@ async function loadNet(tf, id) {
   net.dispose = () => { for (const g of [net.enc, net.dec, net.bn]) for (const p of g) p.forEach(t => t.dispose()); net.fin.forEach(t => t.dispose()); };
   return net;
 }
-// U-Net: espectro [1,512,1024,2] → máscara sigmoide [1,512,1024,2]
-function runNet(tf, net, x) {
-  return tf.tidy(() => {
-    const enc = []; let h = x;
+// Espera a que la GPU termine lo pedido: así nunca se le manda un bloque enorme de trabajo de golpe
+// (en Android eso congela la pantalla y la hace parpadear) y la interfaz se puede dibujar entre capa y capa.
+let gpuLost = false;
+function watchGpu(tf) {
+  try {
+    const cv = tf.backend()?.gpgpu?.gl?.canvas;
+    if (cv && !cv.__watched) { cv.__watched = true; cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gpuLost = true; }); }
+  } catch (e) { }
+}
+async function gpuSync(tf) {
+  const be = tf.backend();
+  try { if (be?.gpgpu?.createAndWaitForFence) await be.gpgpu.createAndWaitForFence(); } catch (e) { }
+  await new Promise(r => setTimeout(r, 4));
+  if (gpuLost) throw new Error('La GPU del teléfono se reinició');
+}
+// U-Net: espectro [1,T,1024,2] → máscara sigmoide [1,T,1024,2], capa por capa
+async function runNet(tf, net, x) {
+  const enc = []; let h = x;
+  const step = async (fn) => { const y = tf.tidy(fn); await gpuSync(tf); return y; };
+  try {
     for (let k = 0; k < 6; k++) {
-      const [W, B] = net.enc[k], conv = tf.add(tf.conv2d(h, W, 2, 'same'), B); enc.push(conv);
-      const [s, t] = net.bn[k]; h = tf.elu(tf.add(tf.mul(conv, s), t));
+      const [W, B] = net.enc[k], hin = h;
+      const conv = await step(() => tf.add(tf.conv2d(hin, W, 2, 'same'), B)); enc.push(conv);
+      const [s, t] = net.bn[k];
+      const nh = await step(() => tf.elu(tf.add(tf.mul(conv, s), t)));
+      if (h !== x) h.dispose(); h = nh;
     }
-    h = enc[5];
+    h.dispose(); h = enc[5];
     for (let k = 0; k < 6; k++) {
-      const [W, B] = net.dec[k], [, H, Wd] = h.shape, oc = W.shape[2];
-      let up = tf.add(tf.conv2dTranspose(h, W, [1, H * 2, Wd * 2, oc], 2, 'same'), B);
-      const [s, t] = net.bn[6 + k]; up = tf.add(tf.mul(tf.elu(up), s), t);
-      h = k < 5 ? tf.concat([enc[4 - k], up], 3) : up;
+      const [W, B] = net.dec[k], [, H, Wd] = h.shape, oc = W.shape[2], [s, t] = net.bn[6 + k], hin = h;
+      const up = await step(() => tf.add(tf.mul(tf.elu(tf.add(tf.conv2dTranspose(hin, W, [1, H * 2, Wd * 2, oc], 2, 'same'), B)), s), t));
+      if (k < 5) { const e = enc[4 - k]; const nh = await step(() => tf.concat([e, up], 3)); up.dispose(); e.dispose(); enc[4 - k] = null; if (h !== enc[5]) h.dispose(); h = nh; }
+      else { if (h !== enc[5]) h.dispose(); h = up; }
     }
-    const [W, B] = net.fin;
-    return tf.sigmoid(tf.add(tf.conv2d(h, W, 1, 'same', 'NHWC', 2), B));
-  });
+    const [W, B] = net.fin, hin = h;
+    const out = await step(() => tf.sigmoid(tf.add(tf.conv2d(hin, W, 1, 'same', 'NHWC', 2), B)));
+    h.dispose(); h = null;
+    return out;
+  } finally {
+    for (const e of enc) if (e && !e.isDisposed) e.dispose();
+    if (h && h !== x && !h.isDisposed) h.dispose();
+  }
 }
 
 async function toRate(buf, rate) {
@@ -99,7 +123,7 @@ function segmentOf(x, s) {
 export async function separate(buf, onp = () => { }) {
   if (!C) throw new Error('Separador no iniciado');
   onp(0.01, 'Encendiendo la red neuronal de separación…');
-  const tf = await loadTF(); let backend = tf.getBackend();
+  const tf = await loadTF(); let backend = tf.getBackend(); gpuLost = false; watchGpu(tf);
   const [L, R] = await toRate(buf, SR);
   const len = L.length, nFrames = Math.ceil((len + NFFT / 2) / HOP), nSeg = Math.ceil(nFrames / T);
   const masks = STEMS.map(() => []);
@@ -109,9 +133,9 @@ export async function separate(buf, onp = () => { }) {
     let net = await loadNet(tf, STEMS[i].id);
     try {
       for (let s = 0; s < nSeg; s++) {
-        const spec = await C.work('sepSpec', { L: segmentOf(L, s), R: segmentOf(R, s) });
+        const spec = await C.work('sepSpec', { L: segmentOf(L, s), R: segmentOf(R, s), T });
         let x = tf.tensor4d(spec, [1, T, F, 2]);
-        let m = runNet(tf, net, x);
+        let m = await runNet(tf, net, x);
         let d = await m.data(); m.dispose();
         let bad = false; for (let k = 0; k < d.length; k += 97) if (!(d[k] >= 0 && d[k] <= 1)) { bad = true; break; }
         if (bad && backend === 'webgl') {
@@ -120,7 +144,7 @@ export async function separate(buf, onp = () => { }) {
           await tf.setBackend('cpu'); backend = 'cpu';
           onp(0.02 + 0.85 * done / total, 'Tu GPU no soporta esta red; sigo con el procesador (más lento)…');
           net = await loadNet(tf, STEMS[i].id);
-          x = tf.tensor4d(spec, [1, T, F, 2]); m = runNet(tf, net, x); d = await m.data(); m.dispose();
+          x = tf.tensor4d(spec, [1, T, F, 2]); m = await runNet(tf, net, x); d = await m.data(); m.dispose();
         }
         x.dispose();
         const q = new Uint8Array(d.length);
@@ -137,7 +161,7 @@ export async function separate(buf, onp = () => { }) {
   for (let s = 0; s < nSeg; s++) {
     onp(0.87 + 0.12 * s / nSeg, 'Reconstruyendo los instrumentos… ' + Math.round(100 * s / nSeg) + '%');
     const sm = STEMS.map((_, i) => masks[i][s]);
-    const out = await C.work('sepApply', { L: segmentOf(L, s), R: segmentOf(R, s), masks: sm, nValid: Math.min(T, nFrames - s * T) }, null, sm.map(m => m.buffer));
+    const out = await C.work('sepApply', { L: segmentOf(L, s), R: segmentOf(R, s), masks: sm, nValid: Math.min(T, nFrames - s * T), T }, null, sm.map(m => m.buffer));
     const a = s * T * HOP - NFFT / 2;
     STEMS.forEach((st, i) => {
       for (let c = 0; c < 2; c++) {
@@ -170,6 +194,7 @@ export async function separateLike(buf, onp) {
 export async function vocalsAndInst(buf, onp) {
   const L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L, n = buf.length;
   try {
+    if (localStorage.getItem('sepNeural') === '0') throw new Error('elegiste la separación rápida');
     const r = await separateLike(buf, onp), v = r.stems.vocals;
     const voc = new Float32Array(n), iL = new Float32Array(n), iR = new Float32Array(n);
     for (let i = 0; i < n; i++) {
@@ -278,6 +303,11 @@ async function runSeparation(file) {
 
 export function initSeparar(core) {
   C = core;
+  const on = localStorage.getItem('sepNeural') !== '0';
+  for (const c of C.$$('.sep-neural')) {
+    c.checked = on;
+    c.onchange = () => { localStorage.setItem('sepNeural', c.checked ? '1' : '0'); for (const o of C.$$('.sep-neural')) o.checked = c.checked; };
+  }
   C.$('#sp-file').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) runSeparation(f); };
 }
 export const __sp = sp;
