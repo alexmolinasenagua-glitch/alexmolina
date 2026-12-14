@@ -1,0 +1,241 @@
+{
+"instrumentos": {
+"bass-electric": [
+"As1",
+"As2",
+"Cs2",
+"Cs3",
+"E1",
+"E2",
+"E3",
+"G1",
+"G2",
+"G3"
+],
+"cello": [
+"C2",
+"C3",
+"C4",
+"E2",
+"E3",
+"E4",
+"Gs2",
+"Gs3"
+],
+"clarinet": [
+"As3",
+"D3",
+"D5",
+"F4"
+],
+"contrabass": [
+"A2",
+"As1",
+"Cs3",
+"D2",
+"E3",
+"Fs1",
+"Fs2"
+],
+"flute": [
+"A4",
+"A5",
+"C4",
+"C5",
+"C6",
+"E4",
+"E5"
+],
+"guitar-acoustic": [
+"As2",
+"As3",
+"As4",
+"D2",
+"D3",
+"D4",
+"D5",
+"Fs2",
+"Fs3",
+"Fs4"
+],
+"guitar-electric": [
+"A2",
+"A3",
+"A4",
+"C3",
+"C4",
+"C5",
+"Ds3",
+"Ds4",
+"E2",
+"Fs3",
+"Fs4"
+],
+"guitar-nylon": [
+"A3",
+"B2",
+"B4",
+"Cs4",
+"D3",
+"D5",
+"E2",
+"E4",
+"Fs3",
+"Fs5",
+"Gs2",
+"Gs4"
+],
+"harmonium": [
+"C3",
+"C4",
+"C5",
+"E3",
+"E4",
+"Gs3",
+"Gs4"
+],
+"harp": [
+"A2",
+"B3",
+"C5",
+"D2",
+"E3",
+"F4",
+"G5"
+],
+"organ": [
+"A2",
+"A3",
+"A4",
+"C2",
+"C3",
+"C4",
+"C5",
+"Ds2",
+"Ds3",
+"Ds4",
+"Fs2",
+"Fs3",
+"Fs4"
+],
+"piano": [
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"E2",
+"E3",
+"E4",
+"E5",
+"Gs2",
+"Gs3",
+"Gs4",
+"Gs5"
+],
+"saxophone": [
+"A4",
+"A5",
+"Cs3",
+"Cs4",
+"Cs5",
+"F3",
+"F4",
+"F5"
+],
+"trombone": [
+"As1",
+"As3",
+"C3",
+"D4",
+"Ds2",
+"F3",
+"Gs2"
+],
+"trumpet": [
+"A3",
+"A5",
+"As4",
+"C4",
+"D5",
+"Ds4",
+"F3",
+"F5",
+"G4"
+],
+"violin": [
+"A4",
+"A5",
+"C4",
+"C5",
+"C6",
+"E4",
+"E5",
+"G3"
+],
+"xylophone": [
+"C5",
+"C6",
+"G4",
+"G5"
+]
+},
+"kits": {
+"Bongos": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+],
+"CR78": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+],
+"Kit8": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+],
+"LINN": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+],
+"Techno": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+],
+"acoustic-kit": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+],
+"breakbeat8": [
+"hihat",
+"kick",
+"snare",
+"tom1",
+"tom2",
+"tom3"
+]
+}
+}

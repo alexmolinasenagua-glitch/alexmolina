@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estudio Cover · crea covers y música con tus prompts</title>
+<meta name="description" content="Carga tu canción, escribe lo que imaginas y recibe tres propuestas de cover con instrumentos reales. También compone música desde cero.">
+<meta name="theme-color" content="#0b0a0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<style>
+/* Estudio de grabación de noche: fondo negro escenario, dorado de las letras del afiche, cinta tricolor fina. */
+:root{color-scheme:dark;--bg:#0b0a0d;--bg2:#141217;--card:#1b1820;--line:#2e2935;--ink:#f3ede2;--mute:#b3aa9c;--gold:#d9a93f;--gold2:#f2cf74;--red:#ef5350;--ok:#7bc47f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Oswald","Arial Narrow",Impact,system-ui,sans-serif;font-stretch:condensed;font-weight:600;line-height:1.1;margin:0;letter-spacing:.01em}
+h2{font-size:26px}h3{font-size:19px}
+p{margin:.4em 0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.drop:focus-within{outline:2px solid var(--gold2);outline-offset:2px}
+.ribbon{height:4px;background:linear-gradient(90deg,#ffd100 0 50%,#034ea2 50% 75%,#ef3340 75%)}
+header.top{padding:14px max(16px,4vw) 10px;display:flex;align-items:center;gap:12px;max-width:820px;margin:0 auto}
+header.top img{width:40px;height:40px;border-radius:10px}
+header.top h1{font-size:24px}
+header.top h1 span{color:var(--gold2)}
+header.top .apk{margin-left:auto;flex:none;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;border-radius:999px;padding:9px 14px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+header.top small{display:block;color:var(--mute);font-size:13px}
+main{max-width:820px;margin:0 auto;padding:0 max(14px,3vw)}
+.panel{padding:6px 0 30px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.step.off{opacity:.45;pointer-events:none}
+.step h2{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.step h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1404;font-size:17px;flex:none}
+.lead{color:var(--mute);margin:0 0 12px}
+.drop{display:block;border:2px dashed #4a4252;border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;transition:.2s}
+.drop.over,.drop:hover{border-color:var(--gold);background:rgba(217,169,63,.06)}
+.drop b{display:block;font-size:18px;color:var(--gold2)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.busy{display:flex;align-items:center;gap:10px;color:var(--mute);padding:10px 0}
+.spin{width:18px;height:18px;border:3px solid #3a3342;border-top-color:var(--gold);border-radius:50%;animation:sp 0.8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.songhead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.songhead strong{display:block;font-size:17px}
+.songhead small{color:var(--mute)}
+.wave{width:100%;height:80px;display:block;margin:10px 0;border-radius:10px;background:#100e13}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0}
+.facts label span,.lbl{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.facts b{font-size:20px}
+.row{display:flex;gap:6px;align-items:center}
+.row input{flex:1}
+input[type=number],input[type=text],select,textarea{background:#0f0d12;border:1px solid #3a3342;border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+input[type=number]{max-width:110px}
+textarea{min-height:92px;resize:vertical;font-size:17px}
+.mini{min-height:44px;min-width:44px;border-radius:12px;border:1px solid #3a3342;background:#221e27;padding:0 10px;font-size:14px}
+.chords{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+.chords span{background:#221e27;border-radius:8px;padding:2px 8px;font-size:14px;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:14px}
+.err{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid #3e3646;background:#1d1a22;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;color:var(--ink)}
+.chip:hover{border-color:var(--gold)}
+.chips.small .chip{font-size:13px;padding:6px 11px;min-height:36px}
+.understood{color:var(--gold2);font-size:14px;min-height:1.4em;margin:4px 0 0}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-size:13px;color:var(--mute);margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;border:1px solid #3a3342;border-radius:12px;padding:10px 12px;background:#141217;min-height:44px;cursor:pointer}
+.seg span small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.seg input:checked+span{border-color:var(--gold);background:rgba(217,169,63,.12)}
+.seg input:focus-visible+span{outline:2px solid var(--gold2)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.opts label>span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+.big{display:block;width:100%;margin-top:16px;min-height:56px;border-radius:999px;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1404;font-weight:700;font-size:18px;letter-spacing:.02em}
+.big:disabled{opacity:.5;cursor:default}
+.gold{background:var(--gold);color:#1a1404;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.card.ready{border-color:#4a3d22}
+.card header{display:flex;gap:12px;align-items:flex-start}
+.tag{flex:none;display:grid;place-items:center;min-width:36px;height:36px;padding:0 6px;border-radius:10px;background:#2b2431;color:var(--gold2);font-weight:700;font-family:Oswald,system-ui}
+.why{color:var(--mute);font-size:14px;margin:2px 0 0}
+.desc{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}
+.desc li{background:#25202b;border-radius:8px;padding:3px 9px;font-size:13px}
+.prog{margin:10px 0}
+.pbar{height:8px;border-radius:9px;background:#2a2430;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.prog span{font-size:13px;color:var(--mute)}
+.wait{color:var(--mute);font-size:14px}
+.player{display:flex;align-items:center;gap:10px;margin:8px 0;flex:1;min-width:230px}
+.pp{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#1a1404;font-size:16px;font-weight:700}
+.bar{flex:1;height:10px;border-radius:9px;background:#2a2430;cursor:pointer;position:relative;overflow:hidden}
+.bar::before{content:"";position:absolute;inset:-12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--gold2)}
+.tm{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts button{min-height:44px;border-radius:12px;border:1px solid #3e3646;background:#221e27;padding:0 14px}
+.acts .danger{color:var(--red)}
+.refine{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.refine label{font-size:13px;color:var(--mute)}
+.time{color:#7d7585;font-size:12px}
+.card.lib audio{width:100%;margin:8px 0}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+/* sonidos */
+.bankgrp{margin:18px 0}
+.insts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.inst{text-align:left;border:1px solid #3a3342;background:#17151b;border-radius:12px;padding:10px 12px;min-height:56px}
+.inst b{display:block;font-weight:600;font-size:15px}
+.inst small{color:var(--mute);font-size:12px}
+.inst.on{border-color:var(--gold);background:rgba(217,169,63,.1)}
+.inst.loading{opacity:.6}
+.keyboard{display:flex;position:relative;height:150px;margin:10px 0;user-select:none;touch-action:none;overflow-x:auto}
+.key{flex:1 0 34px;height:100%;border:1px solid #222;border-radius:0 0 8px 8px;background:linear-gradient(#f4efe6,#d8d1c4);margin:0 1px;padding:0}
+.key.black{flex:0 0 26px;height:62%;background:linear-gradient(#2b2730,#0d0c10);margin:0 -14px;z-index:2;border-color:#000}
+.key.down{background:var(--gold2)}
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px;touch-action:manipulation}
+.pad{aspect-ratio:1.4;border-radius:14px;border:1px solid #3a3342;background:radial-gradient(circle at 50% 30%,#2c2633,#17151b);font-size:14px;user-select:none;padding:6px}
+.pad.down{background:var(--gold);color:#1a1404}
+.credits{color:var(--mute);font-size:13px}
+.credits a{color:var(--gold2)}
+/* pestañas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(14,12,17,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs button{border:0;background:none;color:var(--mute);min-height:60px;border-radius:12px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs button svg{width:24px;height:24px}
+.tabs button[aria-selected=true]{color:var(--gold2);background:#1d1a22}
+@media (min-width:900px){body{padding-bottom:0;padding-top:0}.tabs{position:sticky;top:0;bottom:auto;max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:0 0 16px 16px}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#vz-files{margin-top:12px}
+#vz-files .vz-stems{display:none}
+#vz-files[data-mode=stems] .vz-full{display:none}
+#vz-files[data-mode=stems] .vz-stems{display:grid}
+#vz-files[data-mode=inst] .vz-full{display:none}
+#vz-files[data-mode=inst] .vz-stems{display:grid;grid-template-columns:1fr}
+#vz-files[data-mode=inst] .vz-voc{display:none}
+.stem{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#1a171e}
+.stem-h{display:flex;align-items:center;gap:8px}.stem-h strong{flex:1;font-size:15px}
+.stem input[type=range],#sp-seek{width:100%}
+.mini.tg.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.mini-players{display:grid;gap:4px;margin-top:8px}
+.subtabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#0f0d12;border-radius:14px;padding:4px;margin:6px 0 12px}
+.subtabs button{border:0;background:none;color:var(--mute);min-height:48px;border-radius:10px;font-weight:600;font-size:13px;line-height:1.2;padding:4px}
+.subtabs button[aria-selected=true]{background:#2b2431;color:var(--gold2)}
+.recrow{display:flex;align-items:center;gap:12px;margin:14px 0}
+.recbtn{min-height:56px;padding:0 24px;border-radius:999px;border:2px solid var(--red);background:#2a1416;color:#ffb4b2;font-weight:700;font-size:17px}
+.recbtn.small{min-height:44px;font-size:15px;padding:0 16px}
+.recbtn.on{background:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.meter{flex:1;height:10px;border-radius:9px;background:#2a2430;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .05s}
+.take{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#17151b;border:1px solid #2e2935;border-radius:12px;padding:8px 12px;margin:8px 0}
+.take.off{opacity:.5}
+.take small{grid-column:1;color:var(--mute);font-size:12px}
+.take .player{grid-column:1/-1;margin:4px 0 0}
+.take .mini{grid-row:1;grid-column:2}
+.chk{display:flex;gap:8px;align-items:center}
+.chk input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--gold)}
+.consent{margin:12px 0;padding:12px;border:1px solid #3a3342;border-radius:12px;font-size:14px;color:var(--mute);align-items:flex-start;cursor:pointer}
+.consent:has(input:checked){border-color:var(--gold);color:var(--ink,#eee)}
+.consent.need{border-color:#e05555;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.adv{margin-top:12px;color:var(--mute);font-size:14px}
+.adv summary{cursor:pointer;min-height:36px}
+.adv label span{display:block;margin:6px 0 4px}
+.iasteps{padding-left:22px;margin:0}
+.iasteps>li{margin:0 0 22px;padding-left:4px}
+.iasteps>li::marker{color:var(--gold2);font-weight:700}
+.iasteps h3{margin:0 0 6px}
+.ia-status{font-size:14px;color:var(--mute)}
+.ia-status.ok{color:var(--ok)}
+.ia-status.err{color:var(--red)}
+.row.wrap{flex-wrap:wrap}
+.filebtn{display:inline-flex;align-items:center;position:relative;overflow:hidden;cursor:pointer}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.mini.danger{color:var(--red)}
+#mx-out:empty{display:none}
+#ia-total-bar{margin-bottom:10px}
+.gold{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2b2431;border:1px solid var(--gold);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.honest{font-size:13px;color:var(--mute);border-left:3px solid var(--gold);padding:4px 10px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon"></div>
+<header class="top">
+  <img src="img/icon-192.png" alt="">
+  <div><h1>Estudio <span>Cover</span></h1><small>Tu canción, mil versiones · instrumentos reales</small></div>
+  <a class="apk" id="apk-link" href="descargas/EstudioCover.apk" download>Descargar APK</a>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button role="tab" data-tab="voz" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Mi voz</button>
+  <button role="tab" data-tab="cover" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Cover</button>
+  <button role="tab" data-tab="neural" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.8 10.2 11M7 17.2 10.2 13M13.8 11 17 6.8M13.8 13 17 17.2"/></svg>Neural</button>
+  <button role="tab" data-tab="crear" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Crear</button>
+  <button role="tab" data-tab="sonidos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Sonidos</button>
+  <button role="tab" data-tab="temas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 17.3 18.2 21l-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg>Mis temas</button>
+</nav>
+
+<main>
+
+<!-- ============ MI VOZ ============ -->
+<section class="panel" id="p-voz">
+  <div class="step">
+    <h2><span class="n">1</span>Tu pista de Suno</h2>
+    <p class="lead">Cambia la voz que trae Suno por la tuya. Elige qué tienes:</p>
+    <div class="seg">
+      <label><input type="radio" name="vz-mode" value="full" checked><span>Canción completa<small>Viene con la voz de Suno: la separo aquí</small></span></label>
+      <label><input type="radio" name="vz-mode" value="stems"><span>Stems de Suno<small>Instrumental + voz por separado (mejor calidad)</small></span></label>
+      <label><input type="radio" name="vz-mode" value="inst"><span>Pista sin voz<small>Solo el instrumental</small></span></label>
+    </div>
+    <div id="vz-files" data-mode="full">
+      <label class="drop vz-full"><input type="file" id="vz-file-full" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><b>Elegir canción de Suno</b><span class="note">MP3 o WAV descargado de Suno</span></label>
+      <div class="vz-full"><label class="chk"><input type="checkbox" class="sep-neural" id="vz-sepnn" checked> <span>Separar la voz con la red neuronal (mejor calidad, más lenta). Desmárcalo si tu teléfono va lento.</span></label></div>
+      <div class="two vz-stems">
+        <label class="drop vz-inst"><input type="file" id="vz-file-inst" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><b>Pista instrumental</b><span class="note">sin voz</span></label>
+        <label class="drop vz-voc"><input type="file" id="vz-file-voc" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac"><b>Voz de Suno</b><span class="note">stem “Vocals” (opcional)</span></label>
+      </div>
+    </div>
+    <div id="vz-track" hidden></div>
+  </div>
+
+  <div class="step off" id="vz-step2">
+    <h2><span class="n">2</span>Tu voz</h2>
+    <div class="subtabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-sub="grabar">🎙 Grabar cantando</button>
+      <button type="button" role="tab" aria-selected="false" data-sub="noia">🎛 Clonar sin IA</button>
+      <button type="button" role="tab" aria-selected="false" data-sub="ia">✨ Clonar con IA</button>
+    </div>
+
+    <div class="sub" id="sub-grabar">
+      <p class="lead">Canta encima de la pista con audífonos. La app sincroniza cada toma con la voz de Suno y la afina hacia su melodía en la mezcla.</p>
+      <div class="opts">
+        <label><span>Empezar desde: <b id="vz-from-v">0:00</b></span><input type="range" id="vz-from" min="0" max="240" step="1" value="0"></label>
+        <label><span>Voz de Suno en tus audífonos (guía)</span><input type="range" id="vz-guide-vol" min="0" max="1" step="0.05" value="0.35"></label>
+      </div>
+      <div class="recrow">
+        <button type="button" class="recbtn" id="vz-rec">● Grabar</button>
+        <div class="meter" id="vz-meter" aria-hidden="true"><i></i></div>
+        <span id="vz-rec-t" class="tm"></span>
+      </div>
+      <div id="vz-takes"></div>
+      <details class="adv"><summary>Ajuste fino de sincronía</summary>
+        <label><span>Adelantar la voz <b id="vz-lat-v">0</b> ms</span><input type="range" id="vz-lat" min="-150" max="250" step="5" value="0"></label>
+      </details>
+    </div>
+
+
+    <div class="sub" id="sub-noia" hidden>
+      <p class="lead">Dos técnicas de estudio que funcionan <b>en el teléfono, gratis y sin internet</b>. No usan inteligencia artificial: procesan el audio directamente.</p>
+      <ol class="iasteps">
+        <li>
+          <h3>Doblaje guiado: tu voz real, con la precisión de Suno</h3>
+          <p class="note">Es lo que usan los estudios profesionales (como VocAlign + Melodyne). Grabas la canción con tu voz en “🎙 Grabar cantando”, sin preocuparte por ser exacto. La app <b>ajusta cada sílaba al tiempo de la voz de Suno</b> y <b>afina cada nota a su melodía</b>. El resultado es <b>100 % tu voz</b>, con la interpretación de Suno.</p>
+          <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="na-align" checked> Ajustar mis tomas sílaba por sílaba a la voz de Suno (en la mezcla del paso 3)</label>
+          <p class="note"><b>¿Ya tienes tu voz grabada?</b> Sube el archivo (MP3, WAV, M4A…). La app lo ubica sola en la canción, lo ajusta sílaba por sílaba y lo afina.</p>
+          <div class="row wrap">
+            <label class="gold filebtn">📁 Subir mi voz cantando<input type="file" id="na-voice-file" accept="audio/*"></label>
+            <button type="button" class="mini" id="na-go-rec">🎙 O grabar aquí</button>
+          </div>
+          <label class="chk" style="margin:8px 0"><input type="checkbox" id="na-voice-mix"> Mi archivo tiene música de fondo (separar mi voz primero)</label>
+          <div class="prog" id="na-vprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div class="row wrap"><button type="button" class="mini" id="na-preview">▶ Escuchar mi voz alineada</button></div>
+          <div class="prog" id="na-aprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div id="na-aresult"></div>
+        </li>
+        <li>
+          <h3>Transformar la voz de Suno hacia tu timbre</h3>
+          <p class="note">La app mide tu voz (registro, formantes y color) y transforma la voz de Suno para que se parezca a la tuya: ajusta la octava, mueve los formantes y aplica tu color de voz. <b>Se acerca a tu timbre, pero no es una copia exacta</b>. Para que suene totalmente a ti usa el doblaje guiado (arriba) o la IA.</p>
+          <p class="note">Graba o sube <b>20 a 60 segundos</b> de tu voz cantando a capela (sirven las mismas muestras de la pestaña IA):</p>
+          <div class="row wrap">
+            <button type="button" class="recbtn small" id="na-sample-rec">● Grabar muestra</button>
+            <label class="mini filebtn">Subir audios<input type="file" id="na-sample-file" accept="audio/*" multiple></label>
+            <button type="button" class="mini" id="na-use-takes">Usar mis tomas</button>
+          </div>
+          <p class="note" id="na-total">Voz reunida: 0:00</p>
+          <div class="opts">
+            <label><span>La voz de Suno es de</span><select id="na-suno-g"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+            <label><span>Tu voz es de</span><select id="na-my-g"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+            <label><span>Intensidad del cambio</span><input type="range" id="na-amount" min="0.3" max="1" step="0.05" value="0.85"></label>
+          </div>
+          <button type="button" class="gold" id="na-morph">Transformar a mi timbre</button>
+          <div class="prog" id="na-mprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div id="na-mresult"></div>
+        </li>
+      </ol>
+    </div>
+    <div class="sub" id="sub-ia" hidden>
+      <p class="lead">La IA aprende el timbre de tu voz y canta la canción de Suno <b>con tu voz</b>, respetando su melodía y su letra.</p>
+      <ol class="iasteps">
+        <li>
+          <h3>Conecta un servicio de IA</h3>
+          <div class="opts">
+            <label><span>Servicio</span><select id="ia-provider"><option value="replicate">Replicate · RVC (recomendado para canto)</option><option value="elevenlabs">ElevenLabs · Voice Changer</option></select></label>
+            <label><span>Tu clave (API key)</span><input type="password" id="ia-key" autocomplete="off" placeholder="r8_… / sk_…"></label>
+          </div>
+          <p class="note" data-prov="replicate">Crea una cuenta en replicate.com, agrega un método de pago y copia tu token en replicate.com/account/api-tokens. Pagas solo lo que usas (normalmente centavos por canción; entrenar tu voz cuesta un poco más).</p>
+          <p class="note" data-prov="elevenlabs" hidden>Necesitas un plan de ElevenLabs con clonación de voz. Copia tu clave en elevenlabs.io → Developers → API Keys.</p>
+          <div class="row"><button type="button" class="mini" id="ia-test">Probar conexión</button><span id="ia-status" class="ia-status"></span></div>
+        </li>
+        <li>
+          <h3>Enseña tu voz a la IA</h3>
+          <p class="note">Canta a capela, sin música de fondo, en un lugar silencioso: <b>5 a 15 minutos</b> de distintas canciones, notas graves y agudas. Puedes grabar aquí, subir audios de tu voz, o usar tus tomas.</p>
+          <div class="row wrap">
+            <button type="button" class="recbtn small" id="ia-sample-rec">● Grabar muestra</button>
+            <label class="mini filebtn">Subir audios<input type="file" id="ia-sample-file" accept="audio/*" multiple></label>
+            <button type="button" class="mini" id="ia-use-takes">Usar mis tomas</button>
+          </div>
+          <div id="ia-samples"></div>
+          <p class="note" id="ia-total">Voz reunida: 0:00</p>
+          <div class="pbar" id="ia-total-bar"><i></i></div>
+          <div class="opts">
+            <label><span>Nombre de tu voz</span><input type="text" id="ia-name" placeholder="Ej.: alex_molina"></label>
+            <label data-prov="replicate"><span>Calidad del entrenamiento</span><select id="ia-epochs"><option value="40">Rápida (~10 min)</option><option value="80" selected>Profesional (~20 min)</option><option value="150">Máxima (~35 min)</option></select></label>
+          </div>
+          <label class="chk consent"><input type="checkbox" id="ia-consent"> Confirmo que esta voz es mía (o tengo permiso escrito de su dueño) y que la usaré con responsabilidad.</label>
+          <button type="button" class="gold" id="ia-train">Crear mi modelo de voz</button>
+          <div class="prog" id="ia-prog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <details class="adv" data-prov="replicate"><summary>Ya tengo un modelo RVC</summary>
+            <label><span>Enlace (URL) del modelo .zip</span><input type="text" id="ia-model" placeholder="https://…/mi_voz.zip"></label>
+          </details>
+          <p id="ia-model-state" class="ia-status"></p>
+          <button type="button" class="mini danger" id="ia-forget">Olvidar mi modelo</button>
+        </li>
+        <li>
+          <h3>Reemplaza la voz de Suno</h3>
+          <div class="opts">
+            <label><span>La voz de Suno es de</span><select id="ia-suno-g"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+            <label><span>Tu voz es de</span><select id="ia-my-g"><option value="m">Hombre</option><option value="f">Mujer</option></select></label>
+            <label><span>Parecido a tu timbre</span><input type="range" id="ia-fid" min="0.2" max="1" step="0.05" value="0.65"></label>
+          </div>
+          <button type="button" class="gold" id="ia-convert" disabled>Cantar la canción con mi voz</button>
+          <div class="prog" id="ia-cprog" hidden><div class="pbar"><i></i></div><span></span></div>
+          <div id="ia-result"></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step off" id="vz-step3">
+    <h2><span class="n">3</span>Mezcla y máster profesional</h2>
+    <fieldset>
+      <legend>Voz para la mezcla</legend>
+      <div class="seg">
+        <label><input type="radio" name="vz-src" value="takes" checked><span>Mis tomas grabadas<small>con afinación automática</small></span></label>
+        <label><input type="radio" name="vz-src" value="ai"><span>Mi voz clonada<small>con IA o sin IA (paso 2)</small></span></label>
+        <label><input type="radio" name="vz-src" value="none"><span>Solo la pista<small>para ensayar o karaoke</small></span></label>
+      </div>
+    </fieldset>
+    <div class="opts">
+      <label><span>Estilo de mezcla</span><select id="mx-preset"><option value="balada">Balada / romántica</option><option value="tropical">Salsa / cumbia / bachata</option><option value="urbano">Pop / urbano</option><option value="natural">Natural / acústico</option></select></label>
+      <label id="mx-tune-l"><span>Afinación automática</span><input type="range" id="mx-tune" min="0" max="1" step="0.05" value="0.7"></label>
+      <label><span>Volumen de tu voz</span><input type="range" id="mx-vox" min="0.4" max="1.8" step="0.05" value="1"></label>
+      <label><span>Volumen de la pista</span><input type="range" id="mx-inst" min="0.3" max="1.4" step="0.05" value="0.9"></label>
+      <label><span>Reverb</span><input type="range" id="mx-rev" min="0" max="0.8" step="0.02" value="0.3"></label>
+      <label><span>Eco a tempo</span><input type="range" id="mx-dly" min="0" max="0.6" step="0.02" value="0.15"></label>
+      <label><span>La pista se aparta cuando cantas</span><input type="range" id="mx-duck" min="0" max="0.8" step="0.05" value="0.25"></label>
+      <label><span>Brillo y presencia</span><input type="range" id="mx-bright" min="-2" max="6" step="0.5" value="2.5"></label>
+      <label><span>Volumen final</span><select id="mx-lufs"><option value="-14">Streaming: Spotify / YouTube (-14 LUFS)</option><option value="-11">Fuerte: radio / redes (-11 LUFS)</option><option value="-16">Dinámico (-16 LUFS)</option></select></label>
+    </div>
+    <div class="row wrap" style="margin-top:14px"><button class="big" id="mx-go" style="margin:0;flex:1">Mezclar y masterizar</button><button type="button" class="mini" id="mx-ab">▶ Original</button></div>
+    <div class="card" id="mx-out"></div>
+  </div>
+</section>
+
+<!-- ============ COVER ============ -->
+<section class="panel" id="p-cover" hidden>
+  <div class="step">
+    <h2><span class="n">1</span>Carga tu canción</h2>
+    <p class="lead">MP3, WAV, M4A u OGG. Se analiza en tu dispositivo: no se sube a ningún servidor.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac">
+      <b>Elegir canción</b>
+      <span class="note">o arrástrala aquí</span>
+    </label>
+    <div id="song-status" hidden></div>
+  </div>
+
+  <div class="step off" id="step2">
+    <h2><span class="n">2</span>Describe tu versión</h2>
+    <p class="lead">Escribe como le hablarías a tu productor: género, instrumentos, ritmo, tono, ambiente.</p>
+    <textarea id="prompt" placeholder="Ej.: Salsa con trompetas y congas, un poco más rápida, ambiente de concierto" aria-label="Prompt para la nueva versión"></textarea>
+    <p class="understood" id="understood" aria-live="polite"></p>
+    <div class="chips" id="chips"></div>
+    <fieldset>
+      <legend>¿Qué hacemos con la voz?</legend>
+      <div class="seg">
+        <label><input type="radio" name="vocal" value="voz" checked><span>Mi voz original<small>Se separa la voz y se le pone el arreglo nuevo</small></span></label>
+        <label><input type="radio" name="vocal" value="original"><span>Sobre la original<small>Mezcla completa debajo, más suave</small></span></label>
+        <label><input type="radio" name="vocal" value="ninguna"><span>Instrumental<small>Pista sin voz (karaoke)</small></span></label>
+        <label><input type="radio" name="vocal" value="solo"><span>Solo la voz<small>A capela con ambiente</small></span></label>
+      </div>
+    </fieldset>
+    <div class="opts">
+      <label id="mix-voz-l"><span>Volumen de la voz</span><input type="range" id="mix-voz" min="0.2" max="1.6" step="0.05" value="1"></label>
+      <label><span>Volumen de la música</span><input type="range" id="mix-mus" min="0.2" max="1.6" step="0.05" value="1"></label>
+      <label><span>Duración</span><select id="len"><option value="demo">Muestra rápida (45 s)</option><option value="full">Canción completa</option></select></label>
+      <label><span>Banco de sonidos</span><select id="bank-pref"><option value="mixto">Mixto (reales + originales)</option><option value="real">Solo reales</option><option value="original">Solo originales</option></select></label>
+    </div>
+    <button class="big" id="gen-btn" disabled>Crear 3 propuestas</button>
+    <p class="honest">Así funciona: la app detecta el tempo, la tonalidad y los acordes de tu canción y la vuelve a tocar con instrumentos reales en el estilo que pidas. La separación de voz es aproximada: suena mejor con grabaciones de estudio en estéreo.</p>
+  </div>
+  <h2 id="results-h" hidden style="margin-top:22px">Tus propuestas</h2>
+  <div id="results"></div>
+</section>
+
+<!-- ============ CREAR ============ -->
+<section class="panel" id="p-neural" hidden>
+  <div class="step">
+    <h2><span class="n">🎚</span>Separar por instrumentos</h2>
+    <p class="lead">Como Moises: una red neuronal (Spleeter, 4 redes U-Net) divide la canción en <b>voz, batería, bajo y otros instrumentos</b>, dentro de tu teléfono y sin internet. Luego puedes subir, bajar, silenciar o dejar solo cada uno y descargarlos por separado.</p>
+    <label class="drop"><b>Elegir canción para separar</b><span>MP3 o WAV · puede tardar varios minutos según el teléfono</span><input type="file" id="sp-file" accept="audio/*"></label>
+    <div id="sp-out"></div>
+  </div>
+  <div class="step">
+    <h2><span class="n">🧠</span>Cover con redes neuronales</h2>
+    <p class="lead">Redes neuronales de Google Magenta que corren <b>dentro de tu teléfono</b>, sin internet y gratis. Toman una canción original y crean un cover nuevo:</p>
+    <ul class="note">
+      <li><b>DDSP</b> — instrumentos neurales (violín, flauta, saxo, trompeta) aprendidos de grabaciones reales: tocan la melodía de la voz con toda su expresión.</li>
+      <li><b>MusicRNN</b> — una red LSTM entrenada con miles de melodías: <b>improvisa líneas nuevas</b> sobre los acordes de tu canción. Cada vez sale distinta.</li>
+    </ul>
+    <label class="drop"><b>Elegir canción original</b><span>MP3 o WAV · la app separa voz y música</span><input type="file" id="nn-file" accept="audio/*"></label>
+    <label class="chk"><input type="checkbox" class="sep-neural" id="nn-sepnn" checked> <span>Separar la voz con la red neuronal (mejor calidad, más lenta). Desmárcalo si tu teléfono va lento.</span></label>
+    <div id="nn-song" hidden></div>
+  </div>
+  <div class="step off" id="nn-step2">
+    <h2><span class="n">2</span>Qué hará cada red</h2>
+    <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="nn-lead-on" checked> <span><b>Melodía neural (DDSP):</b> un instrumento neural toca la melodía de la voz</span></label>
+    <div class="opts"><label><span>Instrumento de la melodía</span><select id="nn-lead"><option value="violin">Violín</option><option value="tenor_saxophone">Saxo tenor</option><option value="flute">Flauta</option><option value="trumpet">Trompeta</option></select></label></div>
+    <label class="chk consent" style="border-color:#3a3342"><input type="checkbox" id="nn-imp-on" checked> <span><b>Improvisación neural (MusicRNN):</b> la red crea una melodía nueva sobre los acordes</span></label>
+    <div class="opts">
+      <label><span>Instrumento de la improvisación</span><select id="nn-imp"><option value="flute">Flauta</option><option value="violin">Violín</option><option value="tenor_saxophone">Saxo tenor</option><option value="trumpet">Trompeta</option></select></label>
+      <label><span>Dónde improvisa</span><select id="nn-imp-where"><option value="gaps">En los espacios donde no hay voz (intro, puentes)</option><option value="all">En toda la canción (contramelodía)</option></select></label>
+      <label><span>Creatividad de la red: <b id="nn-temp-v">equilibrada</b></span><input type="range" id="nn-temp" min="0.6" max="1.5" step="0.05" value="1"></label>
+      <label><span>Voz original</span><select id="nn-voc"><option value="0">Quitarla (cover instrumental)</option><option value="0.35">Dejarla de fondo</option><option value="1">Dejarla completa</option></select></label>
+    </div>
+    <button type="button" class="gold big" id="nn-go">🧠 Crear cover neuronal</button>
+    <p class="note">La primera vez tarda un poco más mientras se cargan las redes (≈25 MB, ya incluidas en la app).</p>
+    <div id="nn-out" class="card"></div>
+  </div>
+</section>
+<section class="panel" id="p-crear" hidden>
+  <div class="step">
+    <h2><span class="n">♪</span>Crea música desde cero</h2>
+    <p class="lead">Escribe una idea y la app compone una base con melodía, acordes, bajo y percusión.</p>
+    <textarea id="cprompt" placeholder="Ej.: Cumbia alegre en La menor con acordeón y güira" aria-label="Prompt para componer"></textarea>
+    <p class="understood" id="cunderstood" aria-live="polite"></p>
+    <div class="chips" id="cchips"></div>
+    <div class="opts">
+      <label><span>Estilo</span><select id="c-genre"></select></label>
+      <label><span>Tonalidad</span><select id="c-key"></select></label>
+      <label><span>Tempo: <b id="c-bpm-v">96</b> BPM</span><input type="range" id="c-bpm" min="56" max="210" value="96"></label>
+      <label><span>Duración</span><select id="c-len"><option value="1">1 minuto</option><option value="2" selected>2 minutos</option><option value="3">3 minutos</option></select></label>
+      <label><span>Melodía</span><select id="c-lead"></select></label>
+      <label><span>Banco de sonidos</span><select id="c-bank"><option value="mixto">Mixto</option><option value="real">Solo reales</option><option value="original">Solo originales</option></select></label>
+    </div>
+    <button class="big" id="c-btn">Componer 3 propuestas</button>
+  </div>
+  <div id="cresults"></div>
+</section>
+
+<!-- ============ SONIDOS ============ -->
+<section class="panel" id="p-sonidos" hidden>
+  <div class="step">
+    <h2>Bancos de sonidos</h2>
+    <p class="lead">Toca un instrumento para escucharlo y pruébalo en el teclado.</p>
+    <div id="banks"></div>
+    <h3>Teclado · <span id="kb-name" style="color:var(--gold2)">Piano de cola</span></h3>
+    <div class="keyboard" id="keyboard"></div>
+  </div>
+  <div class="step">
+    <h2>Percusión</h2>
+    <div class="opts" style="margin-top:4px">
+      <label><span>Batería</span><select id="pad-kit"></select></label>
+      <label><span>Banco</span><select id="pad-bank"><option value="mixto">Mixto (reales + originales)</option><option value="original">Solo originales</option></select></label>
+    </div>
+    <div class="pads" id="pads"></div>
+  </div>
+  <p class="credits">Muestras reales: <a href="https://github.com/nbrosowsky/tonejs-instruments" rel="noopener">tonejs-instruments</a> (CC BY 3.0, Nicholaus Brosowsky) y baterías de <a href="https://github.com/Tonejs/audio" rel="noopener">Tone.js audio</a> / <a href="https://github.com/cwilso/web-audio-samples" rel="noopener">web-audio-samples</a>. Sonidos originales sintetizados por la app. Codificador MP3: lamejs (LGPL).</p>
+</section>
+
+<!-- ============ MIS TEMAS ============ -->
+<section class="panel" id="p-temas" hidden>
+  <h2 style="margin:16px 0 4px">Mis temas</h2>
+  <p class="lead">Lo que guardas se queda en este dispositivo.</p>
+  <div id="lib"></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
