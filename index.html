@@ -256,6 +256,62 @@ summary{cursor:pointer;font-weight:600;color:var(--gold2);min-height:28px}
 .vbar svg{width:20px;height:20px}
 .vbar small{color:var(--mute);font-weight:500;font-size:12.5px}
 .vbar[hidden]{display:none}
+/* tocadiscos */
+#dTt{width:min(480px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 auto;padding:0;border:0;border-radius:0;background:radial-gradient(120% 70% at 50% 0,#2a1d12 0,#0b0a0d 60%);color:var(--ink);overflow:auto}
+#dTt::backdrop{background:#000}
+.tt{padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;min-height:100%}
+.tt-top{display:flex;justify-content:space-between;align-items:center}
+.tt-top b{font:600 15px "DM Sans",sans-serif;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.tt-cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.deck{position:relative;border-radius:16px;padding:12px;background:linear-gradient(160deg,#7a3b16,#4a1f0b 55%,#2e1306);border:2px solid #c9772c;box-shadow:inset 0 0 0 1px rgba(255,200,120,.25),0 12px 30px rgba(0,0,0,.55)}
+.deck-in{position:relative;border-radius:10px;background:linear-gradient(180deg,#141015,#0c0a0d);aspect-ratio:1/.86;overflow:hidden}
+.platter{position:absolute;left:5%;top:5%;width:72%;aspect-ratio:1;border-radius:50%;background:#050405;box-shadow:0 0 0 3px #c9c4bd,0 0 0 4px #3a3a3a,0 8px 24px rgba(0,0,0,.8)}
+.vinyl{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0d0c0e 0 2px,#16141a 2px 3px),#0d0c0e;animation:spin 1.8s linear infinite;animation-play-state:paused}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.07) 60deg,transparent 80deg 220deg,rgba(255,255,255,.05) 240deg,transparent 260deg)}
+.vinyl img{position:absolute;left:33%;top:33%;width:34%;height:34%;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 2px #000}
+.vinyl i{position:absolute;left:49%;top:49%;width:2%;height:2%;border-radius:50%;background:#ddd;z-index:2}
+#dTt.on .vinyl{animation-play-state:running}
+#dTt.s45 .vinyl{animation-duration:1.33s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;right:9%;top:4%;width:12%;aspect-ratio:1;z-index:3}
+.arm .pivot{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ddd 0 22%,#555 23% 38%,#2b2b2b 39% 100%);border:2px solid var(--gold)}
+.arm .rod{position:absolute;left:46%;top:50%;width:8%;height:430%;transform-origin:50% 0;transform:rotate(-3deg);transition:transform .9s cubic-bezier(.4,.1,.2,1);background:linear-gradient(90deg,#9c9c9c,#f4f4f4,#9c9c9c);border-radius:4px}
+.arm .rod::after{content:"";position:absolute;left:-60%;bottom:-6%;width:220%;height:9%;background:var(--gold);border-radius:3px;transform:rotate(-30deg)}
+#dTt.on .arm .rod{transform:rotate(21deg)}
+.deck-ui{position:absolute;right:5%;bottom:7%;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:4}
+.led{display:flex;align-items:center;gap:7px;font:700 14px "DM Sans",sans-serif;color:#e9e2d6;letter-spacing:.05em}
+.led::before{content:"";width:12px;height:12px;border-radius:50%;background:#5a1a1a}
+#dTt.on .led::before{background:#ff3b30;box-shadow:0 0 10px #ff3b30}
+.rpm{display:flex;gap:8px}
+.rpm button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;justify-content:center;font:700 14px "DM Sans",sans-serif;background:#3a3438;color:#9b938c;border:0}
+.rpm button.sel{background:var(--gold);color:#1a1306}
+.tt-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px;font:600 14px "DM Sans",sans-serif;color:#f3ede2}
+.tt-line span:nth-child(2){color:var(--gold2);text-align:center;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em}
+.tt-seek{position:relative;height:8px;border-radius:5px;background:#3b2414;margin:10px 4px 4px;cursor:pointer}
+.tt-seek i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tt-ticks{position:relative;height:18px;margin:0 4px;font-size:10.5px;color:#d9c8b0}
+.tt-ticks span{position:absolute;transform:translateX(-50%)}
+.tt-ticks span::before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:#d9c8b0}
+.tt-timer{align-self:center;display:flex;align-items:center;gap:12px;padding:8px 22px;border:2px solid var(--gold);border-radius:999px;font:700 19px "DM Sans",sans-serif;font-variant-numeric:tabular-nums}
+.tt-timer svg{width:20px;height:20px;color:var(--gold2)}
+#ttWave{width:100%;height:46px;display:block}
+.tt-title{text-align:center;font:600 22px Oswald,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.tt-ctrls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.tt-ctrls .pp{width:64px;height:64px}
+.tt-ctrls small{display:block;font-size:12px;color:var(--mute);text-align:center;width:100%}
+.tc{display:block;font-size:12.5px;color:var(--gold2);margin-top:2px}
+.tc:empty{display:none}
+.ttopen{margin-top:12px;width:100%;justify-content:center}
+/* entrevistas */
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.icard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.icard div{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.icard h3{margin:0;font:600 19px Oswald,Impact,sans-serif}
+.icard .meta{font-size:13.5px;color:var(--gold2)}
+.icard p{margin:0;color:var(--mute);font-size:14.5px}
+.icard div.acts{display:flex;flex-direction:row;gap:6px;flex-wrap:wrap;margin-top:8px;padding:0}
+
 .wa-fab[hidden]{display:none}
 .wa-card{display:flex;align-items:center;gap:12px;background:#0f3d24;border:1px solid #25d366;border-radius:16px;padding:14px;margin-top:12px;color:#fff;text-decoration:none}
 .wa-card svg{width:34px;height:34px;flex:none;color:#25d366}
@@ -325,7 +381,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
 <header class="top">
   <a class="brand sig" href="#inicio">Alex Molina</a>
   <nav aria-label="Secciones">
-    <a href="#estrenos">Estrenos</a><a href="#musica">Música</a><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#biografia">Biografía</a><a href="#promo">Redes</a><a href="#contratar">Contratar</a>
+    <a href="#estrenos">Estrenos</a><a href="#musica">Música</a><a href="#videos">Videos</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#entrevistas">Entrevistas</a><a href="#biografia">Biografía</a><a href="#promo">Redes</a><a href="#contratar">Contratar</a>
   </nav>
   <button class="adminbtn adm" type="button" data-open="dPub" style="background:var(--gold);color:#1a1306">Publicar</button>
   <button class="adminbtn" id="adminBtn" type="button" aria-pressed="false">Modo artista</button>
@@ -376,6 +432,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
         <button type="button" id="bPlay" class="pp" aria-label="Reproducir"><svg class="i" style="width:24px;height:24px"><use href="#i-play"></use></svg></button>
         <button type="button" id="bNext" aria-label="Siguiente"><svg class="i"><use href="#i-next"></use></svg></button>
       </div>
+      <button type="button" class="ttopen" id="ttOpen"><svg class="i"><use href="#i-play"></use></svg>Ver tocadiscos</button>
       <audio id="audio" preload="metadata"></audio>
     </div>
     <ul class="tracks" id="tracks"></ul>
@@ -407,6 +464,15 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
   <p class="lead">Producciones, portadas y momentos sobre el escenario.</p>
   <div class="adm addbar"><span>Puedes elegir varias fotos a la vez.</span><label class="btn solid" style="margin:0">+ Subir fotos<input type="file" id="photoIn" accept="image/*" multiple="" hidden=""></label></div>
   <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="entrevistas">
+ <div class="wrap">
+  <h2>Entrevistas</h2>
+  <p class="lead">Alex Molina en radio, televisión, prensa y medios digitales.</p>
+  <div class="adm addbar"><span>Sube las fotos de tus entrevistas con el nombre del medio y el enlace.</span><button class="solid" type="button" data-open="dInt">+ Agregar entrevista</button></div>
+  <div class="igrid" id="igrid"></div>
  </div>
 </section>
 
@@ -522,6 +588,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
  <label for="tFile">Archivo de audio (MP3)</label><input id="tFile" type="file" accept="audio/*">
  <label for="tCover">Portada (opcional)</label><input id="tCover" type="file" accept="image/*">
  <label for="tLink">Enlace a Spotify / YouTube (opcional)</label><input id="tLink" type="text" inputmode="url" autocapitalize="off" placeholder="https://">
+ <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" id="tDl" checked="" style="width:auto"> Permitir que la gente descargue esta canción</label>
  <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
 </form></dialog>
 
@@ -548,7 +615,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
 <dialog id="dSet"><form method="dialog" id="fSet">
  <h3>Redes, contacto y ajustes</h3>
  <div id="setFields"></div>
- <label class="ck" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="sVis" style="width:auto"> Mostrar el contador de visitas a todos en la página</label>
+ <label class="ck" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="sVis" style="width:auto"> Mostrar a todos los contadores de visitas, reproducciones y descargas</label>
  <label for="sPin">PIN del modo artista</label><input id="sPin" inputmode="numeric">
  <h3 style="margin-top:22px;font-size:20px">Respaldo y publicación</h3>
  <p class="lead" style="margin:4px 0 8px">Tu contenido se guarda en este dispositivo. Descarga el sitio completo (un solo archivo con tu música y fotos) para subirlo a tu hosting y que tus fans lo vean.</p>
@@ -625,7 +692,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
      <button type="button" id="pubOpen">Abrir mi página</button>
     </div>
    </div>
-   <div class="vstats" id="vStats" hidden=""><h4>Visitas a tu página</h4><div class="vnums"><div><b id="vTot">–</b><span>en total</span></div><div><b id="vDay">–</b><span>hoy</span></div><div><b id="vMon">–</b><span>este mes</span></div></div><div class="vbars" id="vBars"></div><p class="note" id="vNote" style="margin:8px 0 0">Se cuenta una visita por persona cada vez que abre tu página.</p><div class="btns" style="margin-top:8px"><button type="button" id="vRef">Actualizar cifras</button></div></div>
+   <div class="vstats" id="vStats" hidden=""><h4>Visitas a tu página</h4><div class="vnums"><div><b id="vTot">–</b><span>en total</span></div><div><b id="vDay">–</b><span>hoy</span></div><div><b id="vMon">–</b><span>este mes</span></div></div><div class="vnums" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px"><div><b id="vPl">–</b><span>reproducciones</span></div><div><b id="vDl">–</b><span>descargas</span></div></div><div class="vbars" id="vBars"></div><p class="note" id="vNote" style="margin:8px 0 0">Se cuenta una visita por persona cada vez que abre tu página.</p><div class="btns" style="margin-top:8px"><button type="button" id="vRef">Actualizar cifras</button></div></div>
    <div id="pubOff" class="empty">Aún no publicas tu página. Cuando la publiques, aquí aparecerá tu <b>código QR</b> para que cualquier persona la abra desde su celular.</div>
   </div>
   <div>
@@ -717,12 +784,50 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-
  <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
 </form></dialog>
 
+<dialog id="dTt" aria-label="Tocadiscos">
+ <div class="tt">
+  <div class="tt-top"><b>Sonando ahora</b><button type="button" data-close="" aria-label="Cerrar tocadiscos"><svg class="i"><use href="#i-x"></use></svg></button></div>
+  <img class="tt-cover" id="ttCover" alt="">
+  <div class="deck">
+   <div class="deck-in">
+    <div class="platter"><div class="vinyl"><img id="ttLabel" alt=""><i></i></div></div>
+    <div class="arm"><div class="pivot"></div><div class="rod"></div></div>
+    <div class="deck-ui"><div class="led" id="ttLed">PLAY</div><div class="rpm"><button type="button" class="sel" data-rpm="33" aria-label="33 revoluciones">33</button><button type="button" data-rpm="45" aria-label="45 revoluciones">45</button></div></div>
+   </div>
+   <div class="tt-line"><span id="ttCur">00:00</span><span id="ttArtist">Alex Molina</span><span id="ttDur">00:00</span></div>
+   <div class="tt-seek" id="ttSeek" role="slider" aria-label="Progreso" tabindex="0"><i id="ttFill"></i></div>
+   <div class="tt-ticks" id="ttTicks"></div>
+  </div>
+  <div class="tt-timer"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 9v4l3 2M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2"></path></svg><span id="ttTimer">00:00 / -00:00</span></div>
+  <canvas id="ttWave" width="900" height="92"></canvas>
+  <h3 class="tt-title" id="ttTitle"></h3>
+  <div class="tt-ctrls">
+   <button type="button" id="ttPrev" aria-label="Anterior"><svg class="i"><use href="#i-prev"></use></svg></button>
+   <button type="button" id="ttPlay" class="pp" aria-label="Reproducir"><svg class="i" style="width:26px;height:26px"><use href="#i-play"></use></svg></button>
+   <button type="button" id="ttNext" aria-label="Siguiente"><svg class="i"><use href="#i-next"></use></svg></button>
+   <button type="button" id="ttDl"><svg class="i"><use href="#i-dl"></use></svg>Descargar</button>
+   <button type="button" id="ttShare" aria-label="Compartir"><svg class="i"><use href="#i-share"></use></svg></button>
+   <small id="ttCount"></small>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="dInt"><form method="dialog" id="fInt">
+ <h3 id="inHead">Agregar entrevista</h3>
+ <label for="iFile">Foto de la entrevista</label><input id="iFile" type="file" accept="image/*">
+ <label for="iTitle">Medio o programa</label><input id="iTitle" required="" placeholder="Radio Sucre · Programa Sabor Latino">
+ <label for="iDate">Fecha</label><input id="iDate" type="date">
+ <label for="iNote">Descripción (opcional)</label><textarea id="iNote" rows="3" placeholder="Hablamos de mi nuevo tema y de mis 25 años de carrera"></textarea>
+ <label for="iLink">Enlace para ver o escuchar la entrevista (opcional)</label><input id="iLink" type="text" inputmode="url" autocapitalize="off" placeholder="https://">
+ <div class="row"><button type="button" data-close="">Cancelar</button><button class="solid" type="submit">Guardar</button></div>
+</form></dialog>
+
 <dialog id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><div class="row" style="margin-top:8px"><button type="button" id="lbShare"><svg class="i"><use href="#i-share"></use></svg>Compartir</button><button type="button" data-close="">Cerrar</button></div></dialog>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/qrcode.js" id="qrlib"></script>
-<script type="application/json" id="seed">{"v":1798134355786,"tracks":[{"id":"mxrsou0iy8l12","title":"Mix María Cristina/Daniela /Alex Molina &Orquesta Manantial","meta":"Cumbia","audio":"media/dcda1a8f55e83f2e.mp3","cover":"media/334da4f997336d37.jpg","link":""},{"id":"mxpkv2dim1jis","title":"Boquita Venenosa","meta":"Cumbia / Los Tauros /Alex Molina","audio":"media/509eec1ae5bbe148.mp3","cover":"media/00b037c659b01e97.jpg","link":"https://open.spotify.com/track/6520Uo9RHJw6gHaUDJcsPp?si=WmAsky2HQOaGMo5ofIFyHQ&utm_source=copy-link&sci=spotify%3Acard-config%3A2RgY8oSIFMzyWCimoe5i7V"},{"id":"my1up6u6sj1iu","title":"Quisiera verte un poco más","meta":"Salsa","audio":"media/15319c33c55f1eb5.mp3","cover":"media/7631fdbef2ca2152.jpg","link":""},{"id":"mxpj8902p7ar8","title":"NO TE VAYAS NUNCA","meta":"SALSA","audio":"media/87a81db31ec08aff.mp3","cover":"media/0e8a13efa474eb4d.jpg","link":"https://open.spotify.com/track/01m1XYIsMMf5e1KCTOnPy0?si=GjUMshlyS12BIlMkqrN9dw&utm_source=copy-link&sci=spotify%3Acard-config%3A0gMPKScMKoehZYzw7ElWD4"},{"id":"my1syvn4nhavm","title":"Quédate Conmigo","meta":"Bachata","audio":"media/8beb6314c730ef7a.mp3","cover":"media/211bb48497b786af.jpg","link":""},{"id":"mxpjncbqda1td","title":"Amante","meta":"SALSA","audio":"media/c5a56a63bda746d9.mp3","cover":"media/4c243d149962797e.jpg","link":"https://open.spotify.com/track/2KyV2lo7bWj6WTRAzvVO0L?si=YvHDCfDUTDGbyeNoTX-5nA&utm_source=copy-link&sci=spotify%3Acard-config%3A5Qj6HWqpy18NZhpAopG9vU"},{"id":"mxpkcppk73zeh","title":"Macará Tierra Querida","meta":"","audio":"media/1ae450fc7b874d49.mp3","cover":"media/95aaa57ec92d0372.jpg","link":"https://open.spotify.com/album/6bpuDF9AATO0TborZ1O5MK?si=er9jlREIQbuh9Yf9FY3k8Q&utm_source=copy-link&sci=spotify%3Acard-config%3A39VdDXYhXS04FN5dJgncbc"},{"id":"my1tovifg0vae","title":"Es que llegaste tu","meta":"Balada / Luis Ángel","audio":"media/e239e5283ce41bd2.mp3","cover":"media/58aaa2016a74c775.jpg","link":""},{"id":"my1t6b917llad","title":"Mentira","meta":"Balada /Buddy Richard","audio":"media/a303ef8d4312d1e5.mp3","cover":"media/e802a2a97c0c7a95.jpg","link":""},{"id":"mxpkewx0f18na","title":"Canción de Amor","meta":"Balada","audio":"media/ddaa991fb5180ebd.mp3","cover":"media/0b6df7d5d3e2115b.jpg","link":"https://open.spotify.com/track/4E1HbS3yxWDrZreh4ClJhD?si=uaTfhp-tQHqWt9F9351HJg&utm_source=copy-link&sci=spotify%3Acard-config%3A6E5fqHwwK4oIoLFHmOwBga"},{"id":"mxpjv91rf2ljl","title":"Perderme en ti","meta":"Balada","audio":"media/a38e37d1be2c0128.mp3","cover":"media/c95f172cfdcae62b.jpg","link":"https://open.spotify.com/track/6ym2ZaC9cZefRZToyQKIOm?si=mOobE1MZR5mlBlWZSgbQxQ&utm_source=copy-link&sci=spotify%3Acard-config%3A7NhJgWkkaI446YvthftPxN"},{"id":"mxpjiotu4odjd","title":"Tanto Tiempo Atras","meta":"BALADA","audio":"media/23884c88a0791d8c.mp3","cover":"media/e802a2a97c0c7a95.jpg","link":""},{"id":"mxpkkt14ozp3s","title":"No Te Dejaré de Amar","meta":"Balada","audio":"media/664f35029a82609f.mp3","cover":"media/f12b2a523b591205.jpg","link":""},{"id":"t2","title":"El Amante","meta":"Balada · Sencillo","cover":"img/retrato.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20El%20Amante"},{"id":"t3","title":"Perdóname","meta":"Balada · Sencillo","cover":"img/mar.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Perd%C3%B3name"},{"id":"t4","title":"Algo de Mí","meta":"EP","cover":"img/hero.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Algo%20de%20M%C3%AD"},{"id":"t5","title":"Boquita Venenosa","meta":"Cumbia · ft. Tauro Jr. · Video oficial","cover":"img/boquita.jpg","link":"https://www.youtube.com/results?search_query=Alex%20Molina%20Boquita%20Venenosa"},{"id":"t6","title":"Quisiera Verte Un Poco Más","meta":"Sencillo","cover":"img/quisiera.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Quisiera%20Verte%20Un%20Poco%20M%C3%A1s"},{"id":"t7","title":"Para que lo baile el Ecuador entero","meta":"Salsa · con Manantial Orquesta","cover":"img/manantial.jpg","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina"}],"photos":[{"id":"p1","src":"img/hero.jpg","cap":"25 años de trayectoria musical"},{"id":"p2","src":"img/manantial.jpg","cap":"Manantial Orquesta x Alex Molina"},{"id":"p3","src":"img/boquita.jpg","cap":"Boquita Venenosa ft. Tauro Jr."},{"id":"p4","src":"img/quisiera.jpg","cap":"Quisiera Verte Un Poco Más"},{"id":"p5","src":"img/retrato.jpg","cap":"Retrato de estudio"},{"id":"p6","src":"img/mar.jpg","cap":"Frente al mar"}],"events":[],"premieres":[{"id":"mxnzl8rjhl4hd","cover":"media/334da4f997336d37.jpg","audio":null,"title":"Mix María Cristina /Daniela Alex Molina & Orquesta Manantial","kind":"Sencillo","date":"2026-12-18","time":"18:00","desc":"","yt":"","sp":"","pre":"","feat":true,"at":1797634800000}],"bio":"Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.\n\nSu carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.\n\nHa grabado y producido varios sencillos y producciones —entre ellas “Perderme en Ti”, “El Amante”, “Perdóname” y el EP “Algo de Mí”— disponibles en Spotify y Apple. Su repertorio incluye también un tributo artístico a Emanuel, homenajeando a uno de los referentes de la balada latinoamericana.\n\nSe presenta como solista con voz y guitarra o con agrupación musical completa, y ha colaborado con orquestas reconocidas a nivel nacional como Manantial Orquesta, Falconi Jr. Orquesta y Tauro Jr.","heroImg":"media/3a5baa3884beec90.jpg","bioImg":"img/retrato.jpg","heroPos":"50% 50%","hero":{"tag":"Cantautor · Guitarrista · Intérprete — artista ecuatoriano","num":"25","numTxt":"años de trayectoria musical","genres":"Balada, Salsa, Cumbia."},"facts":[["25 años","de trayectoria a nivel nacional"],["Compositor","de la mayor parte de su repertorio"],["Colaboraciones","Manantial Orquesta, Falconi Jr., Tauro Jr."],["Sello","Villamusic Recording"]],"set":{"whatsapp":"593990674901","waMsg":"Hola Alex, te escribo desde tu página.","waChannel":"","email":"alexmolinasenagua@gmail.com","tiktok":"https://www.tiktok.com/@alexmolinaartista","facebook":"https://www.facebook.com/share/1HTmXyLERT/","instagram":"https://www.instagram.com/alex.molina.c?dmpr=MTIxcno3NW1mc2d1Zg==","youtube":"https://youtube.com/@alexmolina1979?si=eSgb0Vww1tNEdkT7","spotify":"https://open.spotify.com/artist/6yjhtjjt2Q5tFYwc4AN3xw?si=Qeoagr6_SCWRlHqveCXsJg&utm_source=copy-link&sci=spotify%3Acard-config%3A3kqaQo0fp1afkO0VrIt3j9","applemusic":"","site":"https://alexmolinasenagua-glitch.github.io/alexmolina/","cid":"am0vuezccdzn8a","showVisits":true},"videos":[{"id":"v1","title":"Boquita Venenosa ft. Tauro Jr.","desc":"Video oficial","link":"https://www.youtube.com/results?search_query=Alex%20Molina%20Boquita%20Venenosa","cover":"img/boquita.jpg","feat":true},{"id":"v2","title":"Para que lo baile el Ecuador entero","desc":"Con Manantial Orquesta","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina","cover":"img/manantial.jpg"}],"pubAt":1798132171910,"pub":true}</script>
+<script type="application/json" id="seed">{"v":1798587641091,"tracks":[{"id":"mxrsou0iy8l12","title":"Mix María Cristina/Daniela /Alex Molina &Orquesta Manantial","meta":"Cumbia","audio":"media/dcda1a8f55e83f2e.mp3","cover":"media/334da4f997336d37.jpg","link":""},{"id":"mxpkv2dim1jis","title":"Boquita Venenosa","meta":"Cumbia / Los Tauros /Alex Molina","audio":"media/509eec1ae5bbe148.mp3","cover":"media/00b037c659b01e97.jpg","link":"https://open.spotify.com/track/6520Uo9RHJw6gHaUDJcsPp?si=WmAsky2HQOaGMo5ofIFyHQ&utm_source=copy-link&sci=spotify%3Acard-config%3A2RgY8oSIFMzyWCimoe5i7V"},{"id":"my1up6u6sj1iu","title":"Quisiera verte un poco más","meta":"Salsa","audio":"media/15319c33c55f1eb5.mp3","cover":"media/7631fdbef2ca2152.jpg","link":""},{"id":"mxpj8902p7ar8","title":"NO TE VAYAS NUNCA","meta":"SALSA","audio":"media/87a81db31ec08aff.mp3","cover":"media/0e8a13efa474eb4d.jpg","link":"https://open.spotify.com/track/01m1XYIsMMf5e1KCTOnPy0?si=GjUMshlyS12BIlMkqrN9dw&utm_source=copy-link&sci=spotify%3Acard-config%3A0gMPKScMKoehZYzw7ElWD4"},{"id":"my1syvn4nhavm","title":"Quédate Conmigo","meta":"Bachata","audio":"media/8beb6314c730ef7a.mp3","cover":"media/211bb48497b786af.jpg","link":""},{"id":"mxpjncbqda1td","title":"Amante","meta":"SALSA","audio":"media/c5a56a63bda746d9.mp3","cover":"media/4c243d149962797e.jpg","link":"https://open.spotify.com/track/2KyV2lo7bWj6WTRAzvVO0L?si=YvHDCfDUTDGbyeNoTX-5nA&utm_source=copy-link&sci=spotify%3Acard-config%3A5Qj6HWqpy18NZhpAopG9vU"},{"id":"mxpkcppk73zeh","title":"Macará Tierra Querida","meta":"","audio":"media/1ae450fc7b874d49.mp3","cover":"media/95aaa57ec92d0372.jpg","link":"https://open.spotify.com/album/6bpuDF9AATO0TborZ1O5MK?si=er9jlREIQbuh9Yf9FY3k8Q&utm_source=copy-link&sci=spotify%3Acard-config%3A39VdDXYhXS04FN5dJgncbc"},{"id":"my1tovifg0vae","title":"Es que llegaste tu","meta":"Balada / Luis Ángel","audio":"media/e239e5283ce41bd2.mp3","cover":"media/58aaa2016a74c775.jpg","link":""},{"id":"my1t6b917llad","title":"Mentira","meta":"Balada /Buddy Richard","audio":"media/a303ef8d4312d1e5.mp3","cover":"media/e802a2a97c0c7a95.jpg","link":""},{"id":"mxpkewx0f18na","title":"Canción de Amor","meta":"Balada","audio":"media/ddaa991fb5180ebd.mp3","cover":"media/0b6df7d5d3e2115b.jpg","link":"https://open.spotify.com/track/4E1HbS3yxWDrZreh4ClJhD?si=uaTfhp-tQHqWt9F9351HJg&utm_source=copy-link&sci=spotify%3Acard-config%3A6E5fqHwwK4oIoLFHmOwBga"},{"id":"mxpjv91rf2ljl","title":"Perderme en ti","meta":"Balada","audio":"media/a38e37d1be2c0128.mp3","cover":"media/c95f172cfdcae62b.jpg","link":"https://open.spotify.com/track/6ym2ZaC9cZefRZToyQKIOm?si=mOobE1MZR5mlBlWZSgbQxQ&utm_source=copy-link&sci=spotify%3Acard-config%3A7NhJgWkkaI446YvthftPxN"},{"id":"mxpjiotu4odjd","title":"Tanto Tiempo Atras","meta":"BALADA","audio":"media/23884c88a0791d8c.mp3","cover":"media/e802a2a97c0c7a95.jpg","link":""},{"id":"mxpkkt14ozp3s","title":"No Te Dejaré de Amar","meta":"Balada","audio":"media/664f35029a82609f.mp3","cover":"media/f12b2a523b591205.jpg","link":""},{"id":"t2","title":"El Amante","meta":"Balada · Sencillo","cover":"img/retrato.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20El%20Amante"},{"id":"t3","title":"Perdóname","meta":"Balada · Sencillo","cover":"img/mar.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Perd%C3%B3name"},{"id":"t4","title":"Algo de Mí","meta":"EP","cover":"img/hero.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Algo%20de%20M%C3%AD"},{"id":"t5","title":"Boquita Venenosa","meta":"Cumbia · ft. Tauro Jr. · Video oficial","cover":"img/boquita.jpg","link":"https://www.youtube.com/results?search_query=Alex%20Molina%20Boquita%20Venenosa"},{"id":"t6","title":"Quisiera Verte Un Poco Más","meta":"Sencillo","cover":"img/quisiera.jpg","link":"https://open.spotify.com/search/Alex%20Molina%20Quisiera%20Verte%20Un%20Poco%20M%C3%A1s"},{"id":"t7","title":"Para que lo baile el Ecuador entero","meta":"Salsa · con Manantial Orquesta","cover":"img/manantial.jpg","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina"}],"photos":[{"id":"p1","src":"img/hero.jpg","cap":"25 años de trayectoria musical"},{"id":"p2","src":"img/manantial.jpg","cap":"Manantial Orquesta x Alex Molina"},{"id":"p3","src":"img/boquita.jpg","cap":"Boquita Venenosa ft. Tauro Jr."},{"id":"p4","src":"img/quisiera.jpg","cap":"Quisiera Verte Un Poco Más"},{"id":"p5","src":"img/retrato.jpg","cap":"Retrato de estudio"},{"id":"p6","src":"img/mar.jpg","cap":"Frente al mar"}],"events":[],"premieres":[{"id":"mxnzl8rjhl4hd","cover":"media/334da4f997336d37.jpg","audio":null,"title":"Mix María Cristina /Daniela Alex Molina & Orquesta Manantial","kind":"Sencillo","date":"2026-12-18","time":"18:00","desc":"","yt":"","sp":"","pre":"","feat":true,"at":1797634800000}],"bio":"Alex Molina es un cantautor ecuatoriano con 25 años de trayectoria artística, reconocido por una propuesta musical versátil que combina la balada romántica, el sabor de la salsa y el ritmo festivo de la cumbia.\n\nSu carrera se ha construido sobre una identidad propia: la de un intérprete y compositor que escribe la mayor parte de sus propios temas, entregando en cada presentación autenticidad y cercanía con el público.\n\nHa grabado y producido varios sencillos y producciones —entre ellas “Perderme en Ti”, “El Amante”, “Perdóname” y el EP “Algo de Mí”— disponibles en Spotify y Apple. Su repertorio incluye también un tributo artístico a Emanuel, homenajeando a uno de los referentes de la balada latinoamericana.\n\nSe presenta como solista con voz y guitarra o con agrupación musical completa, y ha colaborado con orquestas reconocidas a nivel nacional como Manantial Orquesta, Falconi Jr. Orquesta y Tauro Jr.","heroImg":"media/3a5baa3884beec90.jpg","bioImg":"img/retrato.jpg","heroPos":"50% 50%","hero":{"tag":"Cantautor · Guitarrista · Intérprete — artista ecuatoriano","num":"25","numTxt":"años de trayectoria musical","genres":"Balada, Salsa, Cumbia."},"facts":[["25 años","de trayectoria a nivel nacional"],["Compositor","de la mayor parte de su repertorio"],["Colaboraciones","Manantial Orquesta, Falconi Jr., Tauro Jr."],["Sello","Villamusic Recording"]],"set":{"whatsapp":"593990674901","waMsg":"Hola Alex, te escribo desde tu página.","waChannel":"","email":"alexmolinasenagua@gmail.com","tiktok":"https://www.tiktok.com/@alexmolinaartista","facebook":"https://www.facebook.com/share/1HTmXyLERT/","instagram":"https://www.instagram.com/alex.molina.c?dmpr=MTIxcno3NW1mc2d1Zg==","youtube":"https://youtube.com/@alexmolina1979?si=eSgb0Vww1tNEdkT7","spotify":"https://open.spotify.com/artist/6yjhtjjt2Q5tFYwc4AN3xw?si=Qeoagr6_SCWRlHqveCXsJg&utm_source=copy-link&sci=spotify%3Acard-config%3A3kqaQo0fp1afkO0VrIt3j9","applemusic":"","site":"https://alexmolinasenagua-glitch.github.io/alexmolina/","cid":"am0vuezccdzn8a","showVisits":true},"videos":[{"id":"v1","title":"Boquita Venenosa ft. Tauro Jr.","desc":"Video oficial","link":"https://www.youtube.com/results?search_query=Alex%20Molina%20Boquita%20Venenosa","cover":"img/boquita.jpg","feat":true},{"id":"v2","title":"Para que lo baile el Ecuador entero","desc":"Con Manantial Orquesta","link":"https://www.youtube.com/results?search_query=Manantial%20Orquesta%20Alex%20Molina","cover":"img/manantial.jpg"}],"pubAt":1798134372782,"interviews":[],"pub":true}</script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -767,6 +872,7 @@ Se presenta como solista con voz y guitarra o con agrupación musical completa, 
  heroImg:'img/hero-retrato.jpg', bioImg:'img/retrato.jpg', heroPos:'50% 15%',
  hero:{tag:'Cantautor · Guitarrista · Intérprete — artista ecuatoriano',num:'25',numTxt:'años de trayectoria musical',genres:'Balada, Salsa, Cumbia, Tributo a Emanuel'},
  facts:[['25 años','de trayectoria a nivel nacional'],['Compositor','de la mayor parte de su repertorio'],['Colaboraciones','Manantial Orquesta, Falconi Jr., Tauro Jr.'],['Sello','Fusion Music Records / GM Records']],
+ interviews:[],
  set:{pin:'2525',whatsapp:'',waMsg:'Hola Alex, te escribo desde tu página.',waChannel:'',email:'',tiktok:'https://www.tiktok.com/@alexmolinaartista',facebook:'',instagram:'',youtube:'',spotify:'',applemusic:'',site:''}
 };
 const SOC=[['tiktok','TikTok'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['spotify','Spotify'],['applemusic','Apple Music']];
@@ -789,8 +895,9 @@ function render(){
  $('#facts').innerHTML=S.facts.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
  $('#tracks').innerHTML=S.tracks.map((t,i)=>`<li data-i="${i}" class="${i===cur?'on':''}">
   <img src="${esc(src(t.cover)||'img/hero.jpg')}" alt="" loading="lazy">
-  <div><h3>${esc(t.title)}${t.audio?'':'<span class="pill">en plataformas</span>'}</h3><div class="meta">${esc(t.meta)}</div></div>
+  <div><h3>${esc(t.title)}${t.audio?'':'<span class="pill">en plataformas</span>'}</h3><div class="meta">${esc(t.meta)}</div><span class="tc" data-tc="${esc(t.id)}"></span></div>
   <div class="acts">${t.link?`<a class="btn" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="Abrir en plataforma" data-stop><svg class="i"><use href="#i-link"/></svg></a>`:''}
+  ${t.audio&&t.dl!==false?`<button type="button" data-tdl="${i}" aria-label="Descargar canción"><svg class="i"><use href="#i-dl"/></svg></button>`:''}
   <button type="button" data-share="t${i}" aria-label="Compartir"><svg class="i"><use href="#i-share"/></svg></button>
   <button type="button" class="adm" data-tedit="${i}" aria-label="Editar canción"><svg class="i"><use href="#i-edit"/></svg></button>
   ${i?`<button type="button" class="adm" data-up="tracks:${i}" aria-label="Subir en la lista">↑</button>`:''}
@@ -813,7 +920,7 @@ function render(){
  $('#footContact').innerHTML=[st.whatsapp&&'WhatsApp: '+esc(st.whatsapp),st.email&&esc(st.email)].filter(Boolean).join(' · ')||'Contrataciones: usa el formulario de cotización';
  $('#qMail').style.display=st.email?'':'none';
  renderPrem();
- renderVideos();renderWa();renderVisits();
+ renderVideos();renderWa();renderVisits();renderInts();renderTC();
  promoOpts();
  const sp=$('#sharePage');if(S.set.site&&window.qrcode){sp.hidden=false;$('#pageQR').innerHTML=qrSvg(S.set.site)}else sp.hidden=true;
 }
@@ -985,7 +1092,7 @@ document.addEventListener('click',e=>{const n=e.target.closest('[data-net]');if(
  const u={wa:'https://wa.me/?text='+m,fb:L?'https://www.facebook.com/sharer/sharer.php?u='+U+'&quote='+m:'',x:'https://twitter.com/intent/tweet?text='+m,tg:'https://t.me/share/url?url='+U+'&text='+m}[n.dataset.net];
  if(!u){copy($('#spMsg').value);toast('Facebook necesita un enlace; el mensaje se copió');return}openX(u)});
 function playPrem(id){const p=S.premieres.find(x=>x.id===id);if(!p||!p.audio)return;cur=-1;$$('#tracks li').forEach(li=>li.classList.remove('on'));
- $('#nowCover').src=src(p.cover)||src(S.heroImg);$('#nowTitle').textContent=p.title;$('#nowMeta').textContent=(isOut(p)?'':'Adelanto · ')+p.kind;au.src=src(p.audio);au.play().catch(()=>{});toast('Reproduciendo: '+p.title)}
+ $('#nowCover').src=src(p.cover)||src(S.heroImg);$('#nowTitle').textContent=p.title;$('#nowMeta').textContent=(isOut(p)?'':'Adelanto · ')+p.kind;au.src=src(p.audio);au.play().catch(()=>{});ttFill({title:p.title,meta:p.kind,cover:p.cover||S.heroImg,audio:p.audio,dl:false});openTT()}
 
 /* ---------- player ---------- */
 const au=$('#audio');
@@ -994,18 +1101,75 @@ function pick(i,play=true){
  const t=S.tracks[i];if(!t)return;cur=i;
  $('#nowCover').src=src(t.cover)||'img/hero.jpg';$('#nowTitle').textContent=t.title;$('#nowMeta').textContent=t.meta||'Alex Molina';
  $$('#tracks li').forEach(li=>li.classList.toggle('on',+li.dataset.i===i));
- if(t.audio){au.src=src(t.audio);if(play)au.play().catch(()=>{})}
+ ttFill(t);
+ if(t.audio){au.src=src(t.audio);if(play){au.play().catch(()=>{});openTT()}}
  else{au.removeAttribute('src');au.load();setPP(false);if(play&&t.link){toast('Esta canción está en plataformas digitales');openX(t.link)}}
 }
 const setPP=on=>{$('#bPlay').innerHTML=`<svg class="i" style="width:24px;height:24px"><use href="#i-${on?'pause':'play'}"/></svg>`;$('#bPlay').setAttribute('aria-label',on?'Pausar':'Reproducir')};
-au.onplay=()=>setPP(true);au.onpause=()=>setPP(false);
-au.ontimeupdate=()=>{$('#barFill').style.width=(au.currentTime/au.duration*100||0)+'%';$('#tCur').textContent=fmt(au.currentTime);$('#tDur').textContent=fmt(au.duration)};
+au.onplay=()=>{setPP(true);ttState()};au.onpause=()=>{setPP(false);ttState()};
+au.ontimeupdate=()=>{$('#barFill').style.width=(au.currentTime/au.duration*100||0)+'%';$('#tCur').textContent=fmt(au.currentTime);$('#tDur').textContent=fmt(au.duration);ttTime();countPlay()};
+au.onloadedmetadata=()=>{ttTicks();ttTime()};
 au.onended=()=>step(1);
 const step=d=>{const n=S.tracks.length;if(!n)return;let i=cur;for(let k=0;k<n;k++){i=(i+d+n)%n;if(S.tracks[i].audio)return pick(i)}pick((cur+d+n)%n,false)};
 $('#bPlay').onclick=()=>{if(!au.src){const i=S.tracks.findIndex(t=>t.audio);return i<0?toast('Sube tus MP3 en Modo artista para reproducir aquí'):pick(i)}au.paused?au.play().catch(()=>{}):au.pause()};
 $('#bPrev').onclick=()=>step(-1);$('#bNext').onclick=()=>step(1);
 $('#bar').onclick=e=>{if(au.duration){const r=e.currentTarget.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}};
 $('#bar').onkeydown=e=>{if(e.key==='ArrowRight')au.currentTime+=5;if(e.key==='ArrowLeft')au.currentTime-=5};
+
+/* ---------- tocadiscos ---------- */
+const f2=s=>isFinite(s)&&s>=0?String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'):'00:00';
+function ttFill(t){if(!t)return;const cv=src(t.cover)||'img/hero.jpg';$('#ttCover').src=cv;$('#ttLabel').src=cv;$('#ttTitle').textContent=t.title;$('#ttArtist').textContent=t.meta||'Alex Molina';
+ $('#ttDl').style.display=(t.audio&&t.dl!==false)?'':'none';ttTicks();ttTime();renderTC()}
+function openTT(){const d=$('#dTt');if(!d.open){d.showModal();}ttState();waveLoop()}
+function ttState(){const d=$('#dTt');d.classList.toggle('on',!au.paused&&!!au.src);$('#ttLed').textContent=au.paused?'PAUSA':'PLAY';$('#ttPlay').innerHTML=`<svg class="i" style="width:26px;height:26px"><use href="#i-${au.paused?'play':'pause'}"/></svg>`;$('#ttPlay').setAttribute('aria-label',au.paused?'Reproducir':'Pausar');if(!au.paused){initWave();waveLoop()}}
+function ttTime(){const c=au.currentTime||0,d=au.duration||0;$('#ttCur').textContent=f2(c);$('#ttDur').textContent=f2(d);$('#ttFill').style.width=(d?c/d*100:0)+'%';$('#ttTimer').textContent=f2(c)+' / -'+f2(Math.max(0,d-c))}
+function ttTicks(){const d=au.duration;const el=$('#ttTicks');if(!isFinite(d)||!d){el.innerHTML='';return}const step=d>600?120:60;let h='';for(let t=0;t<=d;t+=step)h+=`<span style="left:${t/d*100}%">${f2(t)}</span>`;el.innerHTML=h}
+$('#ttPlay').onclick=()=>$('#bPlay').click();$('#ttPrev').onclick=()=>step(-1);$('#ttNext').onclick=()=>step(1);
+$('#ttOpen').onclick=()=>{if(cur<0||!S.tracks[cur]||!S.tracks[cur].audio){const i=S.tracks.findIndex(t=>t.audio);if(i<0)return toast('Sube tus MP3 en Modo artista para usar el tocadiscos');return pick(i)}ttFill(S.tracks[cur]);openTT()};
+$('#ttSeek').onclick=e=>{if(au.duration){const r=e.currentTarget.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration}};
+$('#ttSeek').onkeydown=e=>{if(e.key==='ArrowRight')au.currentTime+=5;if(e.key==='ArrowLeft')au.currentTime-=5};
+$$('[data-rpm]').forEach(b=>b.onclick=()=>{$$('[data-rpm]').forEach(x=>x.classList.toggle('sel',x===b));$('#dTt').classList.toggle('s45',b.dataset.rpm==='45')});
+$('#ttDl').onclick=()=>{if(cur>=0)dlTrack(cur)};$('#ttShare').onclick=()=>{if(cur>=0)share('t'+cur)};
+let actx=null,anl=null,wbuf=null,wRun=false;
+function initWave(){if(anl||actx===false)return;try{const s=au.currentSrc||au.src;if(!(s.startsWith('blob:')||s.startsWith(location.origin)))return;const C=window.AudioContext||window.webkitAudioContext;actx=new C();const n=actx.createMediaElementSource(au);anl=actx.createAnalyser();anl.fftSize=1024;n.connect(anl);anl.connect(actx.destination);wbuf=new Uint8Array(anl.fftSize)}catch(e){actx=false;anl=null}
+ if(actx&&actx.state==='suspended')actx.resume().catch(()=>{})}
+function waveLoop(){if(wRun)return;wRun=true;const cv=$('#ttWave'),g=cv.getContext('2d');let ph=0;
+ const draw=()=>{if(!$('#dTt').open){wRun=false;g.clearRect(0,0,cv.width,cv.height);return}
+  const W=cv.width,H=cv.height,m=H/2;g.clearRect(0,0,W,H);const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'#b8862b');grd.addColorStop(.5,'#f2cf74');grd.addColorStop(1,'#b8862b');g.strokeStyle=grd;g.lineWidth=3;g.beginPath();
+  const playing=!au.paused;ph+=.12;
+  if(anl&&playing){anl.getByteTimeDomainData(wbuf);const n=wbuf.length;for(let i=0;i<n;i++){const x=i/(n-1)*W,y=m+(wbuf[i]-128)/128*m*1.6;i?g.lineTo(x,y):g.moveTo(x,y)}}
+  else for(let x=0;x<=W;x+=6){const a=playing?(.35+.25*Math.sin(ph*.7))*m:2;const y=m+Math.sin(x/22+ph)*a*Math.sin(x/W*Math.PI)+(playing?Math.sin(x/7-ph*2)*a*.3:0);x?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();requestAnimationFrame(draw)};requestAnimationFrame(draw)}
+
+/* ---------- descargas y contadores ---------- */
+const ckey=x=>String(x).replace(/[^A-Za-z0-9_-]/g,'').slice(0,24);
+const TC={};let tcLoaded=false;
+const isPubP=()=>document.body.classList.contains('pub');
+const tcShow=()=>!!S.set.cid&&(S.set.showVisits!==false||AA||document.body.classList.contains('admin'));
+function renderTC(){$$('[data-tc]').forEach(el=>{const c=TC[el.dataset.tc];const t=S.tracks.find(x=>x.id===el.dataset.tc);el.textContent=tcShow()&&c&&t&&t.audio?`▶ ${fmtN(c.p)} reproducciones${t.dl!==false?' · ⬇ '+fmtN(c.d)+' descargas':''}`:''});
+ const t=S.tracks[cur],c=t&&TC[t.id];$('#ttCount').textContent=tcShow()&&c?`▶ ${fmtN(c.p)} reproducciones · ⬇ ${fmtN(c.d)} descargas`:''}
+async function loadTC(){if(!S.set.cid)return;const id=ckey(S.set.cid);const ts=S.tracks.filter(t=>t.audio);
+ await Promise.all(ts.map(async t=>{const k=ckey(t.id);try{const [p,d]=await Promise.all([cnt('get',id+'-p-'+k),cnt('get',id+'-d-'+k)]);TC[t.id]={p,d}}catch(e){}}));tcLoaded=true;renderTC()}
+const played=new Set();
+function countPlay(){const t=S.tracks[cur];if(!t||played.has(t.id)||au.currentTime<5)return;played.add(t.id);
+ let seen=[];try{seen=JSON.parse(sessionStorage.getItem('amp')||'[]')}catch(e){}if(seen.includes(t.id)||!isPubP()||!S.set.cid)return;seen.push(t.id);try{sessionStorage.setItem('amp',JSON.stringify(seen))}catch(e){}
+ const id=ckey(S.set.cid);cnt('hit',id+'-p-'+ckey(t.id)).then(v=>{TC[t.id]={...(TC[t.id]||{d:0}),p:v};renderTC()}).catch(()=>{});cnt('hit',id+'-plays').catch(()=>{})}
+async function dlTrack(i){const t=S.tracks[i];if(!t||!t.audio)return;if(t.dl===false)return toast('Esta canción no está disponible para descargar');
+ const b=await toBlob(t.audio).catch(()=>null);const ext=(b&&EXT[b.type])||'mp3',name=('Alex Molina - '+t.title).replace(/[\\/:*?"<>|]+/g,'')+'.'+ext;
+ if(AA){if(!b)return toast('No se pudo preparar la canción');toast('Descargando «'+t.title+'»…');AA.saveFile(name,b.type||'audio/mpeg',await b64of(b))}
+ else{const a=document.createElement('a');a.href=b?URL.createObjectURL(b):src(t.audio);a.download=name;document.body.append(a);a.click();a.remove();toast('Descargando «'+t.title+'» 🎶');if(b)setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+ if(isPubP()&&S.set.cid){const id=ckey(S.set.cid);cnt('hit',id+'-d-'+ckey(t.id)).then(v=>{TC[t.id]={...(TC[t.id]||{p:0}),d:v};renderTC()}).catch(()=>{});cnt('hit',id+'-dls').catch(()=>{})}}
+
+/* ---------- entrevistas ---------- */
+let editInt=null;
+const fmtD=d=>{try{return new Date(d+'T12:00').toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+function renderInts(){const L=[...(S.interviews||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('#igrid').innerHTML=L.map(x=>`<article class="icard" data-int="${esc(x.id)}"><img src="${esc(src(x.src))}" alt="${esc(x.title||'Entrevista a Alex Molina')}" loading="lazy"><div><h3>${esc(x.title||'Entrevista')}</h3>${x.date?`<span class="meta">${esc(fmtD(x.date))}</span>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}
+  <div class="acts">${x.link?`<a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener" data-xlink><svg class="i"><use href="#i-link"/></svg>Ver entrevista</a>`:''}<button type="button" data-share="i${esc(x.id)}" aria-label="Compartir"><svg class="i"><use href="#i-share"/></svg></button><button type="button" class="adm" data-iedit="${esc(x.id)}" aria-label="Editar"><svg class="i"><use href="#i-edit"/></svg></button><button type="button" class="adm" data-del="interviews:${esc(x.id)}" aria-label="Eliminar" style="border-color:var(--ec3)"><svg class="i"><use href="#i-x"/></svg></button></div></div></article>`).join('')||'<div class="empty">Pronto compartiremos fotos de entrevistas en radio, televisión y prensa.</div>'}
+$('#fInt').onsubmit=async e=>{const f=$('#iFile').files[0];const v={title:$('#iTitle').value.trim(),date:$('#iDate').value,note:$('#iNote').value.trim(),link:fixU($('#iLink').value)};
+ if(editInt){const x=S.interviews.find(y=>y.id===editInt);Object.assign(x,v);if(f)x.src=await shrink(f);save();render();toast('Entrevista actualizada ✓');return}
+ if(!f){e.preventDefault();toast('Elige la foto de la entrevista');return}
+ S.interviews.unshift({id:uid(),src:await shrink(f),...v});save();render();toast('Entrevista agregada ✓')};
 
 /* ---------- sharing ---------- */
 const pageUrl=()=>S.set.site||location.href.split('#')[0];
@@ -1016,6 +1180,7 @@ function shareText(k){
  if(k[0]==='e'){const e=S.events.find(x=>x.id===k.slice(1));if(!e)return '';const d=new Date(e.date+'T00:00').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'});return `📅 ${e.title} — Alex Molina en vivo. ${d}${e.time?', '+e.time:''} en ${e.place}. ¡No te lo pierdas!`}
  if(k[0]==='v'){const v=(S.videos||[]).find(x=>x.id===k.slice(1));if(!v)return '';const L=v.link&&!/results\?search_query/.test(v.link)?v.link:(pubBase()?pubBase()+'#video-'+v.id:'');return `🎬 Mira “${v.title}” de Alex Molina${v.desc?' — '+v.desc:''}.${L?'\n👉 '+L:''}`}
  if(k[0]==='r'){const p=S.premieres.find(x=>x.id===k.slice(1));return p?premMsg(p).split('\n\n')[0]:''}
+ if(k[0]==='i'){const x=(S.interviews||[]).find(y=>y.id===k.slice(1));return `🎙️ Alex Molina en ${x?.title||'entrevista'}${x?.link?'\n👉 '+x.link:''}`}
  if(k[0]==='p'){const p=S.photos.find(x=>x.id===k.slice(1));return `📸 ${p?.cap||'Alex Molina'} — Alex Molina, artista ecuatoriano.`}
  return '';
 }
@@ -1063,17 +1228,20 @@ $('#adminBtn').onclick=()=>{if(document.body.classList.contains('admin'))return 
 $('#fPin').onsubmit=e=>{if($('#pin').value.trim()!==String(S.set.pin)){e.preventDefault();$('#pinErr').textContent='PIN incorrecto';return}setAdmin(true);toast('Modo artista activado: ya puedes subir y editar')};
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
- const o=e.target.closest('[data-open]');if(o){e.preventDefault();const d=$('#'+o.dataset.open);d.querySelector('form')?.reset();if(o.dataset.open==='dEvent'){editing=null;$('#evHead').textContent='Nuevo evento'}if(o.dataset.open==='dPrem'){editPrem=null;$('#prHead').textContent='Nuevo estreno'}if(o.dataset.open==='dPub')openPub();if(o.dataset.open==='dWa'){openWa();return}if(o.dataset.open==='dVidE'){editVid=null;$('#vdHead').textContent='Agregar video'}if(o.dataset.open==='dTrack'){editTrack=null;$('#trHead').textContent='Subir canción'}if(o.dataset.open==='dBio'){$('#bTxt').value=S.bio;$('#bFacts').value=S.facts.map(f=>f.join(' | ')).join('\n')}if(o.dataset.open==='dHero'){$('#hTag').value=S.hero.tag;$('#hNum').value=S.hero.num;$('#hNumTxt').value=S.hero.numTxt;$('#hGen').value=S.hero.genres;$('#hPos').value=S.heroPos||'50% 15%'}if(o.dataset.open==='dSet')fillSet();d.showModal();return}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();const d=$('#'+o.dataset.open);d.querySelector('form')?.reset();if(o.dataset.open==='dEvent'){editing=null;$('#evHead').textContent='Nuevo evento'}if(o.dataset.open==='dPrem'){editPrem=null;$('#prHead').textContent='Nuevo estreno'}if(o.dataset.open==='dPub')openPub();if(o.dataset.open==='dWa'){openWa();return}if(o.dataset.open==='dVidE'){editVid=null;$('#vdHead').textContent='Agregar video'}if(o.dataset.open==='dTrack'){editTrack=null;$('#trHead').textContent='Subir canción'}if(o.dataset.open==='dInt'){editInt=null;$('#inHead').textContent='Agregar entrevista'}if(o.dataset.open==='dBio'){$('#bTxt').value=S.bio;$('#bFacts').value=S.facts.map(f=>f.join(' | ')).join('\n')}if(o.dataset.open==='dHero'){$('#hTag').value=S.hero.tag;$('#hNum').value=S.hero.num;$('#hNumTxt').value=S.hero.numTxt;$('#hGen').value=S.hero.genres;$('#hPos').value=S.heroPos||'50% 15%'}if(o.dataset.open==='dSet')fillSet();d.showModal();return}
  const sh=e.target.closest('[data-share]');if(sh){e.stopPropagation();share(sh.dataset.share);return}
  const dl=e.target.closest('[data-del]');if(dl){e.stopPropagation();const[k,id]=dl.dataset.del.split(':');const i=S[k].findIndex(x=>x.id===id);if(i<0)return;const [gone]=S[k].splice(i,1);if(k==='tracks'&&i===cur){au.pause();cur=-1}save();render();undo(k,i,gone);return}
  const ps=e.target.closest('[data-pshare]');if(ps){openPremShare(ps.dataset.pshare);return}
  const pp=e.target.closest('[data-pplay]');if(pp){playPrem(pp.dataset.pplay);return}
  const pe2=e.target.closest('[data-pedit2]');if(pe2){const p=S.premieres.find(x=>x.id===pe2.dataset.pedit2);editPrem=p.id;$('#fPrem').reset();$('#prHead').textContent='Editar estreno';$('#rTitle').value=p.title;$('#rKind').value=p.kind;$('#rDate').value=p.date;$('#rTime').value=p.time||'';$('#rDesc').value=p.desc||'';$('#rYt').value=p.yt||'';$('#rSp').value=p.sp||'';$('#rPre').value=p.pre||'';$('#rFeat').checked=!!p.feat;$('#dPrem').showModal();return}
  const ex=e.target.closest('[data-export]');if(ex){exportSite();return}
- const te=e.target.closest('[data-tedit]');if(te){e.stopPropagation();const t=S.tracks[+te.dataset.tedit];editTrack=t.id;$('#fTrack').reset();$('#trHead').textContent='Editar canción';$('#tTitle').value=t.title;$('#tMeta').value=t.meta||'';$('#tLink').value=t.link||'';$('#dTrack').showModal();return}
+ const te=e.target.closest('[data-tedit]');if(te){e.stopPropagation();const t=S.tracks[+te.dataset.tedit];editTrack=t.id;$('#fTrack').reset();$('#trHead').textContent='Editar canción';$('#tTitle').value=t.title;$('#tMeta').value=t.meta||'';$('#tLink').value=t.link||'';$('#tDl').checked=t.dl!==false;$('#dTrack').showModal();return}
  const upb=e.target.closest('[data-up]');if(upb){e.stopPropagation();const[k,i]=upb.dataset.up.split(':');const n=+i;[S[k][n-1],S[k][n]]=[S[k][n],S[k][n-1]];cur=-1;save();render();return}
  const pe=e.target.closest('[data-pedit]');if(pe){e.stopPropagation();const ph=S.photos.find(x=>x.id===pe.dataset.pedit);editPhoto=ph.id;$('#fPhoto').reset();$('#phPrev').src=src(ph.src);$('#phCap').value=ph.cap||'';$('#dPhoto').showModal();return}
  const ed=e.target.closest('[data-edit]');if(ed){const ev=S.events.find(x=>x.id===ed.dataset.edit);editing=ev.id;$('#evHead').textContent='Editar evento';$('#eTitle').value=ev.title;$('#eDate').value=ev.date;$('#eTime').value=ev.time||'';$('#ePlace').value=ev.place;$('#eLink').value=ev.link||'';$('#dEvent').showModal();return}
+ const tdl=e.target.closest('[data-tdl]');if(tdl){e.stopPropagation();dlTrack(+tdl.dataset.tdl);return}
+ const ie=e.target.closest('[data-iedit]');if(ie){e.stopPropagation();const x=S.interviews.find(y=>y.id===ie.dataset.iedit);editInt=x.id;$('#fInt').reset();$('#inHead').textContent='Editar entrevista';$('#iTitle').value=x.title||'';$('#iDate').value=x.date||'';$('#iNote').value=x.note||'';$('#iLink').value=x.link||'';$('#dInt').showModal();return}
+ const ic=e.target.closest('.icard');if(ic&&!e.target.closest('a,button')){const x=S.interviews.find(y=>y.id===ic.dataset.int);if(x){$('#lbImg').src=src(x.src);$('#lbCap').textContent=[x.title,x.date&&fmtD(x.date),x.note].filter(Boolean).join(' · ');$('#lbShare').onclick=()=>share('i'+x.id);$('#lb').showModal()}return}
  if(e.target.closest('[data-stop]'))return;
  const li=e.target.closest('#tracks li');if(li){pick(+li.dataset.i);return}
  const f=e.target.closest('#grid figure');if(f){const p=S.photos.find(x=>x.id===f.dataset.ph);$('#lbImg').src=src(p.src);$('#lbCap').textContent=p.cap||'';$('#lbShare').onclick=()=>share('p'+p.id);$('#lb').showModal()}
@@ -1090,9 +1258,9 @@ $('#fPrem').onsubmit=async()=>{const d={title:$('#rTitle').value.trim(),kind:$('
 $('#fPub').onsubmit=e=>{e.preventDefault();let u=fixU($('#pubUrl').value);S.set.site=u;save();render();openPub();toast(u?'Dirección guardada ✓':'Dirección borrada')};
 $('#openDrop').onclick=()=>openX('https://app.netlify.com/drop');
 $('#fTrack').onsubmit=async e=>{const f=$('#tFile').files[0],c=$('#tCover').files[0],l=fixU($('#tLink').value);
- if(editTrack){const t=S.tracks.find(x=>x.id===editTrack);t.title=$('#tTitle').value.trim();t.meta=$('#tMeta').value.trim();t.link=l;if(f)t.audio=await smallAudio(f,t.title);if(c)t.cover=await shrink(c);cur=-1;save();render();toast('Canción actualizada ✓');return}
+ if(editTrack){const t=S.tracks.find(x=>x.id===editTrack);t.dl=$('#tDl').checked;t.title=$('#tTitle').value.trim();t.meta=$('#tMeta').value.trim();t.link=l;if(f)t.audio=await smallAudio(f,t.title);if(c)t.cover=await shrink(c);cur=-1;save();render();toast('Canción actualizada ✓');return}
  if(!f&&!l){e.preventDefault();toast('Sube un MP3 o pega un enlace');return}
- S.tracks.unshift({id:uid(),title:$('#tTitle').value.trim(),meta:$('#tMeta').value.trim(),audio:f?await smallAudio(f,$('#tTitle').value.trim()):null,cover:c?await shrink(c):'img/hero.jpg',link:l});cur=-1;save();render();toast('Canción publicada ✓')};
+ S.tracks.unshift({id:uid(),title:$('#tTitle').value.trim(),meta:$('#tMeta').value.trim(),audio:f?await smallAudio(f,$('#tTitle').value.trim()):null,cover:c?await shrink(c):'img/hero.jpg',link:l,dl:$('#tDl').checked});cur=-1;save();render();toast('Canción publicada ✓')};
 let editing=null;
 $('#fEvent').onsubmit=()=>{const d={title:$('#eTitle').value.trim(),date:$('#eDate').value,time:$('#eTime').value,place:$('#ePlace').value.trim(),link:fixU($('#eLink').value)};
  if(editing)Object.assign(S.events.find(x=>x.id===editing),d);else S.events.push({id:uid(),...d});save();render();toast('Evento guardado ✓')};
@@ -1110,7 +1278,8 @@ const shrink=f=>new Promise(ok=>{const im=new Image();im.onload=()=>{const m=140
 
 /* ---------- backup / export ---------- */
 const toData=x=>typeof x==='string'&&!x.startsWith('img/')?Promise.resolve(x):(typeof x==='string'?fetch(x).then(r=>r.blob()):Promise.resolve(x)).then(b=>b?new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}):null).catch(()=>x);
-async function packed(){const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],videos:[]}));o.v=S.v;
+async function packed(){const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],videos:[],interviews:[]}));o.v=S.v;
+ o.interviews=await Promise.all((S.interviews||[]).map(async x=>({...x,src:await toData(x.src)})));
  o.tracks=await Promise.all(S.tracks.map(async t=>({...t,audio:t.audio?await toData(t.audio):null,cover:await toData(t.cover)})));
  o.photos=await Promise.all(S.photos.map(async p=>({...p,src:await toData(p.src)})));
  o.videos=await Promise.all((S.videos||[]).map(async v=>({...v,file:v.file?await toData(v.file):null,cover:v.cover?await toData(v.cover):null})));
@@ -1190,11 +1359,12 @@ const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':
 async function buildSite(base,warn){
  const files=new Map(),add=(path,blob)=>files.set(path,blob);
  const put=async x=>{if(!x)return x;if(typeof x==='string'&&x.startsWith('img/'))return x;const b=await toBlob(x).catch(()=>null);if(!b)return null;if(b.size>40*MB){warn&&warn('⚠ Se omitió un archivo de '+(b.size/MB).toFixed(0)+' MB: es demasiado grande para GitHub (máx. 40 MB).');return null}const sh=await gitSha(b);const path='media/'+sh.slice(0,16)+'.'+(EXT[b.type]||(b.type.startsWith('audio')?'mp3':'jpg'));add(path,b);return path};
- const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],premieres:[],videos:[]}));o.v=S.v;o.pub=true;delete o.set.pin;o.set.site=base;
+ const o=JSON.parse(JSON.stringify({...S,tracks:[],photos:[],premieres:[],videos:[],interviews:[]}));o.v=S.v;o.pub=true;delete o.set.pin;o.set.site=base;
  o.tracks=[];for(const t of S.tracks)o.tracks.push({...t,audio:await put(t.audio),cover:await put(t.cover)});
  o.photos=[];for(const x of S.photos)o.photos.push({...x,src:await put(x.src)});
  o.premieres=[];for(const x of S.premieres||[])o.premieres.push({...x,cover:await put(x.cover),audio:await put(x.audio)});
  o.videos=[];for(const x of S.videos||[]){const fp=await put(x.file);if(x.file&&!fp&&!x.link)continue;o.videos.push({...x,file:fp,cover:await put(x.cover)})}
+ o.interviews=[];for(const x of S.interviews||[]){const sp=await put(x.src);if(sp)o.interviews.push({...x,src:sp})}
  o.heroImg=await put(S.heroImg);o.bioImg=await put(S.bioImg);
  for(const f of ['img/hero.jpg','img/hero-retrato.jpg','img/boquita.jpg','img/manantial.jpg','img/quisiera.jpg','img/retrato.jpg','img/mar.jpg','img/icon-192.png','img/icon-512.png','js/qrcode.js','manifest.json','sw.js']){const b=await toBlob(f).catch(()=>null);if(b)add(f,b)}
  const hero=typeof o.heroImg==='string'?o.heroImg:'img/hero.jpg';
@@ -1247,7 +1417,7 @@ function renderVisits(){const adm=document.body.classList.contains('admin'),pub=
  const bar=$('#vbar'),show=!!S.set.cid&&(AA||adm||(pub&&S.set.showVisits!==false&&visitsN!=null));bar.hidden=!show;
  if(show){$('#vbarN').textContent=visitsN==null?'…':txt;$('#vbarS').textContent=pub?'':(!S.set.site?'· publica para contar':visitsErr?'· sin conexión':'')}}
 let visitsErr=false;
-async function refreshVisits(){if(!S.set.cid||document.body.classList.contains('pub'))return;try{visitsN=await cnt('get',S.set.cid);visitsErr=false}catch(e){visitsErr=true;if(visitsN==null)visitsN=0}renderVisits()}
+async function refreshVisits(){if(!S.set.cid)return;loadTC();if(document.body.classList.contains('pub'))return;try{visitsN=await cnt('get',S.set.cid);visitsErr=false}catch(e){visitsErr=true;if(visitsN==null)visitsN=0}renderVisits()}
 $('#vbar').onclick=()=>{if(document.body.classList.contains('pub'))return;if(document.body.classList.contains('admin'))return openPub();toast(S.set.site?'Visitas a tu página publicada. Entra al Modo artista y toca «Publicar» para ver el detalle.':'Las visitas se cuentan cuando publicas tu página. Entra al Modo artista → Publicar.')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisits()});
 async function countVisit(){const id=S.set.cid;if(!id)return;
@@ -1257,7 +1427,7 @@ async function countVisit(){const id=S.set.cid;if(!id)return;
 async function loadStats(){const id=S.set.cid,box=$('#vStats');box.hidden=!S.set.site||!id;if(box.hidden)return;
  $('#vNote').textContent='Leyendo el contador…';
  try{const days=[...Array(7)].map((_,i)=>ecDay(6-i));
-  const [tot,mon,...ds]=await Promise.all([cnt('get',id),cnt('get',id+'-m'+ecDay().slice(0,6)),...days.map(d=>cnt('get',id+'-'+d))]);
+  const [tot,mon,pl,dls,...ds]=await Promise.all([cnt('get',id),cnt('get',id+'-m'+ecDay().slice(0,6)),cnt('get',ckey(id)+'-plays'),cnt('get',ckey(id)+'-dls'),...days.map(d=>cnt('get',id+'-'+d))]);$('#vPl').textContent=fmtN(pl);$('#vDl').textContent=fmtN(dls);loadTC();
   visitsN=tot;renderVisits();$('#vTot').textContent=fmtN(tot);$('#vMon').textContent=fmtN(mon);$('#vDay').textContent=fmtN(ds[6]);
   const mx=Math.max(1,...ds),W=['dom','lun','mar','mié','jue','vie','sáb'];
   $('#vBars').innerHTML=ds.map((v,i)=>{const d=days[i],wd=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6))).getUTCDay();return `<div title="${v} visitas"><i style="height:${Math.round(v/mx*48)+2}px"></i>${i===6?'hoy':W[wd]}</div>`}).join('');
@@ -1286,14 +1456,14 @@ async function pullGH(){
   const m=html.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);let o=null;try{o=m&&JSON.parse(m[1])}catch(e){}
   if(!o||!o.set)throw new Error('Esa página no fue publicada con esta app; no se puede traer.');
   const paths=new Set();const pick=x=>{if(typeof x==='string'&&x.startsWith('media/'))paths.add(x)};
-  [o.heroImg,o.bioImg].forEach(pick);for(const t of o.tracks||[]){pick(t.audio);pick(t.cover)}for(const x of o.photos||[])pick(x.src);for(const x of o.premieres||[]){pick(x.cover);pick(x.audio)}for(const x of o.videos||[]){pick(x.file);pick(x.cover)}
+  [o.heroImg,o.bioImg].forEach(pick);for(const t of o.tracks||[]){pick(t.audio);pick(t.cover)}for(const x of o.photos||[])pick(x.src);for(const x of o.premieres||[]){pick(x.cover);pick(x.audio)}for(const x of o.videos||[]){pick(x.file);pick(x.cover)}for(const x of o.interviews||[])pick(x.src);
   const got=new Map();let i=0,fail=0;
   const TYPE={jpg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',wav:'audio/wav',webm:'audio/webm',mp4:'video/mp4',mov:'video/quicktime'};
   for(const p of paths){i++;log('Descargando archivo '+i+'/'+paths.size+'…');try{const b=await raw(R,p);got.set(p,new Blob([b],{type:TYPE[p.split('.').pop()]||b.type}))}catch(e){fail++}}
   const fx=x=>typeof x==='string'&&x.startsWith('media/')?(got.get(x)||null):x;
   o.heroImg=fx(o.heroImg)||DEF.heroImg;o.bioImg=fx(o.bioImg)||DEF.bioImg;
   for(const t of o.tracks||[]){t.audio=fx(t.audio);t.cover=fx(t.cover)}for(const x of o.photos||[])x.src=fx(x.src);o.photos=(o.photos||[]).filter(x=>x.src);
-  for(const x of o.premieres||[]){x.cover=fx(x.cover);x.audio=fx(x.audio)}for(const x of o.videos||[]){x.file=fx(x.file);x.cover=fx(x.cover)}
+  for(const x of o.premieres||[]){x.cover=fx(x.cover);x.audio=fx(x.audio)}for(const x of o.videos||[]){x.file=fx(x.file);x.cover=fx(x.cover)}for(const x of o.interviews||[])x.src=fx(x.src);o.interviews=(o.interviews||[]).filter(x=>x.src);
   await idb('readwrite',s=>s.put(S,'prev')).catch(()=>{});
   delete o.pub;const pin=S.set.pin;S={...DEF,...o,set:{...DEF.set,...o.set,pin}};
   await idb('readwrite',s=>s.put({tok,repo:name},'gh')).catch(()=>{});
@@ -1317,10 +1487,10 @@ $('#qMail').onclick=e=>{e.preventDefault();if(AA){AA.openUrl('mailto:'+S.set.ema
  const base=seed||DEF;
  const isPub=!AA&&!!(seed&&seed.pub);if(isPub)document.body.classList.add('pub');
  S=!isPub&&local&&local.v>=(base.v||0)?local:JSON.parse(JSON.stringify(base));
- S.set={...DEF.set,...S.set};if(!S.premieres)S.premieres=[];if(!S.videos)S.videos=JSON.parse(JSON.stringify(DEF.videos));S.hero={...DEF.hero,...S.hero};if(!S.facts)S.facts=DEF.facts.map(f=>[...f]);
+ S.set={...DEF.set,...S.set};if(!S.premieres)S.premieres=[];if(!S.videos)S.videos=JSON.parse(JSON.stringify(DEF.videos));if(!S.interviews)S.interviews=[];S.hero={...DEF.hero,...S.hero};if(!S.facts)S.facts=DEF.facts.map(f=>[...f]);
  if(!S.set.cid&&!isPub){S.set.cid='am'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);save()}
  render();
- if(isPub)countVisit();else refreshVisits();
+ if(isPub){countVisit();loadTC()}else refreshVisits();
  if(AA&&AA.version){const v=AA.version();$('#footVer').hidden=false;$('#footVer').textContent='App Alex Molina · versión '+v;$('#appVer').textContent=v;$('#appUpd').hidden=!AA.installApk}
  try{if(sessionStorage.am&&!isPub)setAdmin(true)}catch(e){}
  setTimeout(goHash,300);
